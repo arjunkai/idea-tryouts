@@ -19,7 +19,12 @@ What the [README](../README.md) leaves out. If something went wrong, go straight
 Unzip the download and double-click `Idea Tryouts` in the folder. Keep the folder where you like: your town
 lives in it. It opens in a window of its own, made by Edge or Chrome, apart from your normal browsing.
 
-To find it like any other program, open Settings, General, and press Add beside Start menu. Nothing is put there
+On a Mac, unzip the download, drag `Idea Tryouts` into Applications and double-click it there. macOS blocks it the first time; the
+[README](../README.md#download) says how to let it through. The app is only the window. The program itself, your town and your keys are in your Library, in
+`~/Library/Application Support/Idea Tryouts/app`. That is what this guide calls the app's folder, and `data` and `.env` are in there. To open it,
+choose Go to Folder in Finder's Go menu and paste that line.
+
+On Windows, to find it like any other program, open Settings, General, and press Add beside Start menu. Nothing is put there
 unless you press it, and Remove takes it out again.
 
 When you close the window, a round that is running is finished first. Two minutes after the last thing is done, the program stops.
@@ -92,7 +97,8 @@ you can switch it off in Settings, Updates. When there is one, "New version" sta
 
 **Update and restart** downloads it, checks that it is the file GitHub lists, copies your town and swaps the folders. If any step fails, the
 old version starts again and says why. **Go back**, also under Updates, returns to the version before, which stays beside the new one in a
-folder that ends in `.before` until the next update. If you run the code from
+folder that ends in `.before` until the next update. On a Mac this renews the program in your Library, not the app in Applications,
+and you never need to change that one by hand. If you do put a newer one there, it brings its program along and your town stays. If you run the code from
 Git, the app shows you the page instead, and you update with `git pull`.
 
 ## Copies of your town
@@ -104,7 +110,8 @@ newest five copies are kept. To keep them on another drive, add a line to the fi
 If the file is damaged, the app doesn't start, and tells you which copy to put back. By hand it goes like this: close the app, move every file
 whose name begins with `agent-city.sqlite` out of `data`, then copy the newest file from `data/backups` there and call it `agent-city.sqlite`.
 
-To move to another computer, close the app and copy the whole folder.
+To move to another computer, close the app and copy the whole folder. From one Mac to another, copy `Idea Tryouts` from
+`~/Library/Application Support` to the same place, and put the app into Applications. Between Windows and a Mac, copy only `data`.
 
 ## On your phone
 
@@ -119,6 +126,9 @@ Take it out of the Start menu in Settings, close it, and delete its folder. Your
 `data` first if you want to keep it. Its window has a folder of its own, `%LOCALAPPDATA%\AgentCity`, which you can delete too. ("Agent City" is what the
 app was called while it was built, and some files still are.)
 
+On a Mac, close it, move the app to the Trash, and the folder `~/Library/Application Support/Idea Tryouts` too. Your town is in that folder. What its window
+kept is in `~/Library/WebKit/io.github.arjunkai.idea-tryouts`.
+
 ## When something goes wrong
 
 What stopped an AI stands on Usage in a few words, with what helps.
@@ -128,6 +138,8 @@ What stopped an AI stands on Usage in a few words, with what helps.
 - **"Windows blocked a file that Idea Tryouts needs".** Smart App Control is on. It blocks apps that aren't signed, this one too, and makes no
   exception for a single app. Whether it is on stands in Windows Security, App & browser control.
   [Microsoft says](https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003) what it guards and what turning it off means.
+- **"Idea Tryouts" Not Opened, on a Mac.** The app isn't signed, so macOS blocks it until you let it through once. Press Done, then
+  open System Settings, Privacy & Security, scroll down to Security and press Open Anyway.
 - **Ollama says "Not running".** Start Ollama, then press Try again beside it.
 - **Claude says "Not installed" or "Not signed in".** Type `claude` in a terminal. If it isn't found, install Claude Code. If it asks you to
   sign in, do, and press Try again.
@@ -164,7 +176,7 @@ You need the code from Git and Node 24 for these. [CONTRIBUTING](../CONTRIBUTING
 | `npm run check:a11y` | The accessibility rules a machine can check, on every page. Start `npm run dev:mock` first |
 | `npm run check:still` | Fails when anything on a page moves by itself during a round. Start `npm run dev:mock` first |
 | `npm run app:shortcut` | Put the app in the Windows Start menu. `-- -Remove` takes it out |
-| `npm run release -- 1.0.1` | Make the zip of a new version. Publishes nothing |
+| `npm run release -- 1.0.1` | Make the zip of a new version, for the system it runs on. Publishes nothing |
 
 `AGENT_CITY_PORT` and `AGENT_CITY_CLIENT_PORT` move the two ports, `AGENT_CITY_DATA_DIR` moves the town, and
 `AGENT_CITY_REAL_PROVIDERS=off` keeps every outside AI out.

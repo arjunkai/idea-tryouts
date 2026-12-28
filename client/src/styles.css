@@ -334,6 +334,14 @@ h2,
   font: var(--small);
   color: var(--quiet);
 }
+/* The name and what is beside it each stay on one line; an empty word takes no gap of its own from them. */
+.brand :is(.home, .word) {
+  flex: none;
+  white-space: nowrap;
+}
+.brand .word:empty {
+  margin-left: -10px;
+}
 .menu .new {
   display: flex;
   align-items: center;

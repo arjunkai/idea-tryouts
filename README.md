@@ -11,8 +11,14 @@
 
 <p align="center">
   <a href="https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-windows-x64.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Download_for-Windows-0078D4?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMy40IDkuOCAydjkuNUgwek0xMC45IDEuOSAyNCAwdjExLjVIMTAuOXpNMCAxMi42aDkuOHY5LjVMMCAyMC42ek0xMC45IDEyLjZIMjRWMjRsLTEzLjEtMS45eiIvPjwvc3ZnPg=="></a>
-  <a href="#macos-and-linux"><img alt="Run from source on macOS" src="https://img.shields.io/badge/Run_from_source_on-macOS-D1D1D6?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <a href="#macos-and-linux"><img alt="Run from source on Linux" src="https://img.shields.io/badge/Run_from_source_on-Linux-D1D1D6?style=for-the-badge&logo=linux&logoColor=white"></a>
+  <a href="https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-macos-arm64.zip"><img alt="Download for macOS" src="https://img.shields.io/badge/Download_for-macOS-D1D1D6?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="#linux-and-macs-with-an-intel-chip"><img alt="Run from source on Linux" src="https://img.shields.io/badge/Run_from_source_on-Linux-D1D1D6?style=for-the-badge&logo=linux&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/arjunkai/idea-tryouts/releases/latest"><img alt="Newest version" src="https://img.shields.io/github/v/release/arjunkai/idea-tryouts?label=version&color=blue"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/arjunkai/idea-tryouts/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/arjunkai/idea-tryouts/actions/workflows/tests.yml/badge.svg?branch=main"></a>
 </p>
 
 <p align="center">
@@ -23,8 +29,8 @@
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/town-dark.webp"><img src="docs/img/town-light.webp" alt="The town from above while a round runs: seven office buildings, most with their AI's name over them, and a card that says how far the round is" width="100%"></picture></p>
 
-You ask for something, such as "something for a small café". The AIs you connect each have a building
-in the town with its own agents in it. Everybody writes an idea alone, a colleague argues against
+You ask for something, such as "an app I could build in a weekend that freelancers would pay for". The AIs
+you connect each have a building in the town with its own agents in it. Everybody writes an idea alone, a colleague argues against
 it, and the writer improves it. Then they grade each other's, without knowing whose it is.
 
 You say yes or no to each before you see a grade, so they can't sway you. What you'd really build, you
@@ -35,20 +41,38 @@ request to an AI.
 
 ## Download
 
-**Windows 10 or 11.** Nothing else to install, and no account.
+Nothing else to install, and no account.
+
+**Windows 10 or 11**
 
 1. Download [the zip](https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-windows-x64.zip) (50 MB) and unzip it: right-click it, Extract All.
 2. Double-click `Idea Tryouts` in the folder. It isn't signed, so Windows may ask first. At "Windows protected your PC" press **More
    info**, then **Run anyway**. At "The publisher could not be verified" press **Run**.
    With Smart App Control on, as on some Windows 11 computers, Windows blocks it and makes no exception for a single app.
-3. The first round is practice: made-up ideas from an AI that isn't one, about a minute and a half. It shows you how a round goes. Then you
-   connect a real AI.
 
-It opens in a window of its own, and stops by itself after you close it. A round that is running is finished first.
+**Mac with an Apple chip** (M1 or newer), macOS 13.5 or later
 
-### macOS and Linux
+1. Download [the zip](https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-macos-arm64.zip) (54 MB), unzip it and drag `Idea Tryouts` into Applications.
+2. Double-click it. It isn't signed, so macOS blocks it the first time. Press **Done**, not Move to Trash.
+3. Open **System Settings, Privacy & Security**, scroll down to Security and press **Open Anyway** beside Idea Tryouts. The button is there only
+   after step 2. Confirm with your password or Touch ID.
 
-There is no download for these yet, so you run the code. You need [Node 24](https://nodejs.org) and Git. It works the same way on Windows.
+Or run this once in Terminal instead of steps 2 and 3. It takes away the mark macOS puts on downloads, and changes nothing else:
+
+```
+xattr -dr com.apple.quarantine "/Applications/Idea Tryouts.app"
+```
+
+The Mac app is new. It has been tried on one of GitHub's Macs, but nobody has used it on a Mac of their own yet. If something is off,
+[tell me](https://github.com/arjunkai/idea-tryouts/issues/new).
+
+**With no AI connected, the first round is practice**: made-up ideas from an AI that isn't one, about a minute and a half. It shows you how
+a round goes. Then you connect a real AI. If Ollama is already running on your computer, the app finds it and starts with that. The app has a window of its own, and stops by itself after you close it. A round that is running is finished first.
+
+### Linux, and Macs with an Intel chip
+
+There is no download for these, so you run the code. You need [Node 24](https://nodejs.org) and Git. It works the same way on Windows and on
+newer Macs.
 
 ```
 git clone https://github.com/arjunkai/idea-tryouts.git
@@ -57,7 +81,7 @@ npm install
 npm start
 ```
 
-Then open http://127.0.0.1:8787. The tests run on Windows, Linux and macOS, and the app has been started and played a round on each. No person has used it on a Mac yet.
+Then open http://127.0.0.1:8787. The tests run on Windows, Linux and macOS.
 
 ## How a round goes
 
@@ -67,7 +91,7 @@ Then open http://127.0.0.1:8787. The tests run on Windows, Linux and macOS, and 
    Ideas that turn out to be the same count once.
 3. **You go first.** Yes or no to each idea. After the last one you see the grades.
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/round-dark.webp"><img src="docs/img/round-light.webp" alt="A finished round for a small café: the ideas you said yes to, then those you said no to, each with its writer's face and two grades" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/round-dark.webp"><img src="docs/img/round-light.webp" alt="A finished round of ideas for freelancers: the ideas you said yes to, then those you said no to, each with its writer's face and two grades" width="100%"></picture></p>
 
 4. **An idea has two grades**, how original it is and how useful, and never one number for both. Open it
    to see who gave what, what speaks for it and against it, and what was changed because of that.

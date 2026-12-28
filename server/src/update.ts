@@ -19,7 +19,7 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { z } from "zod";
 // Never from swap.mjs: packed into one file with the server, it takes itself for the program that was started.
-import { OWN_NODE, zipNameFor } from "../../scripts/release-parts.mjs";
+import { MAC_APP, MAC_INSIDE, OWN_NODE, zipNameFor } from "../../scripts/release-parts.mjs";
 import type { WorldCopy } from "./backup";
 
 /**
@@ -253,6 +253,14 @@ export const namesStayInside = (names: readonly string[]): boolean =>
     (n) => !/^([\\/]|[a-z]:)/i.test(n) && !n.split(/[\\/]/).includes("..") && !/[\0<>|?*"]/.test(n),
   );
 
+/** A Mac's release is an app: the program in it is what is replaced, and the window around it stays (635). */
+export function takeOutOfApp(into: string): void {
+  const inside = path.join(into, MAC_INSIDE);
+  if (!existsSync(inside)) return;
+  for (const name of readdirSync(inside)) renameSync(path.join(inside, name), path.join(into, name));
+  rmSync(path.join(into, MAC_APP), { recursive: true, force: true });
+}
+
 /** Unpacks a release into a folder of its own, which must come out as one. */
 export async function unpack(zip: string, into: string): Promise<void> {
   const listed = await run(TAR, ["-tf", zip], { forMs: 60_000 });
@@ -261,6 +269,10 @@ export async function unpack(zip: string, into: string): Promise<void> {
     throw new NotUpdated("The new version couldn't be unpacked.");
   mkdirSync(into, { recursive: true });
   const done = await run(TAR, ["-xf", zip, "-C", into], { forMs: 300_000 });
+  takeOutOfApp(into);
+  // Its checksum was the one GitHub lists. macOS marks what an app from the web writes, as if each file had come from there (635).
+  if (process.platform === "darwin")
+    await run("/usr/bin/xattr", ["-dr", "com.apple.quarantine", into], { forMs: 60_000 });
   if (done.code !== 0 || !standingIn(into).packed) {
     rmSync(into, { recursive: true, force: true });
     throw new NotUpdated("The new version couldn't be unpacked. Is there room on the disk?");

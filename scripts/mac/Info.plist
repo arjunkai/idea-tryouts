@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIdentifier</key><string>io.github.arjunkai.idea-tryouts</string>
+  <key>CFBundleName</key><string>Idea Tryouts</string>
+  <key>CFBundleDisplayName</key><string>Idea Tryouts</string>
+  <key>CFBundleExecutable</key><string>Idea Tryouts</string>
+  <key>CFBundleIconFile</key><string>icon</string>
+  <key>CFBundleShortVersionString</key><string>VERSION</string>
+  <key>CFBundleVersion</key><string>VERSION</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+  <!-- What Node 24 asks for. -->
+  <key>LSMinimumSystemVersion</key><string>13.5</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <!-- The page comes from this computer, over plain http. -->
+  <key>NSAppTransportSecurity</key>
+  <dict><key>NSAllowsLocalNetworking</key><true/></dict>
+</dict>
+</plist>

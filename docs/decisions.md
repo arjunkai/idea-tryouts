@@ -629,3 +629,4 @@ reasons, as far as they are needed, stand in the comments beside the code.
 632. What somebody new met in the download: a key's page is where the key is made, and a practice customer means what they say.
 633. What only real services showed: Claude stopped over seven characters, and a made-up key was taken by three of four.
 634. With Smart App Control on, the download doesn't start, and it says so in plain words.
+635. The Mac download is an app whose window is macOS's own and whose program lies in the person's Library.

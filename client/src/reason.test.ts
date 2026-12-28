@@ -37,10 +37,12 @@ describe("a message is short, and the provider's own words stand apart (decision
     expect(shortSaid("Saved.")).toBe("Saved.");
     expect(shortSaid(groq)).toBe("Groq turned the request down (400).");
     // A dot inside a word ends no sentence: this one began at "cmd, npm start" (22).
+    const cmd =
+      "The app isn’t answering. Start it again with Idea Tryouts.cmd, npm start or npm run dev, then try again.";
+    expect(shortSaid(`That didn’t work. ${cmd}`)).toBe("That didn’t work. The app isn’t answering.");
+    // The same words on Windows, on a Mac and from the source, and whole.
     const away = shortSaid(S.errors.actionFailed(S.errors.serverUnreachable));
-    expect(away).toContain("The Idea Tryouts server isn’t answering.");
-    expect(away).not.toMatch(/answering\.cmd/);
-    for (const s of away.split(/(?<=\.) /))
-      expect(S.errors.actionFailed(S.errors.serverUnreachable)).toContain(s);
+    expect(away).toContain("Idea Tryouts isn’t answering. Close it and start it again");
+    expect(away).not.toMatch(/\.cmd|npm/);
   });
 });

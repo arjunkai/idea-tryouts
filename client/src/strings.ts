@@ -4,6 +4,14 @@ export function listOf(items: readonly string[]): string {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
+/** The look that follows the computer's own, by the name of what is on it. */
+export const sameAs = (agent: string): string =>
+  /Windows/.test(agent)
+    ? "Same as Windows"
+    : /Mac OS/.test(agent)
+      ? "Same as macOS"
+      : "Same as this computer";
+
 /**
  * A tower's reason in the app's words only: the provider's own text, which the app puts in brackets
  * after its sentence, is dropped when it carries a web address (decision 371). It was dropped for a
@@ -348,7 +356,7 @@ export const S = {
     lightDusk: "Evening",
     lightNight: "Night",
     theme: "Theme",
-    themeSystem: "Same as Windows",
+    themeSystem: sameAs(globalThis.navigator?.userAgent ?? ""),
     themeLight: "Light",
     themeDark: "Dark",
     season: "Season",
@@ -428,7 +436,7 @@ export const S = {
     siteNotConnected: "Not connected yet",
     overnight: "Through the night",
     howItWorks: "How it works",
-    askExample: "Simple tools for people who run a small café",
+    askExample: "An app I could build in a weekend that freelancers would pay for",
     knows: "What you know well",
     skills: "What you can do",
     reach: "Who you can reach",
@@ -608,8 +616,7 @@ export const S = {
     clearCalls: "Couldn’t clear the request history. Check the app is running, then try again.",
     callList: "Couldn’t load the requests. Check the app is running, then open the page again.",
     callTranscript: "Couldn’t load this request’s text. Check the app is running, then open it again.",
-    serverUnreachable:
-      "The Idea Tryouts server isn’t answering. Start it again with Idea Tryouts.cmd, npm start or npm run dev, then try again.",
+    serverUnreachable: "Idea Tryouts isn’t answering. Close it and start it again, then try once more.",
     // No number: it says nothing to a reader, and the log has it (NN/g and GOV.UK on error messages).
     serverSaid: "Try again. If it happens again, app.log in the data folder says why.",
     settingNotSaved: (reason: string) => `That setting wasn’t saved. ${reason}`,

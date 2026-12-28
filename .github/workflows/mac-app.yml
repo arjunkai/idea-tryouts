@@ -1,0 +1,47 @@
+# Makes the Mac download on one of GitHub's Macs and tries it there: opened, a practice round, updated, gone back.
+#
+# Started by hand (Actions, mac-app, Run workflow), and after a change to what it is made of. The zip and the pictures hang on
+# the run. It publishes nothing: the zip is put on a release by hand.
+name: mac-app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      [
+        "scripts/mac/**",
+        "scripts/release*.mjs",
+        "scripts/start.mjs",
+        "scripts/swap.mjs",
+        ".github/workflows/mac-app.yml",
+      ]
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run release
+      - run: npm run release -- 99.0.0 newer
+      - run: node scripts/mac/try.mjs release/idea-tryouts-macos-arm64.zip newer/idea-tryouts-macos-arm64.zip pictures
+      - uses: actions/upload-artifact@v5
+        with:
+          name: idea-tryouts-macos-arm64
+          path: release/idea-tryouts-macos-arm64.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: pictures
+          path: pictures
+          if-no-files-found: ignore

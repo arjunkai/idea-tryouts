@@ -13,7 +13,7 @@ order can change. What is there is in the [changelog](CHANGELOG.md).
 
 ## Later
 
-- **A download for macOS and Linux** too.
+- **A download for Linux** too, and an app that is signed, so that Windows and macOS don't warn about it.
 - **Has somebody built this?** A search of Hacker News from an idea's page, when you press it.
 - **This week's news as raw material**, if a measurement shows that it makes ideas better and not more alike.
 - **Share a town** as a recording somebody else can play, without anything private in it.

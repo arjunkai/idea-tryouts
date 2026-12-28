@@ -44,6 +44,10 @@ On Windows the app starts small programs of the system: for a message when it ca
 for the Start menu when you press Add or Remove, to see which graphics card and power supply there is, to keep the computer awake during a
 round (you can switch that off), and to read from Windows' own log why it went to sleep. No text from an AI or a web page goes into them.
 
+On a Mac the app in Applications is a window made with macOS's own web view. It starts the Node that comes with it, shows only the page from this computer, and
+hands every other link to your browser. macOS puts a mark on files from the web and asks about them. The app takes that mark off its own program in your
+Library: you let the app through once, and that counts for its parts. It does the same with an update, after the checksum below has been held against GitHub's.
+
 ## The phone
 
 Off until you switch it on. Then a second small server listens, also on 127.0.0.1, and you point
@@ -66,7 +70,7 @@ The app takes only a zip from this repository's newest release whose size and SH
 you press the button. It unpacks beside the old one, tries the new one, copies your town, and swaps the two. A zip with a path that
 leads out of its folder is refused.
 
-**What stays:** the files aren't signed. Whoever could publish a release here could run their code on your computer after your press.
+**What stays:** the files aren't signed by a known maker. Whoever could publish a release here could run their code on your computer after your press.
 
 ## Try it yourself
 

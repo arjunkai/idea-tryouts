@@ -4,6 +4,14 @@ The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
 ## Unreleased
 
+## 1.0.1 (2026-12-27)
+
+- **A download for Macs with an Apple chip.** An app with a window of its own that needs nothing else, updates itself and can go back.
+  Tried on one of GitHub's Macs, not yet by a person on their own.
+- When a new version is out, the app's name in the menu stays on one line.
+- When the app isn't answering, it says what to do in words that fit every system.
+- A better example of what to ask for.
+
 ## 1.0.0 (2026-12-27)
 
 The first version for everybody.
