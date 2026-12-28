@@ -1,0 +1,30 @@
+{
+  "mock": { "id": "mock", "local": true, "docs": "(built in)" },
+  "ollama": {
+    "id": "ollama",
+    "local": true,
+    "docs": "https://docs.ollama.com/api",
+    "baseUrl": "http://localhost:11434",
+    "numCtx": 8192,
+    "numCtxGrading": 16384,
+    "keepAlive": "15m",
+    "timeoutMs": 300000,
+    "warmTimeoutMs": 300000,
+    "embedModel": "embeddinggemma",
+    "cheapModel": "qwen3.5:4b",
+    "requiredModels": ["qwen3.5:4b", "gemma4:e2b-it-qat", "embeddinggemma"],
+    "optionalModels": ["qwen3.5:9b", "gemma4:12b-it-qat"]
+  },
+  "claude-cli": {
+    "id": "claude-cli",
+    "local": false,
+    "docs": "https://code.claude.com/docs/en/cli-reference",
+    "executable": "~/.local/bin/claude.exe",
+    "testedVersion": "2.1.284",
+    "effort": "low",
+    "timeoutMs": 180000,
+    "overheadInputTokens": 4700,
+    "overheadNote": "Measured 2026-11-26 on CLI 2.1.284: 9 calls used 65,377 tokens, about 4,700 more per call than the prompts themselves. A structured call runs two internal turns, and the CLI's own context (about 1,000 tokens) is written to and read from the cache on each.",
+    "allowedModels": ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-sonnet-5-6"]
+  }
+}

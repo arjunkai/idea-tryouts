@@ -1,0 +1,31 @@
+name: A problem
+description: Something doesn't work, or isn't clear
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach your `.env` file or your `data` folder.** Your keys and your ideas are in there. Is it about security? [Say it privately](https://github.com/arjunkai/idea-tryouts/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what did you see?
+      description: A picture helps. Look that nothing private is in it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: ais
+    attributes:
+      label: Which AIs took part?
+      placeholder: Practice, Ollama, Claude, Groq ...
+  - type: input
+    id: version
+    attributes:
+      label: Version, and Windows, macOS or Linux
+      description: The version stands in Settings, Updates.
+      placeholder: 1.0.0, Windows 11
+    validations:
+      required: true

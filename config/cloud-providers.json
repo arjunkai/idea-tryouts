@@ -1,0 +1,235 @@
+{
+  "note": "Cloud providers (docs/providers.md). Only proven, reputable providers (decisions 472 and 480): every entry is a well-known company's own platform with its operator, its own API docs and data terms that were read; a tower is enabled only once somebody has signed up from the US, its terms read and one real call has come back. 'role' says how the app uses an entry: 'tower' can staff an office once its key is in .env; 'judge_candidate' hosts a back-room judge for the measures only; 'config_only' is kept for its data-use label and docs link and is used by nothing. 'unverified' lists what nobody has read on the provider's own page or seen working. Read on 2026-11-27 and again on 2026-12-21.",
+  "providers": [
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "operator": "Google",
+      "docs": "https://aistudio.google.com/docs/pricing",
+      "keyPage": "https://aistudio.google.com/apikey",
+      "adapter": "google",
+      "modelsUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+      "keyEnv": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"],
+      "family": "google",
+      "dataUse": "may train",
+      "dataUseNote": "Free tier: Google uses what you send and what comes back to improve its products and machine learning, and human reviewers may read it; send nothing sensitive or personal. On a paid key it does not (terms of 2026-03-23).",
+      "access": "free",
+      "role": "tower",
+      "structured": "json_schema",
+      "dailyReset": "pacific_midnight",
+      "freeLimits": {
+        "requestsPerDay": 20,
+        "note": "Per project and per model, shown in AI Studio. Read from Google's own refusal for gemini-4-hydrogen on 2026-12-16: quota generate_content_free_tier_requests, limit 20 a day, resetting at midnight Pacific. The model also answered 503 (high demand) to most calls that day."
+      },
+      "unverified": [
+        "The free limits for the other models (shown only in AI Studio).",
+        "The requests-a-minute limit."
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "operator": "Groq, Inc.",
+      "docs": "https://console.groq.com/docs",
+      "keyPage": "https://console.groq.com/keys",
+      "adapter": "groq",
+      "modelsUrl": "https://api.groq.com/openai/v1/models",
+      "keyEnv": ["GROQ_API_KEY"],
+      "family": "openai",
+      "dataUse": "no training",
+      "dataUseNote": "Groq's services agreement (4.2) says it may not use what you send or get back to train any model without your permission. It may log calls for up to 30 days to troubleshoot or stop abuse; Zero Data Retention in its Data Controls turns that off.",
+      "access": "free",
+      "role": "tower",
+      "structured": "json_schema",
+      "dailyReset": "rolling",
+      "sendOutputCap": true,
+      "thinkingAllowance": 4000,
+      "freeLimits": {
+        "requestsPerMinute": 10,
+        "requestsPerDay": 100,
+        "tokensPerMinute": 8000,
+        "tokensPerDay": 200000,
+        "note": "Free plan, per model. Read from Groq's own x-ratelimit headers for openai/gpt-oss-120b on 2026-12-16: 100 requests a day (rolling) and 8,000 tokens a minute. 10 a minute and 200,000 tokens a day are from Groq's limits page. The 1,000 a day read on 2026-11-27 is gone."
+      },
+      "unverified": ["The tokens-a-day figure (the headers give requests a day and tokens a minute)."],
+      "checked": "2026-12-22",
+      "verified": "2026-12-22: openai/gpt-oss-20b, the tower's model, answered a strict JSON Schema in 0.47 s; its headers give 100 requests a day and 8,000 tokens a minute."
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "operator": "OpenRouter, Inc.",
+      "docs": "https://openrouter.ai/docs",
+      "keyPage": "https://openrouter.ai/settings/keys",
+      "adapter": "openrouter",
+      "modelsUrl": "https://openrouter.ai/api/v1/models",
+      "keyCheck": { "url": "https://openrouter.ai/api/v1/key" },
+      "keyEnv": ["OPENROUTER_API_KEY"],
+      "family": "other",
+      "dataUse": "may train",
+      "dataUseNote": "OpenRouter itself neither trains on nor stores prompts, but each host behind a model has its own policy and some free hosts train on what they are sent. Its privacy settings can keep calls away from hosts that train; a free model with only such a host then has none.",
+      "access": "free",
+      "role": "tower",
+      "structured": "json_schema",
+      "dailyReset": "utc_midnight",
+      "freeLimits": {
+        "requestsPerMinute": 20,
+        "requestsPerDay": 50,
+        "note": "Free models: 50 requests a day, or 1,000 once the account has bought 10 credits. A failed request still counts."
+      },
+      "unverified": [
+        "Which free models' hosts train (OpenRouter's docs don't list them).",
+        "Whether turning off hosts that train leaves the tower's model without a host."
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "operator": "NVIDIA Corporation",
+      "docs": "https://docs.api.nvidia.com/nim/docs/product",
+      "keyPage": "https://build.nvidia.com/settings/api-keys",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "keyCheck": {
+        "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+        "chat": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "keyEnv": ["NVIDIA_API_KEY"],
+      "family": "moonshot",
+      "dataUse": "trial terms",
+      "dataUseNote": "NVIDIA API Trial Terms (2025-09-19): for internal testing and evaluation only, not production. NVIDIA may use prompts and answers to improve its products, AI models included, logs use for security, and forbids confidential or personal data.",
+      "access": "trial",
+      "role": "tower",
+      "structured": "json_schema",
+      "dailyReset": "rolling",
+      "freeLimits": {
+        "note": "No limit is published. A forum moderator mentioned 40 requests a minute; the tower keeps to 30."
+      },
+      "unverified": [
+        "The rate limit, and what a rate-limit answer looks like (no limit headers on a 200).",
+        "How often a model answers that it is busy.",
+        "Sign-up asks for a phone code, which many people report failing."
+      ],
+      "checked": "2026-12-21",
+      "verified": "2026-12-16: a free key lists 33 models; nemotron-3-ultra-550b-a55b, nemotron-3.5-super-vl-120b-a12b, kimi-k3.1-pro and glm-5.3-flash each answered a strict JSON Schema."
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI",
+      "operator": "Cloudflare, Inc.",
+      "docs": "https://developers.cloudflare.com/workers-ai/",
+      "keyPage": "https://dash.cloudflare.com/profile/api-tokens",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+      "modelsUrl": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/models/search",
+      "keyEnv": ["CLOUDFLARE_API_KEY"],
+      "family": "meta",
+      "dataUse": "no training",
+      "dataUseNote": "Cloudflare says it does not use what Workers AI processes to train models, and keeps it only as long as the call needs, unless you turn on logging or caching (data usage page, 2026-10-16).",
+      "access": "free",
+      "role": "judge_candidate",
+      "dailyReset": "utc_midnight",
+      "sendOutputCap": true,
+      "freeLimits": {
+        "note": "10,000 neurons a day, back at 00:00 UTC."
+      },
+      "notes": "OpenAI-compatible; the account id is filled into the address from CLOUDFLARE_ACCOUNT_ID. A back-room judge for the measures only (decisions 316, 480): Llama 4 Scout, about 2,700 calls answered in the measures. Cloudflare hosts other makers' models; Meta's licence applies to Llama.",
+      "unverified": ["How many neurons a grading call costs: 7 for a 142-token call."],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "operator": "Cohere Inc.",
+      "docs": "https://docs.cohere.com",
+      "keyPage": "https://dashboard.cohere.com/api-keys",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.cohere.ai/compatibility/v1",
+      "keyEnv": ["COHERE_API_KEY", "CO_API_KEY"],
+      "family": "cohere",
+      "dataUse": "trial terms",
+      "dataUseNote": "Trial keys are free for evaluation only, never production or commercial use, and Cohere may use what is sent, de-identified, for research. A paid key can turn training off and has logs deleted after 30 days.",
+      "access": "trial",
+      "role": "judge_candidate",
+      "freeLimits": {
+        "requestsPerMinute": 20,
+        "note": "Trial key: 1,000 calls a month."
+      },
+      "unverified": [],
+      "checked": "2026-12-21",
+      "notes": "A back-room judge for the measures only (decisions 316, 480): Command A+, about 460 calls answered in the measures; it reasons before answering."
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "operator": "OpenAI",
+      "docs": "https://developers.openai.com/api/docs",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "keyEnv": ["OPENAI_API_KEY"],
+      "family": "openai",
+      "dataUse": "no training",
+      "dataUseNote": "OpenAI does not train on what its API is sent unless you opt in, and keeps abuse logs up to 30 days.",
+      "access": "paid",
+      "role": "config_only",
+      "notes": "Paid: $5 prepaid before the first call, and a mobile number to make the first key. No free credits.",
+      "unverified": [],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "operator": "xAI",
+      "docs": "https://docs.x.ai/docs/models",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.x.ai/v1",
+      "keyEnv": ["XAI_API_KEY"],
+      "family": "xai",
+      "dataUse": "no training",
+      "dataUseNote": "xAI says it never trains on what its API is sent without your permission, and deletes requests after 30 days.",
+      "access": "paid",
+      "role": "config_only",
+      "unverified": ["The data-sharing credits programme, which its current docs no longer mention."],
+      "checked": "2026-12-21",
+      "notes": "Paid, prepaid credits. The company was renamed after SpaceX bought it; the API address is unchanged."
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "operator": "Mistral AI",
+      "docs": "https://docs.mistral.ai",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "keyEnv": ["MISTRAL_API_KEY"],
+      "family": "mistral",
+      "dataUse": "may train",
+      "dataUseNote": "May train on what its API is sent unless you turn it off under Admin, Privacy. Paid only: the free mode has no API access.",
+      "access": "paid",
+      "role": "config_only",
+      "notes": "Paid, prepaid credits.",
+      "unverified": [
+        "How closely its chat API follows the OpenAI shape.",
+        "Whether training is on by default for a paid key."
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "anthropic-api",
+      "name": "Anthropic API",
+      "operator": "Anthropic",
+      "docs": "https://platform.claude.com/settings/keys",
+      "adapter": "none",
+      "keyEnv": ["ANTHROPIC_API_KEY"],
+      "family": "anthropic",
+      "dataUse": "no training",
+      "dataUseNote": "Anthropic's commercial terms say it may not train models on what its API is sent; inputs and outputs are deleted within 30 days.",
+      "access": "paid",
+      "role": "config_only",
+      "notes": "No tower of its own: the Claude tower runs Claude Code, on the person's plan or, when they choose it, on this key. Paid: $5 minimum, no free credits.",
+      "unverified": [],
+      "checked": "2026-12-21"
+    }
+  ]
+}

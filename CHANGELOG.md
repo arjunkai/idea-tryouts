@@ -1,0 +1,21 @@
+# Changelog
+
+The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
+
+## Unreleased
+
+## 1.0.0 (2026-12-27)
+
+The first version for everybody.
+
+- **A round.** You ask for something. AI agents each write an idea, argue against each other's, improve them and grade them
+  without knowing whose they are. You say Yes or No before you see a grade.
+- **Six AIs to connect**: Ollama on your own computer, Claude through your own Claude Code (on your plan or an API key), Groq, Gemini,
+  OpenRouter and NVIDIA. A practice AI shows how it goes with nothing connected.
+- **Two grades for an idea**, how original and how useful, never one. Every reason is there to read, with who gave it.
+- **Saved ideas are tried on real people**: what to do first, how many yeses mean build it, how few mean drop it, and a count that
+  says when it's sure.
+- **A town in 3D** that grows with what you do. Its scooters are requests to the AIs.
+- **Usage**: what each AI was asked, what is left, and limits you can set.
+- **A download for Windows** that needs nothing else, updates itself and can go back. macOS and Linux run it from the source.
+- **A page for your phone** over your own Tailscale. Tried on Apple's simulated iPhone, not yet on a real one.

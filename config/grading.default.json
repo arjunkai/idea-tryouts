@@ -1,0 +1,20 @@
+{
+  "note": "The shipped grading profile: the values in docs/grading-design.md.",
+  "name": "default",
+  "checklistSamples": 3,
+  "judgeFamilies": 2,
+  "quickPersonas": 10,
+  "fullPersonas": 30,
+  "samplesPerPersona": 2,
+  "panelTemperature": 0.7,
+  "panelK": 2,
+  "panelTopShare": 0.3,
+  "panelTopUpTo": 60,
+  "bootstrap": 1000,
+  "rankInterval": 0.8,
+  "referenceCases": 5,
+  "alreadyExistsAt": 0.82,
+  "rarityClusterAt": 0.72,
+  "heldoutAnchorsFree": 10,
+  "heldoutAnchorsPaid": 2
+}

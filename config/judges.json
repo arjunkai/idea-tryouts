@@ -1,0 +1,300 @@
+{
+  "note": "The office-vote jury: one judge per real model family present. Judges are shown as badges by model family, never as characters (research 26). All are unmeasured until the Grader lab says otherwise. A cloud tower's judge sits only in rounds its tower plays. NVIDIA has no jury seat: it judges nothing that counts until the lab has measured it.",
+  "judges": [
+    {
+      "id": "judge-qwen",
+      "name": "Qwen judge",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "qwen3.5:4b",
+      "family": "qwen",
+      "when": "provider-available"
+    },
+    {
+      "id": "judge-gemma",
+      "name": "Gemma judge",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "family": "gemma",
+      "when": "provider-available"
+    },
+    {
+      "id": "judge-claude",
+      "name": "Claude judge",
+      "providerId": "claude-cli",
+      "towerId": "claude",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic",
+      "when": "tower-plays"
+    },
+    {
+      "id": "judge-gemini",
+      "name": "Gemini judge",
+      "providerId": "gemini",
+      "towerId": "gemini",
+      "model": "gemini-3.8-flash",
+      "family": "google",
+      "when": "tower-plays"
+    },
+    {
+      "id": "judge-groq",
+      "name": "Groq judge",
+      "providerId": "groq",
+      "towerId": "groq",
+      "model": "openai/gpt-oss-20b",
+      "family": "openai",
+      "when": "tower-plays"
+    },
+    {
+      "id": "judge-openrouter",
+      "name": "OpenRouter judge",
+      "providerId": "openrouter",
+      "towerId": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "family": "nvidia",
+      "when": "tower-plays"
+    },
+    {
+      "id": "judge-mock",
+      "name": "Practice judge",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-judge",
+      "family": "mock",
+      "when": "mock-league"
+    }
+  ],
+  "evidenceNote": "Evidence-card judges (stages A and B) and the sanitiser. Cross-family only: a judge never checks an idea from its own model family. They never run on a subscription or paid tower unless the user enables that for a stage. 'measurement' stays empty until the Grader lab has measured a judge on 200 or more test items.",
+  "evidenceJudges": [
+    {
+      "id": "ev-qwen",
+      "name": "Qwen checker",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "qwen3.5:4b",
+      "family": "qwen",
+      "league": "real"
+    },
+    {
+      "id": "ev-gemma",
+      "name": "Gemma checker",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "family": "gemma",
+      "league": "real"
+    },
+    {
+      "id": "ev-gemma12",
+      "name": "Gemma 12B checker",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "gemma4:12b-it-qat",
+      "family": "gemma",
+      "league": "real",
+      "evalOnly": true
+    },
+    {
+      "id": "ev-qwen9",
+      "name": "Qwen 9B checker",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "qwen3.5:9b",
+      "family": "qwen",
+      "league": "real",
+      "evalOnly": true
+    },
+    {
+      "id": "ev-nvidia",
+      "name": "Nemotron checker",
+      "providerId": "nvidia",
+      "towerId": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "family": "nvidia",
+      "league": "real"
+    },
+    {
+      "id": "ev-mock-b",
+      "name": "Practice checker B",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-check-b",
+      "family": "mock-b",
+      "league": "mock"
+    },
+    {
+      "id": "ev-mock-c",
+      "name": "Practice checker C",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-check-c",
+      "family": "mock-c",
+      "league": "mock"
+    }
+  ],
+  "heldoutNote": "Held-out judges: a hidden set with its own rubric wording (phrasing H). At least two model families, never the author's family, never a model on that round's jury. The real ones are free cloud models, so a real round has held-out grades only when at least two of these towers have a key and are neither the author's family nor on the jury. With no keys, real rounds record heldout_not_run.",
+  "heldoutJudges": [
+    {
+      "id": "held-gemini",
+      "name": "Gemini outside judge",
+      "providerId": "gemini",
+      "towerId": "gemini",
+      "model": "gemini-4-hydrogen",
+      "family": "google",
+      "league": "real"
+    },
+    {
+      "id": "held-groq",
+      "name": "Groq outside judge",
+      "providerId": "groq",
+      "towerId": "groq",
+      "model": "openai/gpt-oss-120b",
+      "family": "openai",
+      "league": "real",
+      "ideasPerCall": 4
+    },
+    {
+      "id": "held-openrouter",
+      "name": "OpenRouter outside judge",
+      "providerId": "openrouter",
+      "towerId": "openrouter",
+      "model": "z-ai/glm-5.3:free",
+      "family": "zhipu",
+      "league": "real"
+    },
+    {
+      "id": "held-mock-b",
+      "name": "Practice outside judge B",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-heldout-b",
+      "family": "mock-b",
+      "league": "mock"
+    },
+    {
+      "id": "held-mock-c",
+      "name": "Practice outside judge C",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-heldout-c",
+      "family": "mock-c",
+      "league": "mock"
+    },
+    {
+      "id": "held-cloudflare",
+      "name": "Cloudflare outside judge",
+      "providerId": "cloudflare",
+      "towerId": "cloudflare",
+      "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+      "family": "meta",
+      "league": "real",
+      "evalOnly": true
+    },
+    {
+      "id": "held-cohere",
+      "name": "Cohere outside judge",
+      "providerId": "cohere",
+      "towerId": "cohere",
+      "model": "command-a-plus-05-2026",
+      "family": "cohere",
+      "league": "real",
+      "evalOnly": true
+    }
+  ],
+  "headToHeadNote": "Stage C judges, in their fixed order (docs/grading-design.md, stage C). Once the Grader lab has measured judges, the one or two best from different families are used. Until then: the first cloud judge in this order that has a key and isn't from an author's model family, else the local pair. An unmeasured judge's result is recorded but never shown as a rank. A judge on a paid tower is used only if you allow paid towers for stage C in Settings.",
+  "headToHeadJudges": [
+    {
+      "id": "h2h-gemini",
+      "name": "Gemini comparer",
+      "providerId": "gemini",
+      "towerId": "gemini",
+      "model": "gemini-4-hydrogen",
+      "family": "google",
+      "league": "real"
+    },
+    {
+      "id": "h2h-groq",
+      "name": "Groq comparer",
+      "providerId": "groq",
+      "towerId": "groq",
+      "model": "openai/gpt-oss-120b",
+      "family": "openai",
+      "league": "real"
+    },
+    {
+      "id": "h2h-openrouter",
+      "name": "OpenRouter comparer",
+      "providerId": "openrouter",
+      "towerId": "openrouter",
+      "model": "z-ai/glm-5.3:free",
+      "family": "zhipu",
+      "league": "real"
+    },
+    {
+      "id": "h2h-nvidia",
+      "name": "NVIDIA comparer",
+      "providerId": "nvidia",
+      "towerId": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "family": "nvidia",
+      "league": "real"
+    },
+    {
+      "id": "h2h-qwen",
+      "name": "Qwen comparer",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "qwen3.5:4b",
+      "family": "qwen",
+      "league": "real"
+    },
+    {
+      "id": "h2h-gemma",
+      "name": "Gemma comparer",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "family": "gemma",
+      "league": "real"
+    },
+    {
+      "id": "h2h-gemma12",
+      "name": "Gemma 12B comparer",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "gemma4:12b-it-qat",
+      "family": "gemma",
+      "league": "real",
+      "evalOnly": true
+    },
+    {
+      "id": "h2h-qwen9",
+      "name": "Qwen 9B comparer",
+      "providerId": "ollama",
+      "towerId": "ollama",
+      "model": "qwen3.5:9b",
+      "family": "qwen",
+      "league": "real",
+      "evalOnly": true
+    },
+    {
+      "id": "h2h-mock-b",
+      "name": "Practice comparer B",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-check-b",
+      "family": "mock-b",
+      "league": "mock"
+    },
+    {
+      "id": "h2h-mock-c",
+      "name": "Practice comparer C",
+      "providerId": "mock",
+      "towerId": "mock",
+      "model": "mock-check-c",
+      "family": "mock-c",
+      "league": "mock"
+    }
+  ]
+}

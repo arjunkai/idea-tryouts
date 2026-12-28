@@ -1,0 +1,19 @@
+{
+  "note": "Duplicate thresholds per embedder (cosine). At or above 'merge' two ideas are merged; from 'middle' up to 'merge' a cheap model is asked whether they are the same core idea. Calibrate with: npm run closest-pairs 'rarity' is the cosine at or above which two ideas count as the same kind for the rarity score; 'exists' is where the nearest real case counts as an existing product. Both are starting points from research 27 and are not yet calibrated on real pools.",
+  "embedders": {
+    "embeddinggemma": {
+      "merge": 0.9,
+      "middle": 0.6,
+      "measured": "2026-11-26, research 27; recalibrate on real rounds",
+      "rarity": 0.7,
+      "exists": 0.78
+    },
+    "mock-hash": {
+      "merge": 0.9,
+      "middle": 0.62,
+      "measured": "2026-11-26 on 6 practice rounds (24 ideas): different ideas up to 0.64, median 0.19; no pair was plainly the same idea",
+      "rarity": 0.55,
+      "exists": 0.8
+    }
+  }
+}

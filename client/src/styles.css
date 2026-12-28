@@ -1,0 +1,5101 @@
+/* Idea Tryouts, the dashboard. Every size, corner, colour, row height and time is one of the tokens below; nothing else may be used.
+   Order: tokens, ground rules, the frame, words, buttons and controls, boxes, lists, parts of one page, what lies over a page, moving, narrow windows. */
+
+/* ═══ tokens */
+:root {
+  /* text: six sizes with their line heights; two weights, 400 and 500 (a title 450) */
+  --fig: 400 40px / 44px var(--font);
+  --title: 450 28px / 34px var(--font);
+  --head: 500 17px / 24px var(--font);
+  --text: 400 15px / 22px var(--font);
+  --second: 400 14px / 19px var(--font);
+  --small: 400 13px / 18px var(--font);
+  --font: "Hanken Grotesk", "Segoe UI", sans-serif;
+  /* corners: a control 8, a box 12, a button round; 4 only shapes the keyboard's ring around words */
+  --r-ctl: 8px;
+  --r-box: 12px;
+  --r-full: 999px;
+  --r-ring: 4px;
+  /* heights: a control; the rows of ideas, people, rounds, and the line over a group of them */
+  --ctl-h: 36px;
+  --row: 76px;
+  --row-person: 64px;
+  --row-line: 52px;
+  --row-side: 44px;
+  --row-feed: 38px;
+  /* widths */
+  --menu-w: 240px;
+  --col: 1120px;
+  --side: 320px;
+  --gap: 40px;
+  --card-w: 296px;
+  /* times */
+  --quick: 0.12s;
+  --move: 0.18s;
+  --come: 0.24s;
+  --ease: cubic-bezier(0.3, 0.7, 0.3, 1);
+  --give: 0.4s cubic-bezier(0.45, 0, 0.55, 1);
+  --gold: #f1b638;
+  --gold2: #ffc750;
+  --goldink: #1b1304;
+  /* the same in both looks: the pizzeria's red, and the logo's two colours (public/icon.svg) */
+  --pizza: #c8371b;
+  --logo-green: #12775c;
+  --logo-cream: #fff6e3;
+  --white: #ffffff;
+  /* paper for a code that a phone reads: black on white, whatever the look */
+  --code: #000000;
+}
+/* the opening stands on the town's own ground by day, a shade under it, and on its sky by night */
+.whole {
+  --sky: #f4efe2;
+  --pen: #485064;
+  --open-back: #e6d5b1;
+}
+.whole[data-light="night"] {
+  --sky: #1d2433;
+  --pen: #f4efe2;
+  --open-back: #1d2433;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --menu: #0c0c0e;
+  --page: #141416;
+  --box: #1b1b1e;
+  --ctl: #27272b;
+  --ctl2: #33333a;
+  --pick: #232327;
+  --over: #212125;
+  --line: rgba(255, 255, 255, 0.075);
+  --edge: rgba(255, 255, 255, 0.09);
+  --edge2: rgba(255, 255, 255, 0.2);
+  --hover: rgba(255, 255, 255, 0.035);
+  --ink: #f4f4f6;
+  --body: #d9d9de;
+  --quiet: #a2a2ab;
+  --track: rgba(255, 255, 255, 0.11);
+  --thumb: #4a4a53;
+  --a: #f1b638;
+  --b: #f4f4f6;
+  --c: #a2a2ab;
+  --d: #a2a2ab;
+  --f: #a2a2ab;
+  --bad: #ff9a80;
+  --badfill: rgba(255, 120, 90, 0.14);
+  --dim: rgba(0, 0, 0, 0.58);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --ground: #1d1d21;
+  --mix: 26%;
+  --map-ground: #151517;
+  --map-survey: #1b1b1e;
+  --map-road: #27272b;
+  --map-main: #313136;
+  --map-lot: #1f1f23;
+  --map-shut: #19191c;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --menu: #f6f6f8;
+  --page: #ffffff;
+  --box: #ffffff;
+  --ctl: #ececf0;
+  --ctl2: #e0e0e6;
+  --pick: #e7e7ec;
+  --over: #ffffff;
+  --line: rgba(20, 20, 40, 0.085);
+  --edge: rgba(20, 20, 40, 0.12);
+  --edge2: rgba(20, 20, 40, 0.24);
+  --hover: rgba(20, 20, 40, 0.025);
+  --ink: #17171b;
+  --body: #33333a;
+  --quiet: #65656f;
+  --track: rgba(20, 20, 40, 0.1);
+  --thumb: #ffffff;
+  --a: #895e00;
+  --b: #17171b;
+  --c: #65656f;
+  --d: #65656f;
+  --f: #65656f;
+  --bad: #b83218;
+  --badfill: rgba(200, 50, 20, 0.09);
+  --dim: rgba(24, 24, 34, 0.34);
+  --shadow: 0 18px 50px rgba(20, 20, 40, 0.18), 0 2px 8px rgba(20, 20, 40, 0.08);
+  --ground: #ffffff;
+  --mix: 20%;
+  --map-ground: #e9e9ed;
+  --map-survey: #e2e2e7;
+  --map-road: #fbfbfc;
+  --map-main: #ffffff;
+  --map-lot: #dcdce2;
+  --map-shut: #e3e3e8;
+}
+
+/* ═══ ground rules */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* room is kept for the scroll bar: a page moved 15 px as one came or went */
+html {
+  background: var(--page);
+  scrollbar-gutter: stable;
+}
+/* not where a picture runs to the window's edge: the town, and New round */
+html:has(.whole, .make) {
+  scrollbar-gutter: auto;
+}
+body {
+  font: var(--text);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  overflow-x: hidden;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+dialog {
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+input::-webkit-search-cancel-button {
+  display: none;
+}
+input[type="search"] {
+  appearance: none;
+}
+#main:focus,
+h1:focus {
+  outline: none;
+}
+img {
+  display: block;
+}
+ul,
+ol {
+  list-style: none;
+}
+b {
+  font-weight: 500;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+svg.ic {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.nb {
+  white-space: nowrap;
+}
+/* comes into sight with the keyboard, as the first thing on every page */
+.skip {
+  position: fixed;
+  z-index: 30;
+  left: 12px;
+  top: 12px;
+}
+.skip:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ═══ words */
+h1,
+.h1 {
+  font: var(--title);
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h2,
+.h2 {
+  font: var(--head);
+  letter-spacing: -0.004em;
+  color: var(--ink);
+}
+.sm {
+  font: var(--small);
+  color: var(--quiet);
+}
+.ink {
+  color: var(--ink);
+}
+.bad {
+  color: var(--bad);
+}
+.fig {
+  font: var(--fig);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.link {
+  color: var(--ink);
+  border-radius: var(--r-ring);
+  text-decoration: underline;
+  text-decoration-color: var(--edge2);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--quick);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.link:disabled {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+/* ═══ the frame */
+.app {
+  display: grid;
+  grid-template-columns: var(--menu-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+.menu {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--menu);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  margin: 18px 20px 16px;
+  color: var(--ink);
+  font-weight: 500;
+  flex: none;
+}
+.brand .home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  color: inherit;
+  font-weight: 500;
+  border-radius: var(--r-ring);
+}
+.brand img {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-ring);
+}
+.brand .word {
+  margin-left: auto;
+  font: var(--small);
+  color: var(--quiet);
+}
+.menu .new {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: var(--ctl-h);
+  margin: 0 12px 14px;
+  padding: 0 9px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--edge2);
+  color: var(--ink);
+  font-weight: 500;
+  transition: background var(--quick);
+}
+.menu .new:hover {
+  background: var(--ctl);
+}
+.menu .new[aria-current] {
+  background: var(--pick);
+  border-color: transparent;
+}
+.menu ul {
+  display: grid;
+  gap: 4px;
+  padding: 0 12px;
+  flex: none;
+}
+.menu ul + ul {
+  position: relative;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.menu ul + ul::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+}
+.menu li > :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: var(--ctl-h);
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+  transition: color var(--quick);
+}
+.menu li svg {
+  color: var(--quiet);
+  transition: color var(--quick);
+}
+.menu li > :is(a, button):hover,
+.menu li > :is(a, button):hover svg {
+  color: var(--ink);
+}
+.menu li [aria-current] {
+  background: var(--pick);
+  color: var(--ink);
+  font-weight: 500;
+}
+.menu li [aria-current] svg {
+  color: var(--ink);
+}
+.menu .end {
+  margin-left: auto;
+  font: var(--small);
+  color: var(--quiet);
+}
+.menu .dot {
+  margin-left: auto;
+  margin-right: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+/* the person's own town: a picture with its words under it, in one frame. All of it is one button */
+.menu ul:last-of-type {
+  margin-bottom: 20px;
+}
+.menu .town {
+  position: relative;
+  flex: 0 1 276px;
+  min-height: 140px;
+  margin: auto 12px 12px;
+  border: 1px solid var(--edge2);
+  border-radius: var(--r-box);
+  background: var(--menu);
+  overflow: hidden;
+}
+.menu .city {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  height: 232px;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 24%);
+  mask-image: linear-gradient(transparent 0, #000 24%);
+}
+.menu .town .name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  background: var(--box);
+  color: var(--ink);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu .town .name svg {
+  color: var(--quiet);
+  transition: color var(--quick);
+}
+/* pointed at, all of it together a little lighter: the edge, the picture and the strip */
+.menu .town {
+  transition: filter var(--quick);
+}
+.menu .town:hover {
+  filter: brightness(1.08);
+}
+.city {
+  overflow: hidden;
+}
+.city .ground {
+  position: absolute;
+  aspect-ratio: 3024 / 5986;
+}
+.city img {
+  position: absolute;
+  max-width: none;
+}
+.city .base {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.city .lit {
+  transition: opacity 0.35s;
+}
+.city .lit.off {
+  opacity: 0;
+}
+
+.main {
+  min-width: 0;
+  padding: 44px 40px 72px;
+}
+.colm {
+  max-width: var(--col);
+  margin: 0 auto;
+  position: relative;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  color: var(--quiet);
+  border-radius: var(--r-ctl);
+}
+.back svg {
+  width: 16px;
+  height: 16px;
+  margin-left: -2px;
+}
+.back:hover {
+  color: var(--ink);
+}
+.colm > .back {
+  position: absolute;
+  top: -30px;
+  left: 0;
+}
+.top {
+  position: relative;
+  margin-bottom: 28px;
+}
+.top p {
+  margin-top: 6px;
+  color: var(--quiet);
+  max-width: 900px;
+  text-wrap: pretty;
+}
+.top .find {
+  position: absolute;
+  right: 0;
+  top: -1px;
+}
+.top .beside1 {
+  position: absolute;
+  right: 0;
+  top: -1px;
+  margin-top: 0;
+}
+.top .do {
+  margin-top: 16px;
+}
+.dated {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.dated span {
+  color: var(--quiet);
+}
+.top.hold {
+  min-height: 62px;
+}
+.do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  gap: var(--gap);
+}
+.two > * {
+  min-width: 0;
+}
+.gap {
+  margin-top: 44px;
+}
+.sec > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sec > h2 span {
+  font: var(--text);
+  color: var(--quiet);
+}
+.sec + .sec {
+  margin-top: 44px;
+}
+/* beside a list its head is a column head too, so the two lines meet */
+.sec.side > h2 {
+  font: var(--small);
+  color: var(--quiet);
+  align-items: flex-end;
+  height: 29px;
+  padding-bottom: 10px;
+}
+
+/* ═══ buttons and controls: one height */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--ctl-h);
+  padding: 0 16px;
+  border-radius: var(--r-full);
+  background: var(--ctl);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  transition:
+    background var(--quick),
+    transform var(--quick);
+}
+.btn:hover {
+  background: var(--ctl2);
+}
+.btn:active {
+  transform: scale(0.975);
+}
+.btn.gold {
+  background: var(--gold);
+  color: var(--goldink);
+}
+.btn.gold:hover {
+  background: var(--gold2);
+}
+.btn.lose {
+  background: var(--badfill);
+  color: var(--bad);
+}
+.btn.lose:hover {
+  background: color-mix(in srgb, var(--bad) 24%, transparent);
+}
+/* on what lies over a page the ground is lighter, and so is the button */
+.dlg .btn:not(.gold, .lose, .bare),
+.pop .btn:not(.gold, .lose, .bare),
+.toast .btn,
+.panel .btn:not(.gold) {
+  background: var(--ctl2);
+}
+.dlg .btn:not(.gold, .lose, .bare):hover,
+.pop .btn:not(.gold, .lose, .bare):hover,
+.toast .btn:hover,
+.panel .btn:not(.gold):hover {
+  background: color-mix(in srgb, var(--ctl2) 86%, var(--ink));
+}
+.btn.bare {
+  background: none;
+  color: var(--quiet);
+  font-weight: 400;
+  padding: 0 10px;
+}
+.btn.bare:hover {
+  color: var(--ink);
+  background: none;
+}
+/* the same for one that stays in the Tab order: Start round was as gold as ever while a round ran, and a press did nothing */
+.btn:is(:disabled, [aria-disabled="true"]),
+.btn:is(:disabled, [aria-disabled="true"]):hover {
+  background: var(--ctl);
+  color: var(--quiet);
+  transform: none;
+  opacity: 0.7;
+  cursor: default;
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ctl-h);
+  height: var(--ctl-h);
+  border-radius: var(--r-full);
+  color: var(--quiet);
+  flex: none;
+  transition:
+    background var(--quick),
+    color var(--quick);
+}
+.icon:hover {
+  color: var(--ink);
+}
+.icon[aria-pressed="true"]:hover {
+  color: var(--gold2);
+}
+.icon[aria-pressed="true"] {
+  color: var(--gold);
+}
+.icon[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+/* Yes and No: a pill with a thumb that slides */
+.yn {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: 124px;
+  height: var(--ctl-h);
+  border-radius: var(--r-full);
+  background: var(--ctl);
+  color: var(--ink);
+  font-weight: 500;
+  touch-action: none;
+}
+.yn button {
+  position: relative;
+  text-align: center;
+  border-radius: var(--r-full);
+  transition: color var(--quick);
+}
+.yn i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 59px;
+  border-radius: var(--r-full);
+  background: var(--thumb);
+  box-shadow: 0 0 0 1px var(--edge);
+  opacity: 0;
+  transition:
+    transform var(--move) var(--ease),
+    opacity var(--quick);
+}
+.yn[data-v="yes"] i,
+.yn[data-v="no"] i {
+  opacity: 1;
+}
+/* the thumb keeps its side while it fades away; from nothing it is there at once under the side pressed, and fades in */
+.yn[data-at="no"] i {
+  transform: translateX(59px);
+}
+.yn.first i {
+  transition: opacity var(--quick);
+}
+.yn legend {
+  float: left;
+}
+.yn[data-v="yes"] button:nth-of-type(2),
+.yn[data-v="no"] button:nth-of-type(1) {
+  color: var(--quiet);
+  font-weight: 400;
+}
+.yn:not([data-v]) button:nth-of-type(2)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--edge);
+}
+.yn:disabled {
+  opacity: 0.5;
+}
+.switch {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--ctl2);
+  flex: none;
+  transition: background var(--move);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--quiet);
+  transition:
+    transform var(--move) var(--ease),
+    background var(--move);
+}
+[aria-checked="true"] > .switch,
+.switch[aria-checked="true"] {
+  background: var(--ink);
+}
+[aria-checked="true"] > .switch::after,
+.switch[aria-checked="true"]::after {
+  transform: translateX(14px);
+  background: var(--page);
+}
+:disabled > .switch,
+.switch:disabled {
+  opacity: 0.45;
+}
+.sel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 190px;
+  height: var(--ctl-h);
+  padding: 0 10px 0 14px;
+  border-radius: var(--r-ctl);
+  background: var(--ctl);
+  color: var(--ink);
+  flex: none;
+  transition: background var(--quick);
+}
+.sel svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+.sel:hover,
+.sel[aria-expanded="true"] {
+  background: var(--ctl2);
+}
+.find,
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--ctl-h);
+  padding: 0 12px;
+  border-radius: var(--r-ctl);
+  background: var(--ctl);
+  color: var(--quiet);
+}
+.find {
+  width: 280px;
+}
+.find input,
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+.find:focus-within,
+.field:focus-within {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.find .icon,
+.field .icon {
+  width: 26px;
+  height: 26px;
+  margin-right: -6px;
+}
+.field.wrong {
+  box-shadow: 0 0 0 1.5px var(--bad);
+}
+.area {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 11px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--ctl);
+  border: 0;
+  outline: 0;
+  resize: none;
+  color: var(--ink);
+  field-sizing: content;
+}
+.area:focus {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.area[aria-invalid="true"] {
+  box-shadow: 0 0 0 1.5px var(--bad);
+}
+/* as high as a field, and as high as its words */
+.area.line1 {
+  min-height: var(--ctl-h);
+  padding: 7px 12px;
+}
+.range {
+  appearance: none;
+  width: 190px;
+  height: var(--ctl-h);
+  background: none;
+  cursor: pointer;
+  --at: 100%;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--r-full);
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 / var(--at) 100% no-repeat,
+    var(--track);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--page);
+}
+.toks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tok {
+  height: var(--ctl-h);
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition: background var(--quick);
+}
+.tok:hover {
+  background: var(--hover);
+}
+.tok[aria-pressed="true"] {
+  background: var(--ctl2);
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ═══ a box holds figures; a list never stands in one */
+.box {
+  background: var(--box);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  padding: 24px;
+}
+.bar {
+  display: block;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--track);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  transition: width 0.5s linear;
+}
+.bar.gold i {
+  background: var(--gold);
+}
+.bar.near i {
+  background: var(--bad);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+/* over two columns of a page the boxes take their gap, so that the edges meet */
+.pair.even {
+  gap: var(--gap);
+}
+.under1 {
+  margin-top: 12px;
+}
+.under1 .fold {
+  border-bottom: 0;
+}
+
+/* ═══ lists: lines, and every row of a list one height */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+th {
+  height: 32px;
+  font: var(--small);
+  color: var(--quiet);
+  text-align: left;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+thead.stay th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--page);
+  height: 40px;
+}
+th button {
+  position: relative;
+  color: inherit;
+  border-radius: var(--r-ring);
+}
+/* pressed as high as its row is */
+th button::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+th button:hover,
+th [aria-pressed="true"] {
+  color: var(--ink);
+}
+th svg.ic {
+  display: inline;
+  width: 13px;
+  height: 13px;
+  margin-left: 3px;
+  vertical-align: -2px;
+}
+/* a list whose first head is a heading: as high as the headings beside it */
+td {
+  height: var(--row);
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+td > .who {
+  align-items: flex-start;
+}
+td > .gr {
+  display: inline-block;
+  margin-top: 8px;
+}
+td > .icon,
+td > .yn {
+  margin-top: 3px;
+}
+td.mid {
+  padding-top: 27px;
+}
+td .lone {
+  padding-top: 10px;
+}
+th.r,
+td.r {
+  text-align: right;
+}
+/* the question every Yes and No under it answers */
+th.ask {
+  padding-bottom: 9px;
+  font: var(--text);
+  font-weight: 500;
+  color: var(--ink);
+}
+th:has(.g1) {
+  padding-bottom: 8px;
+}
+th .g1 {
+  font: var(--head);
+  color: var(--ink);
+}
+td.pad,
+th.pad {
+  padding-right: 32px;
+}
+tr.go {
+  position: relative;
+  z-index: 0;
+  cursor: pointer;
+}
+/* wider than what stands in it: a face lay against the edge of its own highlight */
+tr.go > td:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 -14px;
+  z-index: -1;
+  border-radius: var(--r-ring);
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity var(--quick);
+}
+/* pointing at a thing makes what is there a little lighter; it never brings up a box that wasn't there */
+tr.go:hover > td:first-child::before {
+  opacity: 1;
+}
+tr.grp td {
+  height: var(--row-side);
+  vertical-align: bottom;
+  padding: 0 0 10px;
+  font: var(--small);
+  color: var(--quiet);
+}
+tr.grp b {
+  font: var(--head);
+  color: var(--ink);
+  margin-right: 10px;
+}
+tbody + tbody tr.grp td {
+  height: 60px;
+}
+/* the list of ideas: the round, the idea, who wrote it, the two grades. Air between the columns, and more of it between two rounds */
+.rnd {
+  position: sticky;
+  top: 58px;
+}
+.rnd b {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+.rnd .sm {
+  display: block;
+  margin-top: 1px;
+  padding-right: 14px;
+}
+.roll .who {
+  gap: 12px;
+}
+.roll:not(.was) td {
+  padding-top: 21px;
+  padding-bottom: 21px;
+  height: 84px;
+}
+.roll:not(.was) td.pad {
+  padding-right: 72px;
+}
+.roll:not(.was) .l {
+  margin-top: 2px;
+}
+.roll:not(.was) .face {
+  --z: 36px;
+}
+.roll:not(.was) tbody + tbody > tr:first-child > td {
+  padding-top: 37px;
+}
+.roll:not(.was) tr.go > td:first-child::before {
+  left: 84px;
+}
+.roll:not(.was).one1 tr.go > td:first-child::before {
+  left: -14px;
+}
+.roll tr.go > td:first-child::before {
+  left: 84px;
+}
+.roll.one1 tr.go > td:first-child::before {
+  left: -14px;
+}
+.one1 .rnd {
+  position: static;
+}
+.one1 .rnd b {
+  font-weight: 400;
+  color: var(--body);
+}
+@media (max-width: 1420px) {
+  .roll:not(.was) col:nth-child(3) {
+    width: 208px !important;
+  }
+  .roll:not(.was) td.pad {
+    padding-right: 52px;
+  }
+}
+@media (max-width: 1340px) {
+  .roll.was col:nth-child(1) {
+    width: 96px !important;
+  }
+  .roll.was col:nth-child(3) {
+    width: 204px !important;
+  }
+  .roll.was col:nth-child(4),
+  .roll.was col:nth-child(5) {
+    width: 92px !important;
+  }
+  .roll.was col:nth-child(6) {
+    width: 44px !important;
+  }
+  .roll.was td.pad {
+    padding-right: 24px;
+  }
+  .roll.was tr.go > td:first-child::before {
+    left: 84px;
+  }
+  .roll.was.one1 tr.go > td:first-child::before {
+    left: -14px;
+  }
+  .roll:not(.was) col:nth-child(1) {
+    width: 88px !important;
+  }
+  .roll:not(.was) col:nth-child(3) {
+    width: 190px !important;
+  }
+  .roll:not(.was) col:nth-child(4) {
+    width: 100px !important;
+  }
+  .roll:not(.was) col:nth-child(5) {
+    width: 92px !important;
+  }
+  .roll:not(.was) td.pad {
+    padding-right: 32px;
+  }
+  .roll:not(.was) .face {
+    --z: 32px;
+  }
+  .roll:not(.was) .who {
+    gap: 10px;
+  }
+  .roll:not(.was) tr.go > td:first-child::before {
+    left: 76px;
+  }
+}
+td.go1 {
+  color: var(--quiet);
+}
+td.go1 svg {
+  display: block;
+  margin-left: auto;
+}
+td .icon {
+  margin-right: -9px;
+}
+.lines td {
+  height: var(--row-line);
+  padding: 6px 0;
+  vertical-align: middle;
+}
+.lines td.pad {
+  padding-right: 20px;
+}
+.whom td {
+  padding-right: 20px;
+}
+.lines td > .gr,
+.firm td > .gr {
+  margin-top: 0;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.who > span:last-child {
+  min-width: 0;
+  flex: 1;
+}
+.t {
+  display: block;
+  max-width: 100%;
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: break-word;
+  border-radius: var(--r-ring);
+}
+.t.plain {
+  font-weight: 400;
+  color: var(--body);
+}
+.t i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--quiet);
+  margin-left: 10px;
+}
+/* nothing is cut off: a longer line takes the room it needs, and the row grows with it */
+.l {
+  display: block;
+  font: var(--second);
+  color: var(--quiet);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.one {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fit {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+tr.gone .t,
+tr.gone .gr {
+  color: var(--quiet);
+}
+tr.gone .t {
+  font-weight: 400;
+}
+tr.gone .face {
+  opacity: 0.45;
+}
+/* the cross that takes a rejection back is as quiet as its row */
+tr.gone .icon[aria-pressed="true"] {
+  color: var(--quiet);
+}
+tr.gone .icon[aria-pressed="true"]:hover {
+  color: var(--ink);
+}
+.more {
+  display: block;
+  width: 100%;
+  height: var(--row-line);
+  color: var(--quiet);
+  border-radius: var(--r-ring);
+}
+.more:hover {
+  color: var(--ink);
+}
+.face {
+  --z: 40px;
+  display: block;
+  position: relative;
+  width: var(--z);
+  height: var(--z);
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  background: color-mix(in oklch, var(--coat, #888) var(--mix), var(--ground));
+}
+.face img {
+  width: 112%;
+  max-width: none;
+  margin: 4% 0 0 -6%;
+}
+/* a coat as dark as the page still has an edge */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.face.icon1 {
+  display: grid;
+  place-items: center;
+  background: var(--ctl2);
+  color: var(--body);
+}
+.face.icon1 svg {
+  width: 50%;
+  height: 50%;
+}
+.gr {
+  font: var(--head);
+  color: var(--c);
+}
+.gA {
+  color: var(--a);
+}
+.gB {
+  color: var(--b);
+}
+.gC {
+  color: var(--c);
+}
+.gD {
+  color: var(--d);
+}
+.gF {
+  color: var(--f);
+}
+/* large, a grade is the headline of its box: bright, whatever it is */
+.fig.gC,
+.fig.gD,
+.fig.gF {
+  color: var(--ink);
+}
+.st {
+  color: var(--quiet);
+}
+.st.now {
+  color: var(--ink);
+}
+.st.now::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 2px;
+}
+.st.bad {
+  color: var(--bad);
+}
+.feed li {
+  border-bottom: 1px solid var(--line);
+}
+.feed li > * {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: var(--row-feed);
+  padding: 9px 0;
+  font: var(--second);
+  border-radius: var(--r-ring);
+  text-wrap: pretty;
+}
+.feed a:hover {
+  color: var(--ink);
+}
+.feed .num {
+  flex: none;
+  font: var(--small);
+  color: var(--quiet);
+}
+.fold {
+  border-bottom: 1px solid var(--line);
+}
+.fold > button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: var(--row-line);
+  color: var(--ink);
+  border-radius: var(--r-ring);
+}
+.fold > button > span:nth-child(2) {
+  margin-left: auto;
+  color: var(--quiet);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fold svg {
+  color: var(--quiet);
+  transition: transform var(--move) var(--ease);
+}
+.fold > button:hover svg {
+  color: var(--ink);
+}
+.fold > [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.fold .in {
+  padding: 4px 0 24px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--quiet);
+}
+.facts dd {
+  max-width: 620px;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.facts dd small {
+  display: block;
+  margin-top: 4px;
+  font: var(--small);
+  color: var(--quiet);
+}
+
+/* ═══ a round that runs */
+.prog {
+  margin-bottom: 32px;
+}
+.prog .h {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+  min-height: 44px;
+}
+.prog .fig {
+  min-width: 92px;
+}
+.prog .run {
+  color: var(--quiet);
+  min-width: 0;
+  text-wrap: pretty;
+}
+.prog .left {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.phases {
+  display: grid;
+  gap: 4px;
+}
+.phases .sm {
+  display: block;
+  margin-top: 8px;
+  transition: color var(--move);
+}
+.phases .on {
+  color: var(--ink);
+}
+.writers td:first-child {
+  padding-right: 16px;
+}
+.writers td:nth-child(2) {
+  padding-right: 24px;
+}
+
+/* a second part of a page of Settings */
+.part2 {
+  margin-top: 40px;
+}
+.part2 > h2 {
+  margin-bottom: 14px;
+}
+#former p {
+  padding: 6px 0;
+}
+
+/* ═══ parts of one page that take turns: what is open is filled, its place never moves */
+.tabs1 {
+  display: flex;
+  gap: 4px;
+  margin-left: -14px;
+}
+.tabs1:focus {
+  outline: none;
+}
+.tabs1 button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--ctl-h);
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  color: var(--quiet);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background var(--quick),
+    color var(--quick);
+}
+.tabs1 button:hover {
+  color: var(--ink);
+}
+.tabs1 [aria-selected="true"] {
+  background: var(--ctl);
+  color: var(--ink);
+}
+.tabs1 .num {
+  font-weight: 400;
+  color: var(--quiet);
+}
+/* every other round in one list, by season */
+#rounds .tabs1 {
+  margin-bottom: 14px;
+}
+.rounds1 thead th {
+  height: 44px;
+}
+.rounds1:has(.band1) thead th {
+  height: 36px;
+  border-bottom: 0;
+}
+.rounds1 td {
+  height: var(--row-line);
+  padding: 0;
+  vertical-align: middle;
+}
+.rounds1 td.pad {
+  padding-right: 32px;
+}
+.rounds1 td > .gr {
+  margin-top: 0;
+}
+.rounds1 tr.grp td {
+  height: 50px;
+  padding: 0 0 9px;
+  vertical-align: bottom;
+  font: var(--second);
+}
+.rounds1 tbody + tbody tr.grp td {
+  height: 64px;
+}
+.rounds1 tr.grp b {
+  font: var(--text);
+  font-weight: 500;
+}
+/* a season over its rounds: a band, as wide as the light under a row that is pointed at */
+.rounds1 tr.grp td:has(> .band1),
+.rounds1 tbody + tbody tr.grp td:has(> .band1) {
+  height: auto;
+  padding: 0 0 8px;
+  border-bottom: 0;
+}
+.rounds1 tbody + tbody tr.grp td:has(> .band1) {
+  padding-top: 28px;
+}
+.band1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin: 0 -14px;
+  padding: 0 14px;
+  background: var(--pick);
+  border-radius: var(--r-ctl);
+  color: var(--body);
+}
+.rounds1 .band1 b {
+  margin-right: 6px;
+}
+.band1 img {
+  width: 26px;
+  height: 26px;
+  margin: -2px -4px 0 0;
+  object-fit: contain;
+}
+.band1 .link {
+  margin-left: auto;
+}
+.faces1 {
+  display: flex;
+}
+.faces1 .face {
+  --z: 30px;
+  margin-right: -7px;
+  box-shadow: 0 0 0 2px var(--page);
+}
+.by1 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.by1 .face {
+  --z: 26px;
+}
+.pages1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 20px;
+  color: var(--quiet);
+}
+.pages1 button:not(.icon) {
+  min-width: var(--ctl-h);
+  height: var(--ctl-h);
+  border-radius: var(--r-ctl);
+  text-align: center;
+  color: var(--body);
+}
+.pages1 button:not(.icon):hover {
+  background: var(--ctl);
+}
+.pages1 [aria-current="page"] {
+  background: var(--pick);
+  color: var(--ink);
+  font-weight: 500;
+}
+.pages1 .icon:disabled {
+  opacity: 0.35;
+}
+.feed1 {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* ═══ rating: the list, and one bar at its foot that stays in sight */
+.tally {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 72px;
+  margin-top: -1px;
+  background: var(--page);
+  border-top: 1px solid var(--line);
+}
+.tally > i {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--ink);
+  transition: width var(--come) var(--ease);
+}
+.tally > span {
+  flex: 1;
+  min-width: 0;
+  color: var(--quiet);
+}
+.tally b {
+  color: var(--ink);
+  margin-right: 14px;
+}
+.after {
+  margin-top: 20px;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.after.bad {
+  color: var(--bad);
+}
+/* a page with nothing on it yet: who will fill it stands there */
+.crew {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+  height: 232px;
+  padding: 0 24px;
+}
+.crew img {
+  height: 148px;
+  width: auto;
+}
+
+/* ═══ three things that happen */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.steps .pic {
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.steps .pic .bust {
+  height: 96px;
+  width: auto;
+  margin-right: -18px;
+}
+.steps .pic .yn {
+  margin-bottom: 28px;
+}
+.steps h2 {
+  margin-bottom: 4px;
+}
+.steps p {
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+/* ═══ what is read: an idea, a person */
+.read {
+  width: 100%;
+  min-width: 0;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 44px 56px 72px;
+}
+.read .lead {
+  margin-top: 6px;
+  max-width: 640px;
+  text-wrap: pretty;
+}
+.read .by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--quiet);
+}
+.read .by .face {
+  --z: 28px;
+}
+.read .by :is(a, button) {
+  color: var(--body);
+}
+.read .acts {
+  margin: 22px 0 28px;
+  min-height: var(--ctl-h);
+}
+/* as wide as the longer of its two words, so that a press moves nothing beside it */
+.save1 {
+  min-width: 76px;
+}
+.reject1 {
+  min-width: 94px;
+}
+.acts .field {
+  width: 240px;
+}
+.gap1 {
+  margin-top: 16px;
+}
+.next1 {
+  margin-top: 28px;
+}
+.seats {
+  margin-top: 16px;
+}
+.read .said {
+  margin-top: -14px;
+  margin-bottom: 24px;
+  color: var(--quiet);
+}
+.pair .box .big,
+.marks1 .big {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 4px 0 12px;
+  color: var(--ink);
+}
+.read .facts {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.read .folds {
+  margin-top: 0;
+}
+/* ═══ one idea on one page: its head and all there is about it, and beside that its grades and what the page has */
+.idea1.read {
+  max-width: calc(var(--col) + 80px);
+  padding: 44px 40px 72px;
+}
+.near1 {
+  display: flex;
+  gap: 20px;
+}
+.near1 button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--quiet);
+  border-radius: var(--r-ring);
+  transition: color var(--quick);
+}
+.near1 button:hover {
+  color: var(--ink);
+}
+.two1 {
+  display: grid;
+  grid-template: "head side" auto "parts side" 1fr / minmax(0, 1fr) var(--side);
+  column-gap: var(--gap);
+}
+.two1 > :first-child {
+  grid-area: head;
+}
+.two1 > :last-child {
+  grid-area: parts;
+}
+.two1 > aside {
+  grid-area: side;
+  position: sticky;
+  top: var(--stays, 24px);
+  align-self: start;
+}
+.two1 .gap1 {
+  margin: 0 0 32px;
+}
+.two1 .after {
+  margin: 20px 0 28px;
+}
+.part1 {
+  scroll-margin-top: 24px;
+}
+.part1 + .part1 {
+  margin-top: 40px;
+}
+.part1 > h2 {
+  margin-bottom: 8px;
+}
+.part1 .facts {
+  margin-top: 0;
+}
+/* the two grades: under each letter who gave which */
+.marks1 {
+  padding: 18px 20px 20px;
+}
+.marks1 section + section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.marks1 .big {
+  margin: 0;
+}
+.marks1 .fig {
+  font: var(--title);
+}
+.marks1 > p {
+  margin: 4px 0 14px;
+}
+.marks1 > .num {
+  display: block;
+  margin-top: 8px;
+}
+.gave1 {
+  margin-top: 8px;
+}
+.gave1 li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0;
+}
+.gave1 .fs {
+  display: flex;
+  flex-wrap: wrap;
+}
+.gave1 .face {
+  --z: 26px;
+  margin-right: -6px;
+  box-shadow: 0 0 0 2px var(--box);
+}
+.marks1 section > p {
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.toc1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 28px;
+  padding-left: 20px;
+}
+.toc1 > .sm {
+  margin-bottom: 6px;
+}
+.toc1 button {
+  padding: 5px 0;
+  color: var(--quiet);
+  border-radius: var(--r-ring);
+  transition: color var(--quick);
+}
+.toc1 button:hover,
+.toc1 [aria-current] {
+  color: var(--ink);
+}
+.toc1 .num {
+  margin-left: 8px;
+  color: var(--quiet);
+}
+.seats h3 {
+  font: var(--second);
+  color: var(--quiet);
+}
+.how2 {
+  max-width: 640px;
+}
+.facts dd p + p {
+  margin-top: 12px;
+}
+.facts dd b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.said1 {
+  display: grid;
+  grid-template-columns: 28px 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 10px 0;
+}
+.said1 .face {
+  --z: 28px;
+}
+.said1 .gr {
+  line-height: 28px;
+}
+.said1 p {
+  padding-top: 3px;
+}
+.said1 .sm {
+  display: block;
+}
+.dotted {
+  position: relative;
+}
+.dotted .pop {
+  left: 50%;
+  bottom: 28px;
+  translate: -50%;
+}
+.dots {
+  text-decoration: underline dotted var(--quiet);
+  text-underline-offset: 4px;
+  border-radius: var(--r-ring);
+}
+
+/* ═══ saved: an idea, how to try it out, and what came of it */
+/* an idea that is being tried out is the headline of its part */
+tr.opened .who .t {
+  font: var(--head);
+}
+tr.trial > td {
+  height: auto;
+  padding: 0;
+}
+.try {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  gap: var(--gap);
+  padding: 4px 0 28px 54px;
+}
+.try .facts > div:last-child {
+  border-bottom: 0;
+}
+.try .facts > div {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+/* what is in it starts where the grades over it start */
+.count {
+  display: flex;
+  flex-direction: column;
+  margin: 16px 0;
+  padding: 20px 27px;
+}
+.try .count {
+  height: calc(100% - 32px);
+}
+.try .count > .do {
+  margin-top: auto;
+}
+.count .q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 16px;
+  margin-bottom: 12px;
+}
+.words2 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.pip {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--edge2);
+  transition:
+    background var(--quick),
+    box-shadow var(--quick);
+}
+.pip.yes {
+  background: var(--ink);
+  box-shadow: none;
+}
+.pip.no {
+  box-shadow: inset 0 0 0 1.5px var(--quiet);
+}
+.pip.no::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--quiet);
+  transform: rotate(-45deg);
+}
+.count .due {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.count .due .do,
+.count .due .fields {
+  margin: 12px 0 0;
+}
+.fields {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.fields .nm {
+  display: block;
+  margin-bottom: 6px;
+}
+.fields .un {
+  display: block;
+  margin-top: 6px;
+}
+.two2 {
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+}
+.todo {
+  padding-left: 18px;
+  list-style: decimal;
+  color: var(--body);
+}
+.fields .field {
+  width: 100%;
+}
+
+.sel.slim {
+  min-width: 0;
+}
+.filters {
+  margin-bottom: 20px;
+}
+.more1 {
+  margin-top: 20px;
+}
+.told {
+  max-width: 680px;
+  margin-bottom: 14px;
+}
+.told .sm {
+  display: block;
+}
+.told p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* fourteen lines, and the way to the rest under them */
+.told p.cut {
+  max-height: 308px;
+  overflow: hidden;
+}
+.told .link {
+  margin-top: 6px;
+}
+.bare1 {
+  display: block;
+  margin-left: auto;
+  border-radius: var(--r-ring);
+}
+
+/* ═══ side by side */
+.cmp th.c {
+  height: auto;
+  padding: 0 24px 16px 0;
+  white-space: normal;
+  vertical-align: top;
+}
+.cmp th.c .t {
+  font: var(--head);
+  letter-spacing: 0;
+  white-space: normal;
+  color: var(--ink);
+}
+.cmp td {
+  height: auto;
+  padding: 16px 24px 16px 0;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.cmp td:first-child {
+  color: var(--quiet);
+}
+.cmp td small {
+  display: block;
+  margin-top: 4px;
+  font: var(--small);
+  color: var(--quiet);
+}
+.pick4 {
+  margin-bottom: 28px;
+}
+.un1 {
+  margin: 14px 0 4px;
+}
+.cmpwrap {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ctl2) transparent;
+}
+.cmp {
+  min-width: calc(150px + var(--n) * 210px);
+}
+.cmp .big {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+/* ═══ people: the AI once at the left, its people beside it */
+.firm {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.firm.h th {
+  height: 31px;
+  border-bottom: 0;
+}
+.firm.h > .sm {
+  align-self: end;
+  padding-bottom: 10px;
+}
+.later {
+  padding: 44px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.strip a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--row-person);
+  min-width: 0;
+  border-radius: var(--r-ring);
+}
+.strip a > span:last-child {
+  min-width: 0;
+}
+.strip .t {
+  white-space: nowrap;
+}
+
+.firm .ai {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--row-person);
+}
+.firm .ai img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.firm td {
+  height: var(--row-person);
+  padding: 6px 0;
+  vertical-align: middle;
+}
+.firm td > .who {
+  align-items: center;
+}
+.firm table tr:last-child td {
+  border-bottom: 0;
+}
+/* a line holds an AI's people together, and its name is as quiet as a head: it is no button (the owner's pick of 2026-12-27) */
+.firm .ai h2 {
+  font: var(--text);
+  color: var(--quiet);
+}
+.firm:not(.h) > :last-child {
+  position: relative;
+}
+.firm:not(.h) > :last-child::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: var(--r-full);
+  background: var(--edge2);
+}
+
+/* ═══ one person: in the column of every page, the staff card hangs at the left and what is theirs stands beside it */
+.one2 {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: var(--card-w) minmax(0, 1fr);
+  gap: 56px;
+  width: 100%;
+  max-width: calc(var(--col) + 80px);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.one2 > .read {
+  max-width: none;
+  padding: 44px 0 72px;
+}
+.card1 {
+  position: sticky;
+  top: var(--stays, 0);
+  align-self: start;
+  padding: 0 0 28px;
+}
+.hang {
+  position: relative;
+  margin-top: 72px;
+  height: max-content;
+  transform-origin: 50% -72px;
+  animation: hang 0.9s var(--ease);
+}
+.hang.still {
+  animation: none;
+}
+.strap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 22px);
+  width: 20px;
+  height: 150px;
+  margin-left: -10px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 24% 76%, rgba(0, 0, 0, 0.3)),
+    color-mix(in oklab, var(--hue) 74%, #101010);
+}
+.clip {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 8px;
+  width: 14px;
+  height: 28px;
+  margin-left: -7px;
+  border-radius: 3px 3px 7px 7px;
+  background: linear-gradient(90deg, #5e5e5e, #d9d9d9 38%, #f4f4f4 50%, #a8a8a8 66%, #5a5a5a);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.staff {
+  position: relative;
+  padding: 36px 14px 18px;
+  background: var(--box);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow);
+}
+.staff::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 44px;
+  height: 8px;
+  margin-left: -22px;
+  border-radius: var(--r-full);
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.staff .from {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.staff .from img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.staff .from .sm {
+  margin-left: auto;
+}
+.staff .photo {
+  height: 220px;
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: radial-gradient(
+    78% 62% at 50% 40%,
+    color-mix(in oklab, var(--hue) 56%, #cfcfcf 12%),
+    color-mix(in oklab, var(--hue) 50%, #141414) 62%,
+    color-mix(in oklab, var(--hue) 34%, #121212)
+  );
+}
+[data-theme="light"] .staff .photo {
+  background: radial-gradient(
+    80% 64% at 50% 40%,
+    color-mix(in oklab, var(--hue) 26%, #fff),
+    color-mix(in oklab, var(--hue) 46%, #f2f2f2) 70%,
+    color-mix(in oklab, var(--hue) 58%, #e4e4e4)
+  );
+}
+.staff .photo img {
+  height: 212px;
+  width: auto;
+  max-width: none;
+}
+.staff h1 {
+  margin-top: 16px;
+}
+.staff .job {
+  color: var(--quiet);
+  margin-top: 2px;
+}
+.staff .lvl {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.staff .lvl p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+/* who they are, in a few words under their card */
+.about1 {
+  margin: 24px 2px 0;
+}
+.about1 div + div {
+  margin-top: 14px;
+}
+.about1 dt {
+  font: var(--small);
+  color: var(--quiet);
+}
+.about1 dd {
+  margin-top: 1px;
+  font: var(--second);
+  color: var(--body);
+  text-wrap: pretty;
+}
+.about1 .nb {
+  color: var(--quiet);
+}
+.habits1 dd {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.habits1 svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  color: var(--quiet);
+}
+.habits1 b {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+/* the way back to everybody, and at the same height the way to the next of them */
+.step2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.step2 > a:last-child:not(:first-child) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--quiet);
+  border-radius: var(--r-ring);
+  transition: color var(--quick);
+}
+.step2 > a:last-child:not(:first-child):hover {
+  color: var(--ink);
+}
+.step2 svg {
+  width: 16px;
+  height: 16px;
+}
+.says1 {
+  margin-bottom: 24px;
+}
+.one2 .pair .box .big {
+  margin-bottom: 0;
+}
+.one2 .tabs1 {
+  margin-top: 28px;
+  margin-bottom: 14px;
+}
+/* what somebody did, round by round: a line down the left, a dot for each round */
+.story1 {
+  margin-top: 22px;
+  scroll-margin-top: 24px;
+}
+.story1 > li {
+  position: relative;
+  padding: 0 0 30px 32px;
+}
+.story1 > li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: -10px;
+  width: 1px;
+  background: var(--edge2);
+}
+.story1 > li:last-child::before {
+  display: none;
+}
+.story1 > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--r-full);
+  background: var(--page);
+  border: 2px solid var(--quiet);
+}
+.story1 h3 {
+  font: var(--text);
+  font-weight: 500;
+  color: var(--ink);
+}
+.story1 h3 span {
+  margin-left: 10px;
+  font: var(--small);
+  color: var(--quiet);
+}
+.did1 {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+.did1 > svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  color: var(--quiet);
+}
+.gr1 {
+  display: flex;
+  gap: 18px;
+  white-space: nowrap;
+}
+.cols2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px var(--gap);
+  margin-top: 36px;
+}
+.item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item b {
+  display: block;
+  color: var(--ink);
+}
+button.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  transition: background var(--quick);
+}
+button.item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+button.item:hover .t {
+  color: var(--ink);
+}
+button.item:hover svg {
+  color: var(--ink);
+}
+.item span {
+  color: var(--quiet);
+}
+.words p + p {
+  margin-top: 12px;
+}
+
+.t.wrap {
+  white-space: normal;
+}
+.whom td.person {
+  height: var(--row-person);
+}
+.pair.even .big {
+  margin-bottom: 0;
+}
+.read .folds.gap {
+  margin-top: 44px;
+}
+.topline {
+  border-top: 1px solid var(--line);
+}
+
+/* ═══ usage: the AI that is picked at the top, all of them under it */
+.picked {
+  margin-bottom: 28px;
+  padding: 0;
+}
+/* room for two lines, so that picking another AI moves nothing under it */
+.picked header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 92px;
+  padding: 12px 20px;
+}
+.picked header > img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.picked header > div:nth-of-type(1) {
+  flex: 1;
+  min-width: 0;
+}
+.picked header p {
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.three1 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.three1 .fg {
+  padding: 16px 20px 18px;
+}
+.three1 .fg + .fg {
+  border-left: 1px solid var(--line);
+}
+.three1 .hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.three1 .link.sm {
+  color: var(--quiet);
+  font: var(--small);
+}
+.three1 .link.sm:hover {
+  color: var(--ink);
+}
+.three1 .fig {
+  display: block;
+  margin: 4px 0;
+  white-space: nowrap;
+}
+.three1 .fg > .sm:last-child {
+  display: block;
+  min-height: 18px;
+}
+.three1 .fig.bad {
+  color: var(--bad);
+}
+.chg {
+  display: block;
+  margin: 8px 0;
+  max-width: 180px;
+}
+.usage td {
+  height: var(--row-person);
+  padding: 6px 0;
+  vertical-align: middle;
+}
+.usage td:first-child,
+.usage th:first-child {
+  padding-left: 21px;
+}
+.ai1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink);
+  font-weight: 500;
+  border-radius: var(--r-ring);
+}
+.ai1 img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+[data-theme="dark"] img.dark {
+  filter: brightness(1.75);
+}
+.lim {
+  display: grid;
+  grid-template-columns: 140px 112px;
+  gap: 12px;
+  align-items: center;
+}
+.also {
+  margin-left: 10px;
+  font: var(--small);
+  color: var(--quiet);
+  white-space: nowrap;
+}
+tr.opened > td {
+  border-bottom-color: transparent;
+}
+tr.inside > td {
+  height: auto;
+  padding: 0 0 28px 64px;
+  vertical-align: top;
+}
+
+/* ═══ a new round: what you set at the left, your town at the right */
+.make {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(400px, 1fr);
+  min-height: 100vh;
+}
+.form {
+  padding: 44px 40px 72px;
+}
+.form h1 {
+  margin-bottom: 18px;
+}
+.askbox {
+  position: relative;
+  margin-bottom: 24px;
+}
+.askbox .area {
+  min-height: 104px;
+  padding-bottom: 40px;
+}
+.under {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+.under .link {
+  margin-left: auto;
+  pointer-events: auto;
+}
+.part {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.part > .sm {
+  padding-top: 9px;
+}
+.part > .btn.bare {
+  margin-left: -12px;
+}
+.picker {
+  position: relative;
+  flex: none;
+  color: var(--ink);
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--row-line);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.opt > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.opt .switch {
+  margin-right: 0;
+}
+.beside1 {
+  align-items: center;
+  margin-top: 18px;
+}
+.beside1 .st {
+  margin-left: 4px;
+}
+.dlg .fields.ways {
+  margin: 4px 0 0;
+}
+.ways .sel,
+.ways .picker {
+  width: 100%;
+}
+.ways .picker {
+  display: block;
+}
+.sws {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin-top: -10px;
+}
+.sws > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.sws > button:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.sws > button:nth-last-child(2):nth-child(even) {
+  border-bottom: 1px solid var(--line);
+}
+.sws img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.sws > button > span:nth-of-type(1) {
+  flex: 1;
+  min-width: 0;
+}
+.sws b {
+  display: block;
+  line-height: 20px;
+  color: var(--ink);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--menu);
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+/* the six buildings in the middle of what room there is, however wide or high the window */
+.stage .city {
+  container-type: size;
+}
+.stage .ground {
+  --w: max(125cqw, 72cqh);
+  width: var(--w);
+  left: calc(50cqw - 0.499 * var(--w));
+  top: calc(39cqh - 1.1125 * var(--w));
+}
+.stage .city {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 18%, #000 62%, transparent 92%);
+  mask-image: linear-gradient(transparent 0, #000 18%, #000 62%, transparent 92%);
+}
+.sumup {
+  position: absolute;
+  left: 50%;
+  width: min(456px, calc(100% - 48px));
+  transform: translateX(-50%);
+  bottom: 32px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px 24px;
+}
+.sumup dl {
+  display: grid;
+  gap: 10px;
+  min-height: 118px;
+  align-content: start;
+  margin-bottom: 20px;
+}
+.sumup dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.sumup dt {
+  color: var(--quiet);
+}
+.sumup dd {
+  color: var(--ink);
+}
+.sumup dd.bad {
+  color: var(--bad);
+}
+.sumup .why {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sumup .btn {
+  width: 100%;
+}
+
+.kind1 {
+  margin-top: 12px;
+}
+.mine1:not(:empty) {
+  margin: -12px 0 16px;
+}
+.told1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+}
+.told1 + .told1 {
+  margin-top: 4px;
+}
+.told1 > :first-child {
+  flex: 1;
+}
+.told1 .link {
+  flex: none;
+}
+.more2 {
+  display: block;
+}
+.un2 {
+  margin-top: 8px;
+}
+
+/* ═══ settings: one control to a line */
+/* its name, what it does, its control: something stands between a name and the switch at the other side */
+.set {
+  border-bottom: 1px solid var(--line);
+}
+.set .r1 {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) auto;
+  gap: 0 var(--gap);
+  align-items: center;
+  min-height: var(--row-person);
+  padding: 10px 0;
+  color: var(--ink);
+}
+.set .r1 > * {
+  min-width: 0;
+}
+.set.f .r1 {
+  align-items: start;
+  padding: 20px 0;
+}
+.set.f .r1 > span {
+  padding-top: 7px;
+}
+.set.f .r1 > div {
+  position: relative;
+  grid-column: 2 / -1;
+}
+/* that it was saved stands in the room under the field, which is there already: every save moved the page down and up again */
+.set.f .un[role="status"] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 1px);
+  margin: 0;
+}
+.set.f .field {
+  max-width: 360px;
+}
+.mid2 {
+  margin-left: calc(320px + var(--gap));
+  padding-bottom: 20px;
+}
+.subs {
+  margin-bottom: -8px;
+}
+.subs > .st,
+.subs > form {
+  padding-bottom: 14px;
+}
+.own1 {
+  margin-top: 20px;
+}
+.sub1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  min-height: var(--row-line);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.sub1 .n1 {
+  flex: 1;
+  color: var(--quiet);
+}
+.sub1 .end {
+  gap: 10px;
+}
+.sub1 .mark {
+  margin-right: 4px;
+}
+.sub1 p.bad {
+  flex-basis: 100%;
+  margin: 2px 0 4px;
+  text-align: right;
+}
+.takes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 10px;
+  color: var(--body);
+}
+.after.mid2 {
+  padding: 0;
+}
+.set .sm {
+  display: block;
+}
+.set .end {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.set .mark {
+  font: var(--small);
+  color: var(--quiet);
+}
+.set .mark.bad {
+  color: var(--bad);
+}
+.set .ai1 img {
+  width: 40px;
+  height: 40px;
+}
+/* the first of them on the line of the row's name */
+.steps1 {
+  counter-reset: n;
+  padding-top: 7px;
+}
+.steps1 li {
+  counter-increment: n;
+  display: flex;
+  gap: 12px;
+}
+.steps1 li + li {
+  margin-top: 12px;
+}
+.steps1 li::before {
+  content: counter(n);
+  width: 16px;
+  flex: none;
+  color: var(--quiet);
+}
+
+.menu li > .deep {
+  padding-left: 14px;
+}
+.key1 .do {
+  flex-wrap: nowrap;
+}
+.key1 .field {
+  flex: 1;
+  max-width: 420px;
+}
+.key1 p {
+  margin-top: 10px;
+}
+.wide1 .field {
+  width: 320px;
+}
+.set .un {
+  display: block;
+  margin-top: 6px;
+}
+.code1 {
+  letter-spacing: 0.08em;
+}
+.qr {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--r-ctl);
+  background: var(--white);
+  fill: var(--code);
+}
+
+/* ═══ what lies over a page */
+
+dialog.dlg {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+dialog.dlg::backdrop {
+  background: var(--dim);
+  animation: come var(--quick) linear;
+}
+.dlg {
+  width: 440px;
+  max-width: calc(100vw - 48px);
+  background: var(--over);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow);
+  padding: 22px 24px 24px;
+}
+.dlg h2 + p,
+.pop h2 + p {
+  margin-top: 6px;
+}
+.dlg p,
+.pop.ask p {
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.dlg p.bad {
+  color: var(--bad);
+}
+.acts1 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+.acts1 > :first-child:not(:only-child).first {
+  margin-right: auto;
+}
+.dlg.form1 {
+  width: 560px;
+}
+/* longer than the window, its fields scroll under Cancel and Save */
+.dlg.form1 .acts1 {
+  position: sticky;
+  bottom: -24px;
+  margin: 10px -24px -24px;
+  padding: 14px 24px 24px;
+  background: var(--over);
+  z-index: 1;
+}
+.dlg .fields {
+  margin: 20px 0 0;
+  gap: 16px;
+}
+.nums {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nums .field {
+  width: 64px;
+}
+.nums input {
+  text-align: center;
+}
+.dlg ul.what {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.dlg ul.what li {
+  display: flex;
+  gap: 10px;
+  color: var(--ink);
+}
+.dlg ul.what svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--quiet);
+}
+.dlg.wel {
+  width: 560px;
+  padding: 0;
+  overflow: hidden;
+}
+.wel .city {
+  position: relative;
+  height: 228px;
+  -webkit-mask-image: linear-gradient(#000 74%, transparent);
+  mask-image: linear-gradient(#000 74%, transparent);
+}
+/* every step is one height, 456, so that nothing moves from one to the next */
+.wel .words1 {
+  padding: 24px 28px 28px;
+  min-height: 226px;
+  display: flex;
+  flex-direction: column;
+}
+.wel .words1.tall {
+  min-height: 454px;
+}
+.wel h1 + p {
+  margin-top: 6px;
+}
+.wel .acts1 {
+  margin-top: auto;
+  padding-top: 24px;
+}
+/* as wide as the longest of its steps, so that the buttons beside it stay where they are */
+.wel .acts1 .gold {
+  min-width: 184px;
+}
+.wel .try1 {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.wel .try1 .who {
+  padding: 16px 0;
+}
+.wel .try1 .ask1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.wel .got {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 28px;
+  align-content: start;
+  min-height: 92px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.wel .got .gr {
+  margin-right: 8px;
+}
+.wel .got .sm {
+  display: block;
+}
+.wel .got p {
+  grid-column: 1 / -1;
+}
+.wel .got.wait {
+  display: block;
+  color: var(--quiet);
+}
+.dlg.cer {
+  width: 640px;
+  padding: 0;
+  overflow: hidden;
+}
+.cer .stage1 {
+  position: relative;
+  height: 280px;
+  background: var(--menu);
+}
+.cer .stage1.group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  justify-items: center;
+  height: 232px;
+  padding: 0 28px;
+  background: var(--box);
+  border-bottom: 1px solid var(--line);
+}
+.cer .stage1.group img {
+  height: 200px;
+  width: auto;
+}
+.cer .who3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px -28px 0;
+  padding: 0 28px;
+  text-align: center;
+}
+.cer .who3 .l {
+  margin-top: 2px;
+}
+.cer .city {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.cer .words1 {
+  padding: 20px 28px 28px;
+}
+
+.cer .three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.cer .three .fig {
+  display: block;
+}
+.pop {
+  position: absolute;
+  z-index: 22;
+  background: var(--over);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow);
+}
+/* at its button: under it, or over it where the window ends; and from the side that has room */
+.asks,
+.picker {
+  position: relative;
+  display: inline-block;
+}
+.pop.down {
+  top: calc(100% + 6px);
+}
+.pop.up {
+  bottom: calc(100% + 6px);
+}
+.pop.from-left {
+  left: 0;
+}
+.pop.from-right {
+  right: 0;
+}
+.pop.list {
+  padding: 6px;
+  min-width: 190px;
+}
+.pop.list.long {
+  max-height: 308px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ctl2) transparent;
+}
+.pop.list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: var(--ctl-h);
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+  color: var(--ink);
+}
+.pop.list button:hover,
+.pop.list button:focus-visible {
+  background: var(--ctl);
+}
+.pop.list svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+.pop.ask {
+  width: 360px;
+  padding: 18px 20px 20px;
+}
+.pop.ask .acts1 {
+  margin-top: 18px;
+}
+.pop.ask.three {
+  width: 480px;
+}
+.pop.tip {
+  padding: 8px 12px;
+  font: var(--small);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.toast {
+  position: fixed;
+  z-index: 24;
+  left: var(--menu-w);
+  right: 0;
+  bottom: 20px;
+  width: max-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 48px;
+  max-width: calc(100vw - var(--menu-w) - 48px);
+  padding: 5px 6px 5px 18px;
+  border-radius: var(--r-full);
+  background: var(--over);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.toast:not(:has(.btn)) {
+  padding-right: 18px;
+}
+/* a line at the foot of the list, or one that stays, has the place: the short one stands over it */
+body:has(.tally) .toast:not(.stays),
+body:has(.toast.stays) .toast:not(.stays) {
+  bottom: 88px;
+}
+/* a warning, for as long as it is true: the sign everybody knows, what is wrong, and under it what that means */
+.toast.stays {
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 560px;
+  padding: 13px 20px 13px 16px;
+  border-radius: var(--r-box);
+  border-color: color-mix(in srgb, var(--bad) 50%, transparent);
+}
+.toast.stays svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--bad);
+}
+.toast.stays b {
+  display: block;
+  font-weight: 500;
+}
+.toast.stays span span {
+  font: var(--second);
+  color: var(--quiet);
+}
+/* while the town is watched the menu is gone, and the line stands in the middle of the window */
+.over:has(.whole.watch) ~ * .toast {
+  left: 0;
+}
+/* where it would run into the town's buttons it stands over them */
+@media (max-width: 1340px) {
+  .over ~ * .toast {
+    bottom: 80px;
+  }
+  body:has(.over ~ * .toast.stays) .toast:not(.stays) {
+    bottom: 160px;
+  }
+}
+
+/* ═══ the town's own page: its picture over the whole window, the menu of every page on its left, and three things over the rest */
+.app.over {
+  display: block;
+}
+.over > .menu {
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  width: var(--menu-w);
+  transition: transform var(--give);
+}
+/* nothing is painted under the opening, and watching the town clears the menu away as well */
+.over:has(.whole.unpainted) > .menu {
+  visibility: hidden;
+}
+.over:has(.whole.watch) > .menu {
+  transform: translateX(-100%);
+}
+.whole {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--menu);
+}
+/* the round that runs, made as Rounds has it; or a line for whatever else goes on */
+.sign1 {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--menu-w) + 20px);
+  top: 20px;
+  width: 372px;
+  max-width: calc(100vw - var(--menu-w) - 40px);
+  padding: 14px 18px;
+  background: var(--box);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow);
+  color: var(--body);
+  transition: border-color var(--quick);
+}
+a.sign1:hover {
+  border-color: var(--edge2);
+}
+.sign1 .h {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: var(--quiet);
+}
+.sign1 b {
+  color: var(--ink);
+}
+.sign1 .phases {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sign1.line1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: max-content;
+  max-width: min(460px, calc(100vw - var(--menu-w) - 40px));
+}
+.sign1.line1 .link {
+  flex: none;
+}
+.tools1 {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  background: var(--box);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow);
+}
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--ctl-h);
+  padding: 0 14px 0 12px;
+  border-radius: var(--r-ctl);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--quick);
+}
+.tool.bare {
+  width: 38px;
+  padding: 0;
+}
+.tool:hover,
+.tool[aria-expanded="true"] {
+  background: var(--ctl);
+}
+.tool[aria-disabled="true"] {
+  background: none;
+  color: var(--quiet);
+  opacity: 0.5;
+  cursor: default;
+}
+/* at the foot of the menu: how large the town is. All of it is one button */
+.size1 {
+  display: block;
+  margin: auto 12px 14px;
+  padding: 13px 14px 12px;
+  background: var(--box);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  transition: border-color var(--quick);
+}
+.size1:hover,
+.size1[aria-expanded="true"] {
+  border-color: var(--edge2);
+}
+.size1 .h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.size1 .h svg:first-child {
+  display: none;
+}
+.size1 .h svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+.size1 .sm {
+  display: block;
+  margin-top: 8px;
+}
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.ladder button {
+  padding: 8px 0 4px;
+  text-align: center;
+  font: var(--small);
+  color: var(--quiet);
+  border-radius: var(--r-ctl);
+}
+.ladder button:hover,
+.ladder [aria-selected="true"] {
+  color: var(--ink);
+}
+.ladder [aria-selected="true"] {
+  background: var(--ctl);
+}
+.ladder i {
+  display: block;
+  height: 6px;
+  margin-bottom: 5px;
+  border-radius: var(--r-full);
+  background: var(--track);
+  overflow: hidden;
+}
+.ladder b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+}
+.panel.grown {
+  left: calc(var(--menu-w) + 20px);
+  right: auto;
+  top: auto;
+  bottom: 20px;
+  width: 372px;
+  max-height: calc(100vh - 40px);
+  padding: 18px 20px 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ctl2) transparent;
+}
+.panel.grown .hd {
+  align-items: flex-start;
+}
+/* the whole town at a size, with what is new in it in its colour, and the same from near in its corner */
+.grown figure {
+  position: relative;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+}
+.grown figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.grown figure img + img {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 128px;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--edge2);
+  border-radius: var(--r-ctl);
+  box-shadow: var(--shadow);
+}
+/* the longest of the eight has two lines: nothing under it moves when another is pressed */
+.size2 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: baseline;
+  min-height: 70px;
+  margin: 10px 0 14px;
+}
+.size2 b {
+  font: var(--head);
+  color: var(--ink);
+}
+.size2 .num {
+  font: var(--small);
+  color: var(--quiet);
+}
+.size2 p {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+.grown h3 {
+  font: var(--text);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.pts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  font: var(--second);
+}
+.pts .num {
+  color: var(--ink);
+}
+.pts + .sm {
+  margin-top: 10px;
+}
+.panel.view1 {
+  top: auto;
+  bottom: 80px;
+  width: 304px;
+  padding: 14px 16px 10px;
+}
+.view1 .opt {
+  padding: 6px 0;
+}
+.view1 .opt:last-of-type {
+  margin-bottom: 6px;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 8px;
+  border-radius: var(--r-ctl);
+  background: var(--ctl);
+}
+.seg button {
+  height: 36px;
+  border-radius: var(--r-ctl);
+  text-align: center;
+  font-weight: 500;
+  color: var(--quiet);
+  transition:
+    background var(--quick),
+    color var(--quick);
+}
+.seg button:disabled {
+  opacity: 0.5;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--thumb);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.vb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 16px);
+  height: 40px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: var(--r-ctl);
+  color: var(--ink);
+  transition: background var(--quick);
+}
+.vb:hover:not(:disabled) {
+  background: var(--ctl);
+}
+.vb:disabled {
+  color: var(--quiet);
+  opacity: 0.6;
+}
+.vb svg {
+  color: var(--quiet);
+}
+.opt .sel:disabled {
+  opacity: 0.6;
+}
+/* the 3D town itself (town.js): the app's own scene, and the names it places. It comes over the photograph once it is drawn */
+.live3d,
+.ghost1 {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.live3d {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--give);
+}
+.whole.up .live3d {
+  opacity: 1;
+  pointer-events: auto;
+}
+.whole.up.flat .live3d {
+  pointer-events: none;
+}
+/* while it opens: its outline in glass, from the view it opens on (the app's own drawing) */
+.ghost1 {
+  background: var(--sky);
+  transition: visibility 0s 0.5s;
+}
+.whole.up .ghost1 {
+  visibility: hidden;
+}
+.still1 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the outline of the town while it loads stands beside the menu, where the town will */
+.ghost {
+  --ghost-sheen: var(--white);
+  position: absolute;
+  inset: 0 0 0 var(--menu-w);
+  width: calc(100% - var(--menu-w));
+}
+.whole[data-light="night"] .ghost {
+  --ghost-sheen: var(--pen);
+}
+.ghost-block {
+  fill: color-mix(in srgb, var(--pen) 6%, transparent);
+  stroke: color-mix(in srgb, var(--pen) 34%, transparent);
+}
+.ghost-face {
+  stroke: color-mix(in srgb, var(--pen) 34%, transparent);
+  stroke-linejoin: round;
+}
+.ghost-top {
+  fill: color-mix(in srgb, var(--white) 70%, transparent);
+}
+.ghost-ew {
+  fill: color-mix(in srgb, var(--pen) 14%, transparent);
+}
+.ghost-ns {
+  fill: color-mix(in srgb, var(--pen) 22%, transparent);
+}
+.whole[data-light="night"] .ghost-top {
+  fill: color-mix(in srgb, var(--pen) 20%, transparent);
+}
+.whole[data-light="night"] .ghost-ew {
+  fill: color-mix(in srgb, var(--pen) 9%, transparent);
+}
+.whole[data-light="night"] .ghost-ns {
+  fill: color-mix(in srgb, var(--pen) 13%, transparent);
+}
+.ghost-tower .ghost-face {
+  stroke: color-mix(in srgb, var(--tower) 60%, color-mix(in srgb, var(--pen) 34%, transparent));
+}
+.ghost-tower .ghost-ew,
+.ghost-tower .ghost-ns {
+  fill: color-mix(in srgb, var(--tower) 22%, transparent);
+}
+.ghost-sheen {
+  fill: url(#ghost-sheen);
+  stroke: none;
+}
+/* the 2D map lies over the 3D town and fades; both are there while one gives way to the other */
+.map2 {
+  position: absolute;
+  inset: 0 0 0 var(--menu-w);
+  z-index: 1;
+  background: var(--menu);
+  opacity: 0.002;
+  will-change: opacity;
+  transition: opacity var(--give);
+}
+.whole.flat .map2 {
+  opacity: 1;
+}
+.whole:not(.flat) .map2,
+.whole:not(.flat) .map2 * {
+  pointer-events: none;
+}
+.town-kept,
+.town-spot,
+.town3d-room {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.town-parking {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.town3d {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.town3d:active {
+  cursor: grabbing;
+}
+.town3d:focus {
+  outline: none;
+  box-shadow: none;
+}
+:root[data-tab] .town3d:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-ctl);
+  pointer-events: none;
+}
+.town3d canvas {
+  display: block;
+}
+.town3d-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.town3d-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 12px 4px 11px;
+  border-radius: var(--r-ctl);
+  background: var(--over);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--come);
+  will-change: transform;
+}
+.town3d-label strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+.town3d-label span {
+  display: block;
+  font: var(--small);
+  color: var(--quiet);
+}
+.town3d-label strong:has(i) + span {
+  padding-left: 18px;
+}
+.town3d-chip {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.town3d-label::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--stem-dx, 0px));
+  top: 100%;
+  width: 2px;
+  height: calc(var(--stem, 22px) - 2px);
+  margin-left: -1px;
+  background: var(--over);
+}
+.town3d-label::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + var(--stem-dx, 0px));
+  top: calc(100% + var(--stem, 22px) - 7px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: 2px solid var(--over);
+  border-radius: 50%;
+  background: var(--white);
+}
+/* a street's name, on the 3D town and on the map: dark letters with a light edge by day, light with a dark edge at night, whatever the app's look is, so it reads over roofs, roads and trees alike */
+.town3d-district {
+  font: var(--text);
+  font-weight: 500;
+  color: var(--pen);
+  -webkit-text-stroke: 4px var(--sky);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  white-space: nowrap;
+}
+.town3d-district {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+/* watching: everything but the town goes, and it drifts slowly until a key or the mouse is pressed */
+.whole.watch .sign1,
+.whole.watch .tools1,
+.whole.watch .panel {
+  opacity: 0;
+  pointer-events: none;
+}
+.sign1,
+.tools1,
+.panel {
+  transition: opacity var(--come);
+}
+.panel {
+  position: absolute;
+  z-index: 3;
+  right: 20px;
+  top: 20px;
+  width: 340px;
+  padding: 20px;
+  background: var(--over);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  box-shadow: var(--shadow);
+}
+.panel .hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.panel h2:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.panel .hd img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.panel .hd .icon {
+  margin: -8px -8px 0 auto;
+}
+.panel .do {
+  flex-wrap: wrap !important;
+}
+.panel .do .field {
+  flex: 1 1 100% !important;
+}
+/* what was pressed, as a map shows a place: name and one line, the ways on, short facts, then the rest */
+.panel.place1 {
+  width: 332px;
+  padding: 18px;
+}
+.place1 .hd {
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.place1 .hd > img {
+  width: 52px;
+  height: 52px;
+}
+.place1 .hd > span {
+  min-width: 0;
+}
+.place1 .hd .icon {
+  align-self: flex-start;
+  margin: -6px -6px 0 auto;
+}
+.under2 {
+  display: block;
+  font: var(--second);
+  color: var(--quiet);
+}
+.place1 > p {
+  margin: -2px 0 16px;
+  text-wrap: pretty;
+}
+.ways1 {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.facts1 {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-top: 16px;
+  padding: 12px 0;
+  border: 1px solid var(--line);
+  border-width: 1px 0;
+}
+.facts1:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.facts1 > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.facts1 dt {
+  font: var(--small);
+  color: var(--quiet);
+}
+.facts1 dd {
+  color: var(--ink);
+  font-weight: 500;
+}
+.more1 {
+  margin: 6px 0 -8px;
+}
+.more1 .item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.more1 .item:last-child {
+  border-bottom: 0;
+}
+.more1 .item .who {
+  flex: 1;
+  gap: 12px;
+}
+.more1 .item .t,
+.more1 .item .sm {
+  white-space: nowrap;
+}
+.more1 .face {
+  --z: 36px;
+}
+
+/* ═══ the grades come, once, straight after "See the grades": the rows find their places, then row by row the two letters arrive */
+.coming tr.grp td,
+.coming th .g1 {
+  animation: come 0.3s linear 0.16s both;
+}
+.coming tr[data-idea] .gr {
+  display: inline-block;
+  transform-origin: 35% 50%;
+  animation: letter 0.34s var(--ease) both;
+  animation-delay: calc(440ms + var(--n, 0) * var(--step));
+}
+.coming tr[data-idea] td:nth-last-child(2) .gr {
+  animation-delay: calc(530ms + var(--n, 0) * var(--step));
+}
+.coming tr[data-idea] .icon,
+.coming .top p {
+  animation: come 0.35s linear var(--last) both;
+}
+/* a grade lands like a stamp */
+@keyframes letter {
+  0% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.93);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ═══ moving: what comes, comes once; nothing repeats */
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+@keyframes hang {
+  0% {
+    transform: rotate(1.4deg);
+  }
+  45% {
+    transform: rotate(-0.6deg);
+  }
+  75% {
+    transform: rotate(0.25deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.in-soft {
+  animation: come var(--come) var(--ease) both;
+}
+
+.dlg {
+  animation: rise var(--come) var(--ease);
+}
+.pop {
+  animation: grow var(--move) var(--ease);
+}
+.toast {
+  animation: come var(--come) var(--ease);
+}
+.leaving {
+  opacity: 0 !important;
+  transition: opacity var(--quick) linear !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+:root[data-still] *,
+:root[data-still] *::before,
+:root[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+/* while the look changes, everything takes its new colour in the same instant */
+:root[data-swap] *,
+:root[data-swap] *::before,
+:root[data-swap] *::after {
+  transition: none !important;
+}
+
+/* ═══ windows that are lower or narrower. 1240: less air. 1180: an idea and a person without the list or card beside them. 900: the menu is its signs. 760: one column */
+@media (max-width: 1240px) {
+  .main {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .make {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+  .form {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .two,
+  .try {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 32px;
+  }
+  .read {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .req col:nth-child(5),
+  .req col:nth-child(6),
+  .req tr:not(.inside) > :nth-child(5),
+  .req tr:not(.inside) > :nth-child(6) {
+    display: none;
+  }
+}
+/* one AI on a line where two would run into each other */
+@media (min-width: 1181px) and (max-width: 1240px), (max-width: 760px) {
+  .sws {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sws > button:nth-last-child(2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+/* the AIs on Usage: a limit's bar goes under its figure, and when a problem was under what it was */
+@media (max-width: 1300px) {
+  .usage colgroup col:nth-child(3) {
+    width: 160px !important;
+  }
+  .usage colgroup col:nth-child(4) {
+    width: 230px !important;
+  }
+  .usage td {
+    padding-right: 12px;
+  }
+  .usage .lim {
+    display: block;
+  }
+  .usage .lim .bar {
+    margin-top: 6px;
+    max-width: 112px;
+  }
+  .usage .lim .sm {
+    display: block;
+  }
+  .also {
+    display: block;
+    margin-left: 0;
+  }
+}
+/* four names beside each other need this much, or one runs under the next face */
+@media (max-width: 1320px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1180px) {
+  .make {
+    display: block;
+  }
+  .stage {
+    position: sticky;
+    bottom: 0;
+    top: auto;
+    height: auto;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    z-index: 4;
+  }
+  .stage .city {
+    display: none;
+  }
+  .stage .sumup {
+    position: static;
+    transform: none;
+    width: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 40px;
+  }
+  /* what a press gets at the left, and Start at the end of the bar */
+  .sumup > [role="status"] {
+    flex: 1;
+    min-width: 0;
+  }
+  .sumup dl {
+    display: flex;
+    gap: 28px;
+    min-height: 0;
+    margin: 0;
+  }
+  .sumup dl div {
+    display: block;
+  }
+  .sumup {
+    flex-wrap: wrap;
+  }
+  .sumup .why {
+    margin: 0;
+    padding: 0 0 8px;
+    flex: 1 1 100%;
+  }
+  .sumup dt,
+  .sumup dd {
+    white-space: nowrap;
+  }
+  .sumup .btn {
+    width: auto;
+  }
+  .one2 {
+    display: block;
+  }
+  .two1 {
+    grid-template: "head" "side" "parts" / minmax(0, 1fr);
+  }
+  .two1 > aside {
+    position: static;
+    margin-bottom: 32px;
+  }
+  .toc1 {
+    display: none;
+  }
+  .marks1:has(> section) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .marks1 section + section {
+    margin-top: 0;
+    padding: 0 0 0 20px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .read {
+    max-width: none;
+    position: relative;
+    padding: 44px 32px 72px;
+  }
+  .one2 {
+    padding: 0 32px;
+  }
+  .card1 {
+    position: relative;
+    top: 0;
+    max-width: var(--card-w);
+    padding: 0;
+  }
+  .card1 .hang {
+    margin-top: 84px;
+    transform-origin: 50% -84px;
+  }
+  .card1 .strap {
+    height: 110px;
+  }
+  .card1 + .read {
+    padding-top: 36px;
+  }
+  .usage colgroup col:nth-child(2) {
+    width: 150px !important;
+  }
+  .usage colgroup col:nth-child(4) {
+    width: 190px !important;
+  }
+  .picked header {
+    flex-wrap: wrap;
+  }
+  .picked header > div:nth-of-type(1) {
+    flex: 1 1 60%;
+  }
+  .writers colgroup col:nth-child(1) {
+    width: 204px !important;
+  }
+  .writers colgroup col:nth-child(3) {
+    width: 128px !important;
+  }
+  .writers td:nth-child(2) {
+    padding-right: 16px;
+  }
+}
+@media (max-width: 1100px) {
+  .req col:nth-child(2) {
+    width: 166px !important;
+  }
+  .sub1 .sel {
+    min-width: 0 !important;
+  }
+  .sub1 .field {
+    width: 220px !important;
+  }
+  .set .r1 {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 24px;
+  }
+  .set .r1 > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .set .end {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .set.f .r1 > div {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+  .mid2 {
+    margin-left: 0;
+  }
+  .req col:nth-child(4) {
+    width: 120px !important;
+  }
+  .firm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .firm.h > span {
+    display: none;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .two > * + * {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .firm col[style*="228px"],
+  .firm col[style*="112px"] {
+    width: 96px !important;
+  }
+  .firm col[style*="100px"] {
+    width: 66px !important;
+  }
+  .firm th {
+    white-space: normal;
+  }
+  .brand .word {
+    display: none;
+  }
+  .app:has(> .menu .new) {
+    --menu-w: 64px;
+  }
+  .menu:has(.new) .brand span,
+  .menu .new span,
+  .menu:has(.new) li span:not(.dot),
+  .menu:has(.new) .name {
+    display: none;
+  }
+  .menu:has(.new) .brand {
+    margin-left: 20px;
+  }
+  .menu .new {
+    padding: 0;
+    justify-content: center;
+    width: 40px;
+  }
+  .menu:has(.new) ul {
+    padding: 0 12px;
+  }
+  .menu:has(.new) li > a {
+    padding: 0;
+    justify-content: center;
+    position: relative;
+  }
+  .menu .dot {
+    position: absolute;
+    right: 5px;
+    top: 7px;
+    margin: 0;
+  }
+  .menu:has(.new) .town {
+    flex: 0 0 40px;
+    min-height: 40px;
+    margin: auto 12px 14px;
+    border-radius: var(--r-ctl);
+  }
+  .menu:has(.new) .town .city {
+    bottom: 0;
+    height: 40px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .menu:has(.new) .town .ground {
+    transform: translate(-62px, -118px);
+  }
+  .size1 {
+    padding: 6px 6px 7px;
+  }
+  .size1 .h {
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+  .size1 .h svg:first-child {
+    display: block;
+  }
+  .size1 .h :not(:first-child, svg *),
+  .size1 .sm {
+    display: none;
+  }
+  .app:has(> .menu):not(:has(.new)) {
+    --menu-w: 188px;
+  }
+  .toast {
+    left: var(--menu-w);
+  }
+  table:not(.cmp, .lines) colgroup col[style*="120px"] {
+    width: 84px !important;
+  }
+  .try {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: 0;
+  }
+  .steps {
+    gap: 24px;
+  }
+  .three1 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .three1 > :nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 1240px) {
+  .map2 {
+    --z: 1.55;
+  }
+}
+@media (max-width: 860px) {
+  .tool span {
+    display: none;
+  }
+  .tool {
+    width: 38px;
+    padding: 0;
+  }
+}
+@media (max-width: 760px) {
+  .req col:nth-child(4),
+  .req tr:not(.inside) > :nth-child(4) {
+    display: none;
+  }
+  .req col:nth-child(1) {
+    width: 74px !important;
+  }
+  .req col:nth-child(2) {
+    width: 140px !important;
+  }
+  .crew {
+    gap: 10px;
+    height: 180px;
+    padding: 0 12px;
+  }
+  .crew img {
+    height: 112px;
+  }
+  .main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .read {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .top .find {
+    position: static;
+    margin-top: 14px;
+    width: 100%;
+  }
+  .steps,
+  .pair:not(.plan),
+  .cols2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .form {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .usage colgroup col:nth-child(4) {
+    width: 0 !important;
+  }
+  .usage th:nth-child(4),
+  .usage td:nth-child(4) {
+    display: none;
+  }
+  .tally {
+    height: auto;
+    padding: 14px 0;
+  }
+  .stage .sumup {
+    padding: 12px 24px;
+  }
+  .sumup dl div:nth-child(2) {
+    display: none;
+  }
+  .writers colgroup col:nth-child(1) {
+    width: 190px !important;
+  }
+  .writers colgroup col:nth-child(3) {
+    width: 96px !important;
+  }
+}
+@media (max-height: 700px) {
+  .brand {
+    margin: 14px 20px 12px;
+  }
+  .menu li > :is(a, button),
+  .menu .new {
+    height: 32px;
+  }
+  .menu ul + ul {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .hang {
+    margin-top: 64px;
+    transform-origin: 50% -64px;
+  }
+  .staff .photo {
+    height: 176px;
+  }
+  .staff .photo img {
+    height: 170px;
+  }
+  .stage .sumup {
+    bottom: 20px;
+  }
+}
+
+/* ═══ what the grades mean */
+.trust {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+.trust p {
+  margin-top: 6px;
+}
+.lined {
+  border-top: 1px solid var(--line);
+}
+.bare .facts {
+  border: 0;
+}
+.do.ends {
+  margin-top: 28px;
+}
+.tested {
+  max-width: 680px;
+}
+.tested .lines {
+  margin-top: 8px;
+}
+.tested .going {
+  margin-top: 20px;
+}
+.tested .going .do {
+  margin-top: 12px;
+}
+.tested .going .end {
+  margin-left: auto;
+}
+.tested > .bad {
+  margin-top: 16px;
+}
+.wel .area {
+  margin-top: 20px;
+}
+.dlg .note1 {
+  margin-top: 12px;
+}
+/* "Pause" and "Go on" are as wide as each other: the button beside it stays where it is */
+.cer .pause1 {
+  min-width: 78px;
+}
+.cer .picks {
+  margin-top: 8px;
+}
+/* the owner's own idea has no buttons between its head and its grades */
+.read > header + .pair {
+  margin-top: 28px;
+}
+
+/* ═══ the 2D map: the town from above, in greys, each AI a block in its colour */
+.map-wrap {
+  position: relative;
+  background: var(--map-ground);
+}
+.map-fill {
+  position: absolute;
+  inset: 0;
+}
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.map g[tabindex] {
+  cursor: pointer;
+  outline: none;
+}
+.map-ground {
+  fill: var(--map-ground);
+}
+.map-survey {
+  fill: var(--map-survey);
+}
+.map-road {
+  fill: var(--map-road);
+  stroke: var(--map-road);
+  stroke-width: 0.7;
+}
+.map-main-road {
+  fill: var(--map-main);
+  stroke: var(--map-main);
+  stroke-width: 0.7;
+}
+.map-lot {
+  fill: var(--map-lot);
+}
+.map-lot-closed {
+  fill: var(--map-shut);
+}
+.map-tower {
+  transition: filter var(--quick);
+}
+.map g[tabindex]:hover .map-tower,
+.map g[tabindex]:hover .map-pizzeria,
+.map g[tabindex]:hover .map-place {
+  filter: brightness(1.1);
+}
+.map-tower-stopped {
+  opacity: 0.45;
+}
+.map-tower-off {
+  fill: var(--map-lot);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.map-pizzeria {
+  fill: var(--pizza);
+}
+.map-slice path {
+  fill: var(--white);
+}
+.map-slice .map-slice-crust {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.map-slice-top {
+  fill: var(--pizza);
+}
+.map-place {
+  fill: var(--ctl2);
+}
+.map-symbol {
+  color: var(--ink);
+}
+.map-building {
+  stroke: none;
+}
+.map-building-facade {
+  opacity: 0.7;
+}
+.map-site {
+  fill: var(--map-lot);
+  stroke: var(--quiet);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.map-site-cross {
+  stroke: var(--quiet);
+  stroke-width: 1;
+}
+.map-field {
+  fill: var(--quiet);
+}
+.map-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.map-plate {
+  pointer-events: none;
+}
+.map-plate-back {
+  fill: var(--over);
+}
+.map-plate-name {
+  fill: var(--ink);
+  font-family: var(--font);
+}
+.map-district {
+  fill: var(--ink);
+  stroke: var(--over);
+  font-family: var(--font);
+  font-weight: 500;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.map-ride-body {
+  stroke: var(--over);
+}
+.map-ride-parked {
+  fill: var(--pizza);
+}
+.map-ride-box {
+  fill: var(--logo-cream);
+  stroke: var(--pizza);
+}
+.map-ride {
+  pointer-events: none;
+}
+.map-ring-selected,
+.map-ring-focus-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.map-ring-focus-edge {
+  fill: none;
+  stroke: var(--over);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.mapbox {
+  position: relative;
+  height: min(62vh, 620px);
+  overflow: hidden;
+}
+/* on a page the town's panels are boxes of the page */
+.inpage .panel {
+  position: static;
+  width: auto;
+  max-height: none;
+  box-shadow: none;
+}
+
+.why3d {
+  margin: 0 0 6px;
+}
+a.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  transition: background var(--quick);
+}
+a.item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+.panel .do {
+  margin-top: 16px;
+}
+.panel .key1 {
+  margin-top: 14px;
+}
+
+/* ═══ the app's opening: the logo moves by transform and opacity alone, which go on while the town is being built behind it */
+.whole.unpainted > :not(.opening) {
+  visibility: hidden;
+}
+.opening {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: var(--open-back);
+  color: var(--pen);
+}
+.opening-leaving {
+  animation: opening-out 0.42s ease-in-out both;
+}
+.opening-lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+@media (min-width: 1100px) and (min-height: 680px) {
+  .opening-lockup {
+    zoom: 1.5;
+  }
+}
+/* the logo of public/icon.svg in boxes, in front of its name */
+.opening-tile {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--r-box);
+  background: var(--logo-green);
+  animation: opening-tile 1.5s linear 0.15s both;
+}
+.opening-wall,
+.opening-roof,
+.opening-eye {
+  position: absolute;
+  background: var(--logo-cream);
+}
+.opening-wall {
+  left: 15px;
+  top: 28px;
+  width: 42px;
+  height: 44px;
+}
+.opening-roof {
+  left: 9px;
+  top: 18px;
+  width: 54px;
+  height: 11px;
+  border-radius: var(--r-ring);
+}
+.opening-eye {
+  left: 22px;
+  top: 39px;
+  width: 9px;
+  height: 17px;
+  border-radius: var(--r-full);
+  background: var(--logo-green);
+  animation: opening-blink 0.96s linear 2.05s both;
+}
+.opening-eye-right {
+  left: 41px;
+}
+/* as wide as the name is, so that the two together stand in the middle; opening-tile sets off from half of that and the gap */
+.opening-name {
+  width: 226px;
+  font:
+    700 38px / 1.2 "Bricolage Grotesque",
+    "Segoe UI",
+    sans-serif;
+  white-space: nowrap;
+}
+/* one letter after another, each from just behind its place, once the logo has gone by (the delays are in opening.tsx) */
+.opening-name > span {
+  display: inline-block;
+  white-space: pre;
+  animation: opening-letter 0.46s cubic-bezier(0.22, 0.7, 0.3, 1) both;
+}
+.opening-still,
+.opening-still * {
+  animation: none;
+}
+/* a window nobody can see yet: the opening waits for them */
+.opening-held,
+.opening-held * {
+  animation: none;
+}
+.opening-held .opening-lockup {
+  opacity: 0;
+}
+/* it comes up in the middle, then makes room for its name (0.7 s to 1.65 s) */
+@keyframes opening-tile {
+  0% {
+    opacity: 0;
+    transform: translateX(121px) scale(0.9);
+    animation-timing-function: cubic-bezier(0.22, 0.7, 0.3, 1);
+  }
+  36.7% {
+    opacity: 1;
+    transform: translateX(121px) scale(1);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.15, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes opening-letter {
+  from {
+    opacity: 0;
+    transform: translateX(-9px);
+  }
+}
+/* two blinks in one movement: an eye shuts fast and opens slower, and easily */
+@keyframes opening-blink {
+  0%,
+  50% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  12%,
+  62% {
+    transform: scaleY(0.08);
+    animation-timing-function: linear;
+  }
+  16%,
+  66% {
+    transform: scaleY(0.08);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.36, 1);
+  }
+  44%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes opening-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .sumup dl div:nth-child(4),
+  .usage .ai1 img,
+  .heads2 th > span:not(.num, .sr) {
+    display: none;
+  }
+}
+/* a person in a narrower window: who they are stands beside their card, where half of the window was empty */
+@media (min-width: 621px) and (max-width: 1180px) {
+  .card1 {
+    display: grid;
+    grid-template-columns: var(--card-w) minmax(0, 420px);
+    gap: 0 40px;
+    max-width: none;
+  }
+  .card1 > .about1 {
+    margin: 96px 0 0;
+  }
+}
+/* the rounds in a narrow window: whoever wrote is a face, and parts that take turns go on in a second line */
+@media (max-width: 760px) {
+  .tabs1 {
+    flex-wrap: wrap;
+    margin: 0 -24px 0 -12px;
+  }
+  .tabs1 button {
+    padding: 0 12px;
+  }
+  .rated1 col:nth-child(3) {
+    width: 52px !important;
+  }
+  .rated1 th:nth-child(3) {
+    visibility: hidden;
+  }
+  .rated1 .by1 > :not(.face),
+  .wait1 .faces1 > :nth-child(n + 4) {
+    display: none;
+  }
+  .wait1 col:nth-child(3) {
+    width: 96px !important;
+  }
+}
+@media (max-width: 640px) {
+  .rounds1:is(.rated1, .wait1) col:nth-child(1) {
+    width: 82px !important;
+  }
+  .rated1 col:is(:nth-child(4), :nth-child(5)) {
+    width: 74px !important;
+  }
+  .rated1 col:nth-child(6),
+  .wait1 col:is(:nth-child(4), :nth-child(5)) {
+    width: 62px !important;
+  }
+  .rounds1:is(.rated1, .wait1) col:last-child {
+    width: 20px !important;
+  }
+  .rounds1 td.pad {
+    padding-right: 12px;
+  }
+}
+
+/* ═══ what the two testers of 2026-12-27 missed: what counts as a yes, and the choice under ideas that stand side by side */
+.count .yes2 {
+  margin: 0 0 16px;
+  color: var(--body);
+}
+.count .yes2 span {
+  display: block;
+  color: var(--quiet);
+}
+.first2 {
+  margin-top: 36px;
+}
+.first2 h2 {
+  font: var(--head);
+  color: var(--ink);
+}
+.first2 .st {
+  margin: 4px 0 16px;
+}
+.pts .had {
+  color: var(--quiet);
+}

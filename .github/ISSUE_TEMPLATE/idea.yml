@@ -1,0 +1,18 @@
+name: An idea
+description: Something the app could do
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [roadmap](https://github.com/arjunkai/idea-tryouts/blob/main/ROADMAP.md) says what is planned and what isn't. Please attach neither your `.env` file nor your `data` folder.
+  - type: textarea
+    id: moment
+    attributes:
+      label: When did you miss it?
+      description: What were you doing, and what did you do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

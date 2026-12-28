@@ -1,0 +1,60 @@
+{
+  "name": "idea-tryouts",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:mock": "node scripts/dev.mjs --mock",
+    "round": "tsx server/src/cli/round.ts",
+    "rebuild": "tsx server/src/cli/rebuild.ts",
+    "world:restore": "tsx server/src/cli/world-restore.ts",
+    "eval:ideas": "tsx server/src/cli/eval-ideas.ts",
+    "eval:rubric": "tsx server/src/cli/eval-rubric.ts",
+    "eval:critique": "tsx server/src/cli/eval-critique.ts",
+    "eval:kickstarter": "tsx server/src/cli/eval-kickstarter.ts",
+    "eval:round": "tsx server/src/cli/eval-round.ts",
+    "check:focus": "tsx server/src/cli/focus-check.ts",
+    "lab": "tsx server/src/cli/lab.ts",
+    "closest-pairs": "tsx server/src/cli/closest-pairs.ts",
+    "style:calibrate": "tsx server/src/cli/style-calibrate.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p shared/tsconfig.json && tsc --noEmit -p server/tsconfig.json && tsc --noEmit -p client/tsconfig.json",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "build": "npm run build -w client",
+    "claude:check": "tsx server/src/cli/claude-check.ts",
+    "models:check": "tsx server/src/cli/models-check.ts",
+    "docs:events": "tsx server/src/cli/docs-events.ts",
+    "balance": "tsx server/src/cli/balance.ts",
+    "fixtures": "tsx server/src/cli/fixtures.ts",
+    "replay": "node scripts/dev.mjs --replay",
+    "app:shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/shortcut.ps1",
+    "check:a11y": "node scripts/a11y-check.mjs",
+    "check:still": "node scripts/still-check.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@fontsource-variable/sofia-sans-semi-condensed": "5.3.1",
+    "@types/node": "^24.0.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "fast-check": "5.0.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

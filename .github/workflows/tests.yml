@@ -1,0 +1,33 @@
+# Types, lint and tests on Windows, Linux and macOS.
+#
+# Nothing here reaches a real model. The tests use a fake Ollama server, a fake Claude CLI and a scripted fetch
+# for the cloud providers, and vitest.config.ts sets AGENT_CITY_REAL_PROVIDERS=off. No secrets are needed.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      # .npmrc turns install scripts off: better-sqlite3 loads its prebuilt binary.
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,15 @@
+{
+  "fineAt": 80,
+  "failBelow": 60,
+  "minWords": 150,
+  "provisional": false,
+  "calibratedOn": "120 Show HN posts with text",
+  "calibratedAt": "2026-11-26",
+  "humanScores": {
+    "p10": 78,
+    "p25": 91,
+    "median": 100
+  },
+  "humanAiIsmRate": 0.08,
+  "note": "Derived from a local sample of human writing (Show HN posts fetched through hn.algolia.com). The sample itself stays in data/ and is never committed. Recalibrate with: npm run style:calibrate"
+}

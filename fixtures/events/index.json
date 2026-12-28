@@ -1,0 +1,48 @@
+[
+  {
+    "name": "first-round",
+    "file": "first-round.jsonl",
+    "about": "One practice round on the practice tower: staffing, drafts, critiques, the office vote, launch reveals, pay, and the evidence stages that follow. About a minute and a half of town time.",
+    "events": 1032,
+    "rounds": 1,
+    "towers": [
+      "claude",
+      "ollama",
+      "mock"
+    ],
+    "minutes": 4,
+    "stateDigest": "1c01ba399f558c5e6d5bf07d0f618e889903cea05938e53adc949fc9c74227c6"
+  },
+  {
+    "name": "season-one",
+    "file": "season-one.jsonl",
+    "about": "A ten-round season on the practice tower with a scripted player: a building planned in round 1 and finished four rounds later, a hire, someone let go, the tower stopped mid-round by a usage limit (round 3), the Ollama tower with no power, launch reveals every round, a real test logged and reviewed, the season's end with its reports and ceremony, a head-to-head, and an outcome.",
+    "events": 6630,
+    "rounds": 10,
+    "towers": [
+      "claude",
+      "ollama",
+      "mock"
+    ],
+    "minutes": 26052,
+    "stateDigest": "d2480e5a0944559dccd7b527b347fd351da939c590f671118100b6f5e567abe3"
+  },
+  {
+    "name": "cloud-towers",
+    "file": "cloud-towers.jsonl",
+    "about": "Three rounds with four cloud towers (Gemini, Groq, OpenRouter, NVIDIA) on scripted responses: seven towers on the map, a short rate limit waited out (short-staffed), held-out judges from other model families grading round 2, then a used-up daily allowance (on break, with a back-at time) and an outage (maintenance) in round 3. No network call was made and the keys are placeholders.",
+    "events": 1297,
+    "rounds": 3,
+    "towers": [
+      "claude",
+      "ollama",
+      "gemini",
+      "groq",
+      "openrouter",
+      "nvidia",
+      "mock"
+    ],
+    "minutes": 30,
+    "stateDigest": "d035bf0e96781c54fd30348b70cf0b0e2eabe1fe999525bf41cb46c82ee9a552"
+  }
+]

@@ -1,0 +1,319 @@
+{
+  "note": "Prices are US dollars per million tokens, each with the date it took effect. Check the provider's page before relying on them. Local and mock models cost nothing. The Claude prices are only used when the CLI reports no cost of its own.",
+  "models": {
+    "mock-1": {
+      "family": "mock",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "mock-judge": {
+      "family": "mock",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "qwen3.5:4b": {
+      "family": "qwen",
+      "tokensPerSecond": 57,
+      "measured": "2026-11-26",
+      "prices": []
+    },
+    "qwen3.5:9b": {
+      "family": "qwen",
+      "tokensPerSecond": 37,
+      "measured": "2026-11-26",
+      "prices": []
+    },
+    "gemma4:e2b-it-qat": {
+      "family": "gemma",
+      "tokensPerSecond": 97,
+      "measured": "2026-11-26",
+      "prices": []
+    },
+    "gemma4:12b-it-qat": {
+      "family": "gemma",
+      "tokensPerSecond": 65,
+      "measured": "2026-12-17",
+      "prices": []
+    },
+    "embeddinggemma": {
+      "family": "gemma",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "claude-haiku-5-5": {
+      "family": "anthropic",
+      "trainingCutoff": "2026-06-30",
+      "tokensPerSecond": 150,
+      "prices": [
+        {
+          "validFrom": "2026-01-01",
+          "inputPerM": 0.1,
+          "outputPerM": 0.5,
+          "cacheReadPerM": 0.01,
+          "cacheWritePerM": 0.125,
+          "source": "Claude API reference, checked 2026-12-17 (cache write taken as 1.25 x input)"
+        }
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "family": "anthropic",
+      "trainingCutoff": "2026-06-30",
+      "tokensPerSecond": 90,
+      "prices": [
+        {
+          "validFrom": "2026-01-01",
+          "inputPerM": 2,
+          "outputPerM": 10,
+          "cacheReadPerM": 0.1,
+          "cacheWritePerM": 2.5,
+          "source": "Claude API reference, checked 2026-12-17 (cache write taken as 1.25 x input)"
+        }
+      ]
+    },
+    "mock-check-b": {
+      "family": "mock-b",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "mock-heldout-b": {
+      "family": "mock-b",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "mock-check-c": {
+      "family": "mock-c",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "mock-heldout-c": {
+      "family": "mock-c",
+      "tokensPerSecond": 0,
+      "prices": []
+    },
+    "gemini-3.8-flash": {
+      "family": "google",
+      "tokensPerSecond": 150,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.75,
+          "outputPerM": 3.75
+        },
+        {
+          "validFrom": "2027-01-01",
+          "inputPerM": 1.5,
+          "outputPerM": 7.5,
+          "unverified": true
+        }
+      ],
+      "note": "Stable since 2026-09-02. The price is listed through 2026-12-31; the later one is from research 05 and was not re-read."
+    },
+    "gemini-3.5-flash-lite": {
+      "family": "google",
+      "tokensPerSecond": 200,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.3,
+          "outputPerM": 2.5
+        }
+      ],
+      "note": "The cheaper free option. Its structured-output line was not read."
+    },
+    "gemini-4-hydrogen": {
+      "family": "google",
+      "tokensPerSecond": 100,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 1.5,
+          "outputPerM": 7.5
+        }
+      ],
+      "note": "Judge candidate. Released 2026-11-12."
+    },
+    "openai/gpt-oss-20b": {
+      "family": "openai",
+      "tokensPerSecond": 800,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.075,
+          "outputPerM": 0.3,
+          "cacheReadPerM": 0.037
+        }
+      ],
+      "note": "On Groq. Strict JSON Schema supported."
+    },
+    "openai/gpt-oss-120b": {
+      "family": "openai",
+      "tokensPerSecond": 500,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.15,
+          "outputPerM": 0.6,
+          "cacheReadPerM": 0.075
+        }
+      ],
+      "note": "On Groq. Judge candidate. Strict JSON Schema supported.",
+      "trainingCutoff": "2024-06-01"
+    },
+    "nvidia/nemotron-3.5-super-vl:free": {
+      "family": "nvidia",
+      "tokensPerSecond": 80,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.15,
+          "outputPerM": 0.47
+        }
+      ],
+      "note": "On OpenRouter. One of four free models that take a JSON Schema today. Price is its paid twin's."
+    },
+    "baidu/ernie-5.5-flash-preview:free": {
+      "family": "other",
+      "tokensPerSecond": 80,
+      "checked": "2026-11-27",
+      "prices": [],
+      "note": "On OpenRouter. Judge candidate. Takes a JSON Schema. No paid twin is listed."
+    },
+    "z-ai/glm-5.3:free": {
+      "family": "zhipu",
+      "tokensPerSecond": 80,
+      "checked": "2026-12-17",
+      "prices": [],
+      "note": "On OpenRouter. Back-room judge and comparer since the ERNIE preview left the free list (decision 298). Answered a strict JSON Schema on 2026-12-17 (one request, 6 s)."
+    },
+    "particle-ai/particle-1:free": {
+      "family": "deepseek",
+      "tokensPerSecond": 80,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.07,
+          "outputPerM": 0.5
+        }
+      ],
+      "note": "On OpenRouter. Counted as the DeepSeek family: OpenRouter describes it as post-trained on DeepSeek V4.1 Flash."
+    },
+    "z-ai/glm-5.3-flash": {
+      "family": "zhipu",
+      "tokensPerSecond": 80,
+      "checked": "2026-11-27",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.15,
+          "outputPerM": 0.5
+        }
+      ],
+      "note": "On NVIDIA. In its live model list; whether a free key can call it is unverified. Price is the maker's."
+    },
+    "mistralai/mistral-large-4-1t-a52b": {
+      "family": "mistral",
+      "tokensPerSecond": 60,
+      "checked": "2026-12-18",
+      "prices": [
+        {
+          "validFrom": "2026-11-01",
+          "inputPerM": 0.7,
+          "outputPerM": 2.1,
+          "unverified": true
+        }
+      ],
+      "note": "On NVIDIA. Retired there on 2026-12-15 (HTTP 410 \"end of life\", checked 2026-12-18): no longer usable."
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "family": "nvidia",
+      "tokensPerSecond": 45,
+      "checked": "2026-12-16",
+      "prices": [],
+      "note": "On NVIDIA's API trial. Candidate judge (decision 269): answered a JSON Schema in 9.6 s on one probe, 329 reasoning tokens. No price published for the trial."
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "family": "nvidia",
+      "tokensPerSecond": 70,
+      "checked": "2026-12-16",
+      "prices": [],
+      "note": "On NVIDIA's API trial. The faster candidate judge if the Ultra is too slow (decision 269): 8.0 s on one probe. Not a fallback: a judge never falls back."
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "family": "moonshot",
+      "tokensPerSecond": 10,
+      "checked": "2026-12-16",
+      "prices": [],
+      "note": "On NVIDIA's API trial. NVIDIA Tower's writer from decision 269: one probe answered 503, the retry took 43 s. No price published for the trial."
+    },
+    "claude-opus-5-5": {
+      "family": "anthropic",
+      "trainingCutoff": "2026-06-30",
+      "tokensPerSecond": 60,
+      "prices": [
+        {
+          "validFrom": "2026-01-01",
+          "inputPerM": 4,
+          "outputPerM": 20,
+          "cacheReadPerM": 0.2,
+          "cacheWritePerM": 5,
+          "source": "Claude API reference, checked 2026-12-17 (cache write taken as 1.25 x input)"
+        }
+      ]
+    },
+    "claude-opus-5-6": {
+      "family": "anthropic",
+      "trainingCutoff": "2026-10-31",
+      "tokensPerSecond": 60,
+      "checked": "2026-12-22",
+      "note": "Released 2026-12-21. 1M context, 128K output, thinking always on, default effort medium. Never called from this app: the speed is its 5.5 sibling's.",
+      "prices": [
+        {
+          "validFrom": "2026-12-21",
+          "inputPerM": 4,
+          "outputPerM": 20,
+          "cacheReadPerM": 0.2,
+          "cacheWritePerM": 5,
+          "source": "platform.claude.com/docs/en/about-claude/pricing, read 2026-12-22 (5-minute cache write)"
+        }
+      ]
+    },
+    "claude-sonnet-5-6": {
+      "family": "anthropic",
+      "trainingCutoff": "2026-10-31",
+      "tokensPerSecond": 90,
+      "checked": "2026-12-22",
+      "note": "Released 2026-12-21. 1M context, 128K output, thinking always on, default effort medium. Never called from this app: the speed is its 5.5 sibling's.",
+      "prices": [
+        {
+          "validFrom": "2026-12-21",
+          "inputPerM": 2,
+          "outputPerM": 10,
+          "cacheReadPerM": 0.1,
+          "cacheWritePerM": 2.5,
+          "source": "platform.claude.com/docs/en/about-claude/pricing, read 2026-12-22 (5-minute cache write)"
+        }
+      ]
+    },
+    "@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "family": "meta",
+      "trainingCutoff": "2024-08-01",
+      "checked": "2026-12-18",
+      "note": "On Cloudflare Workers AI's free plan. Back-room judge for the measures (decision 316)."
+    },
+    "command-a-plus-05-2026": {
+      "family": "cohere",
+      "checked": "2026-12-18",
+      "note": "On Cohere's trial key: 1,000 calls a month. Back-room judge for the measures (decision 316). Reasons before answering."
+    }
+  },
+  "cutoffNote": "trainingCutoff is the model's training cutoff where the maker states one (the last day of the month when only a month is given, as for the Claude models: platform.claude.com/docs/en/models/overview, read 2026-12-22); benchmark items must start at least a month after the latest cutoff among the judges tested. Unknown cutoffs fall back to defaultCutoff.",
+  "defaultCutoff": "2026-06-01",
+  "cloudNote": "Cloud model ids were read on each provider's own model list on 2026-11-27. None was called: no key existed. Prices are list prices, used only to show what a free call would have cost; validFrom is the first of the month they were read in, not the day the provider set them."
+}

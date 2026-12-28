@@ -1,0 +1,60 @@
+{
+  "note": "Starting values. Every tower's limits can be changed on the Usage page; changes are stored as events and override these.",
+  "byPolicy": {
+    "mock": {
+      "concurrency": 4
+    },
+    "local": {
+      "concurrency": 1
+    },
+    "subscription": {
+      "concurrency": 1,
+      "callsPerRound": 30,
+      "callsPerHour": 60,
+      "callsPerWeek": 300,
+      "tokensPerRound": 200000,
+      "pauseAtWeekPct": 80,
+      "pauseAtSessionPct": 90,
+      "planReadEveryMinutes": 10
+    },
+    "api": {
+      "concurrency": 2,
+      "usdPerRound": 0.5,
+      "usdPerDay": 2
+    },
+    "free": {
+      "concurrency": 1,
+      "requestsPerMinute": 20,
+      "requestsPerDay": 200
+    }
+  },
+  "byTower": {
+    "gemini": {
+      "requestsPerMinute": 10,
+      "requestsPerDay": 16
+    },
+    "groq": {
+      "requestsPerMinute": 8,
+      "requestsPerDay": 80,
+      "tokensPerMinute": 6400,
+      "tokensPerDay": 160000
+    },
+    "openrouter": {
+      "requestsPerMinute": 20,
+      "requestsPerDay": 50
+    },
+    "nvidia": {
+      "requestsPerMinute": 30,
+      "requestsPerDay": 200
+    },
+    "cloudflare": {
+      "requestsPerMinute": 20,
+      "requestsPerDay": 500
+    },
+    "cohere": {
+      "requestsPerMinute": 10,
+      "requestsPerDay": 30
+    }
+  },
+  "byTowerNote": "Cloud towers: the provider's published free limits where it publishes them, a cautious guess where it doesn't. Groq: its free plan. OpenRouter: free models with under 10 credits bought. Gemini: 80% of the 20 a day Google's own refusal gave for gemini-4-hydrogen on a free key (2026-12-16); 10 a minute is still a guess. NVIDIA: no published limit; 30 a minute stays under the 40 a forum moderator mentioned."
+}

@@ -1,0 +1,19 @@
+IDEA TRYOUTS
+
+1. Double-click "Idea Tryouts" in this folder. Windows may ask first:
+     "Windows protected your PC"               press More info, then Run anyway
+     "The publisher could not be verified"     press Run
+   With Smart App Control on, Windows blocks it: this app isn't signed.
+   Windows Security, App & browser control, shows whether it is on.
+
+2. It opens in a window of its own. To find it again more easily, put it in
+   the Start menu: in the app, Settings, General, Start menu.
+
+Your questions, ideas and answers are in the folder "data" in here, and any
+keys you give the app are in the file ".env". When a new version is out, let
+the app update itself: it takes them along.
+
+To remove it, take it out of the Start menu the same way, close it, and
+delete this folder.
+
+Guide: https://github.com/arjunkai/idea-tryouts/blob/main/docs/GUIDE.md

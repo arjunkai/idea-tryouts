@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Idea Tryouts</title>
+    <meta name="theme-color" content="#ffffff" />
+    <!-- The look (day or night) is on the page before anything is drawn, so the wrong one never
+         flashes. The same key and rule as client/src/theme.ts; a test holds the two together. -->
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          const saved = localStorage.getItem("agent-city.theme");
+          if (saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            theme = "dark";
+          }
+        } catch {
+          // A browser that will not say what was saved gets the day's look.
+        }
+        document.documentElement.dataset.theme = theme;
+        if (theme === "dark") document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#141416");
+      })();
+    </script>
+    <link rel="icon" href="/agent-city.ico" sizes="16x16 20x20 24x24 32x32 48x48" />
+    <!-- Not the SVG: a tab draws its icon at 16 to 32 px, and the .ico holds a drawing made for each of those sizes. -->
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

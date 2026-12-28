@@ -1,0 +1,513 @@
+/*
+ * The phone page: the dashboard's own colours, corners, typeface and times (styles.css, whose values a test holds these
+ * to), at a thumb's size. Everything pressed is 44 px or more; every field is 16 px or more, or an iPhone zooms the page
+ * in to it.
+ */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/hanken-grotesk-latin-wght.woff2") format("woff2-variations");
+}
+:root {
+  color-scheme: light;
+  --r-ctl: 8px;
+  --r-box: 12px;
+  --r-full: 999px;
+  --quick: 0.12s;
+  --gold: #f1b638;
+  --goldink: #1b1304;
+  --menu: #f6f6f8;
+  --page: #ffffff;
+  --box: #ffffff;
+  --ctl: #ececf0;
+  --ctl2: #e0e0e6;
+  --pick: #e7e7ec;
+  --over: #ffffff;
+  --line: rgba(20, 20, 40, 0.085);
+  --edge: rgba(20, 20, 40, 0.12);
+  --edge2: rgba(20, 20, 40, 0.24);
+  --ink: #17171b;
+  --body: #33333a;
+  --quiet: #65656f;
+  --track: rgba(20, 20, 40, 0.1);
+  --bad: #b83218;
+  --badfill: rgba(200, 50, 20, 0.09);
+  --dim: rgba(24, 24, 34, 0.34);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --menu: #0c0c0e;
+    --page: #141416;
+    --box: #1b1b1e;
+    --ctl: #27272b;
+    --ctl2: #33333a;
+    --pick: #232327;
+    --over: #212125;
+    --line: rgba(255, 255, 255, 0.075);
+    --edge: rgba(255, 255, 255, 0.09);
+    --edge2: rgba(255, 255, 255, 0.2);
+    --ink: #f4f4f6;
+    --body: #d9d9de;
+    --quiet: #a2a2ab;
+    --track: rgba(255, 255, 255, 0.11);
+    --bad: #ff9a80;
+    --badfill: rgba(255, 120, 90, 0.14);
+    --dim: rgba(0, 0, 0, 0.58);
+  }
+}
+/* The dashboard's six sizes at arm's length: they follow the size of text the phone is set to. */
+:root {
+  --font: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --fig: 400 2.5rem / 1.1 var(--font);
+  --title: 450 1.75rem / 1.2 var(--font);
+  --head: 500 1.0625rem / 1.4 var(--font);
+  --text: 400 1.0625rem / 1.5 var(--font);
+  --small: 400 0.9375rem / 1.4 var(--font);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--page);
+  color: var(--body);
+  font: var(--text);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+#phone {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+}
+header img {
+  flex: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font: var(--head);
+}
+h2 {
+  font: var(--title);
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+h2:focus {
+  outline: none;
+}
+.link {
+  margin-left: auto;
+  color: var(--quiet);
+  font: var(--small);
+  text-align: right;
+}
+.link-away {
+  color: var(--bad);
+}
+main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+main > section {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 20px 36px;
+  overflow-wrap: anywhere;
+}
+form,
+.condition,
+.waiting,
+.judge {
+  display: grid;
+  gap: 14px;
+}
+article {
+  display: grid;
+  gap: 16px;
+}
+.waiting:empty {
+  display: none;
+}
+.hint {
+  color: var(--quiet);
+  font: var(--small);
+}
+.room {
+  text-align: right;
+}
+.room:empty,
+.error:empty,
+.ok:empty,
+.said:empty {
+  display: none;
+}
+.error {
+  color: var(--bad);
+}
+.ok {
+  color: var(--ink);
+}
+textarea,
+input:not([type="radio"]) {
+  width: 100%;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  outline: 0;
+  background: var(--ctl);
+  color: var(--ink);
+  font: var(--text);
+}
+textarea:focus,
+input:not([type="radio"]):focus {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 0;
+}
+textarea {
+  min-height: 132px;
+  max-height: 45dvh;
+  resize: none;
+  field-sizing: content;
+}
+#code {
+  font: var(--title);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* One of two, each a round button: the picked one is filled, as a topic is on New round. */
+.kinds {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  border: 0;
+}
+.kinds label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.kinds label:has(:checked) {
+  background: var(--ctl2);
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.kinds label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.kinds input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--ctl);
+  color: var(--ink);
+  font: var(--head);
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--quick);
+}
+.btn:active {
+  background: var(--ctl2);
+}
+.gold {
+  background: var(--gold);
+  color: var(--goldink);
+}
+.gold:active {
+  background: var(--gold);
+  opacity: 0.85;
+}
+.lose,
+.lose:active {
+  background: var(--badfill);
+  color: var(--bad);
+}
+.bare,
+.bare:active {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: none;
+  color: var(--quiet);
+  font-weight: 400;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.waiting ul {
+  list-style: none;
+}
+.waiting li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.waiting .bare {
+  flex: none;
+}
+.note {
+  min-width: 0;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.pitch {
+  color: var(--ink);
+}
+.part h3,
+.plan dt {
+  color: var(--quiet);
+  font: var(--small);
+}
+.part p,
+.plan dd {
+  margin-top: 2px;
+}
+.plan {
+  display: grid;
+  gap: 12px;
+}
+.plan dt {
+  margin-bottom: -10px;
+}
+/* What was just done, with the way back. */
+.just {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 6px 4px 16px;
+  border-radius: var(--r-box);
+  background: var(--pick);
+  color: var(--ink);
+  font: var(--small);
+}
+.just .btn {
+  flex: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.judge,
+.test {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.ask {
+  color: var(--ink);
+  font: var(--head);
+}
+.fig {
+  color: var(--ink);
+  font: var(--fig);
+  letter-spacing: -0.022em;
+  font-variant-numeric: tabular-nums;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pair .btn {
+  min-height: 56px;
+}
+.half {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+/* How far a round is, as Rounds shows it. */
+.far {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  background: var(--box);
+}
+.far > .bar,
+.far > p:last-child {
+  grid-column: 1 / -1;
+}
+.bar {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: var(--track);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--gold);
+}
+.foot {
+  background: var(--menu);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.said {
+  padding: 10px 20px 4px;
+  color: var(--ink);
+  text-align: center;
+}
+.refused {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  overflow-wrap: anywhere;
+}
+.refused:empty {
+  display: none;
+}
+.refused h2 {
+  font: var(--head);
+}
+/* A long list scrolls by itself: the button under it stays in sight. */
+.refused ul {
+  display: grid;
+  gap: 8px;
+  max-height: 27dvh;
+  overflow-y: auto;
+  list-style: none;
+}
+nav {
+  display: flex;
+  max-width: 560px;
+  margin: 0 auto;
+}
+nav a {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 64px;
+  color: var(--quiet);
+  font: var(--small);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The page that is open: its drawing on the ground the dashboard's menu marks its own with. */
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+}
+nav a[aria-current] .icon {
+  background: var(--ctl2);
+}
+nav a:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-box);
+}
+.icon {
+  width: 56px;
+  height: 30px;
+  padding: 4px 17px;
+  border-radius: var(--r-full);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+dialog {
+  width: min(400px, calc(100vw - 40px));
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-box);
+  background: var(--over);
+  color: var(--body);
+}
+dialog[open] {
+  display: grid;
+  gap: 14px;
+}
+dialog h2 {
+  font: var(--head);
+}
+dialog::backdrop {
+  background: var(--dim);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* What a count says once it is sure, under the two numbers. */
+.came {
+  color: var(--ink);
+  font: var(--head);
+}
+.half > .hint {
+  margin-top: 4px;
+}
+@media (forced-colors: active) {
+  nav a[aria-current] {
+    text-decoration: underline;
+  }
+}

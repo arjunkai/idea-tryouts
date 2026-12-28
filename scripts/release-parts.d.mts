@@ -1,0 +1,2 @@
+export function zipNameFor(platform: string, arch: string): string;
+export const OWN_NODE: string;
