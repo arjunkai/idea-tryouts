@@ -405,6 +405,7 @@ export const api = {
   update: () => request<{ ok: true; update: UpdateView | null }>("GET", "/api/update"),
   updateLook: () => request<{ ok: true; update: UpdateView | null }>("POST", "/api/update/look"),
   updateStart: () => request<{ ok: true; update: UpdateView }>("POST", "/api/update/start"),
+  updateStop: () => request<{ ok: true; update: UpdateView | null }>("POST", "/api/update/stop"),
   updateBack: (withCopy: boolean) => request<{ ok: true }>("POST", "/api/update/back", { withCopy }),
   /** How this computer is set to sleep (decision 556); null where it can't be read. */
   power: () => request<{ power: PowerView | null }>("GET", "/api/power"),

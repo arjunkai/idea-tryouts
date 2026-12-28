@@ -151,10 +151,10 @@ function contrast(a: Rgb, b: Rgb): number {
 
 /** Words on what they are written on: 4.5 to 1 (WCAG 1.4.3). */
 const WORDS: Array<[string, string[]]> = [
-  ["ink", ["page", "menu", "box", "ctl", "ctl2", "pick", "over", "thumb"]],
+  ["ink", ["page", "menu", "box", "soft", "ctl", "ctl2", "pick", "over", "thumb"]],
   ["body", ["page", "menu", "box", "over"]],
-  ["quiet", ["page", "menu", "box", "over", "ctl", "pick"]],
-  ["bad", ["page", "box", "over", "badfill"]],
+  ["quiet", ["page", "menu", "box", "soft", "over", "ctl", "pick"]],
+  ["bad", ["page", "box", "soft", "over", "badfill"]],
   // The five grades stand in lists, beside an open idea and in a box.
   ["a", ["page", "box", "pick"]],
   ["b", ["page", "box", "pick"]],
@@ -165,8 +165,8 @@ const WORDS: Array<[string, string[]]> = [
 ];
 /** What alone shows where the keyboard is, or that something is on: 3 to 1 on what lies round it (WCAG 1.4.11). */
 const MARKS: Array<[string, string[]]> = [
-  ["ink", ["page", "menu", "box", "over", "ctl"]],
-  ["quiet", ["page", "menu", "box", "over"]],
+  ["ink", ["page", "menu", "box", "soft", "over", "ctl"]],
+  ["quiet", ["page", "menu", "box", "soft", "over"]],
 ];
 
 describe("contrast in both looks", () => {

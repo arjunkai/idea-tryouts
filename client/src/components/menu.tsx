@@ -22,7 +22,7 @@ import { type News, navNote } from "./activity";
 import { City } from "./aibuilding";
 import { Ic } from "./kit";
 import { useNow } from "./ui";
-import { UpdateWords } from "./update";
+import { UpdateLine } from "./update";
 
 interface Place {
   id: PageId;
@@ -84,7 +84,7 @@ function Beside({
 // and the town would never open: it is #/town/ then.
 const townHref = (): string => (location.hash === "#/town" ? "#/town/" : "#/town");
 
-/** The app's name, which leads to the town, and at its right what isn't ordinary: the connection, or a new version. */
+/** The app's name, which leads to the town, and at its right the connection while that isn't ordinary. */
 function Brand({ word = null }: { word?: string | null }) {
   return (
     <div className="brand">
@@ -95,7 +95,6 @@ function Brand({ word = null }: { word?: string | null }) {
       <span className="word" role="status">
         {word}
       </span>
-      {word ? null : <UpdateWords />}
     </div>
   );
 }
@@ -172,7 +171,10 @@ export function Menu({
         <span>{S.headings.briefs}</span>
       </a>
       <ul>{PLACES.map(place)}</ul>
-      <ul>{HELP.map(place)}</ul>
+      <ul>
+        {HELP.map(place)}
+        <UpdateLine state={state} />
+      </ul>
       {foot !== undefined ? (
         foot
       ) : page === "briefs" ? null : (

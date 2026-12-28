@@ -78,7 +78,10 @@ describe("interface copy", () => {
           "actionFailed",
         ].includes(key)
       )
-        expect(/\b(check|try|restart|reload|reconnects|save|type)\b/i.test(text), `errors.${key}`).toBe(true);
+        expect(
+          /\b(check|try|restart|reload|reconnects|save|type|open it again)\b/i.test(text),
+          `errors.${key}`,
+        ).toBe(true);
       if (group === "empty") expect(text.split(". ").length, `empty.${key}`).toBeGreaterThanOrEqual(2);
     }
   });

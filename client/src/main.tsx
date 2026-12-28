@@ -9,8 +9,10 @@ import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { stayAwake } from "./awake";
+import { AppNet } from "./components/broke";
 import { TownKeeper } from "./keeptown";
 import { keepFocus } from "./keptfocus";
+import { quietLinks } from "./quietlinks";
 import { startStallLog } from "./stalls";
 import { world } from "./store";
 
@@ -26,6 +28,8 @@ function stallLogWanted(): boolean {
 }
 // The keyboard's place is kept when the control that had it goes or is switched off (keptfocus.ts).
 keepFocus();
+// No "127.0.0.1:8787" in the corner while the mouse is on a link (quietlinks.ts).
+quietLinks();
 // A hidden window keeps its connection and its place: the browser is asked not to freeze it.
 stayAwake();
 if (stallLogWanted())
@@ -45,7 +49,9 @@ const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <App />
+      <AppNet>
+        <App />
+      </AppNet>
       <TownKeeper portal={createPortal} />
     </StrictMode>,
   );

@@ -380,6 +380,60 @@ describe("the update as the page sees it", () => {
     expect(readFileSync(path.join(p.dataDir, "agent-city.sqlite"), "utf8")).toBe("the town");
   });
 
+  it("stops when it is told to: the download ends, nothing of it is left, and it can begin again (637)", async () => {
+    // Half of the file comes, the rest never does.
+    let asked = 0;
+    let ended = 0;
+    const file = zipNameFor(process.platform, process.arch);
+    const url = "http://127.0.0.1:1";
+    const answer = release({ assets: [asset({ name: file, browser_download_url: `${url}/${file}` })] });
+    const said: string[] = [];
+    let busy = false;
+    const p = parts({
+      url: `${url}/latest`,
+      busy: () => busy,
+      say: (text) => said.push(text),
+      ask: (async (at: string, init: RequestInit) => {
+        if (at.endsWith("latest")) return new Response(JSON.stringify(answer));
+        asked += 1;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.enqueue(new Uint8Array(5));
+              init.signal?.addEventListener("abort", () => {
+                ended += 1;
+                c.error(new Error("aborted"));
+              });
+            },
+          }),
+        );
+      }) as unknown as typeof fetch,
+    });
+    const updates = new Updates(p);
+    await updates.look();
+    for (const time of [1, 2]) {
+      expect(updates.start()).toEqual({ ok: true });
+      // Said at once, and not only when the first piece is here.
+      expect(updates.view().doing).toEqual({ what: "downloads", share: 0 });
+      await until(() => (updates.view().doing?.share ?? 0) > 0);
+      expect(await updates.stop()).toEqual({ ok: true });
+      expect(updates.view()).toMatchObject({ doing: null, problem: null, latest: { version: "1.1" } });
+      expect(existsSync(path.join(p.dataDir, "update"))).toBe(false);
+      expect(existsSync(`${p.root}.next`)).toBe(false);
+      expect([asked, ended]).toEqual([time, time]);
+    }
+    expect(said).toEqual(["the update was stopped", "the update was stopped"]);
+    // Also while it waits for a round, and nothing is asked then.
+    busy = true;
+    expect(updates.start()).toEqual({ ok: true });
+    expect(updates.view().doing?.what).toBe("waits");
+    expect(await updates.stop()).toEqual({ ok: true });
+    expect(updates.view().doing).toBeNull();
+    expect(asked).toBe(2);
+    // With nothing on its way there is nothing to stop.
+    expect(await updates.stop()).toEqual({ ok: true });
+  });
+
   it("says after a swap that failed why it did, and offers the version before after one that worked", () => {
     const p = parts();
     const note = (over: Record<string, unknown>) =>

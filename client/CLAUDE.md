@@ -73,9 +73,10 @@ Everything else may be mended freely.
 - **The town in the menu and beside New round is a picture of the owner's own town** (`townpicture.ts`,
   `town3d/still*.ts`, drawn by `City` in `components/aibuilding.tsx`): made by a worker when a building comes,
   goes or grows, kept in the browser, a ready one shown until then. Only its lights change.
-- **A setting is a row** (`components/settingrow.tsx`, 518): it saves as it is changed, says so beside its
-  control (Undo only on a typed field), and a switch, not a checkbox, for what acts at once. No Save button and
-  no pop-up on Settings. Several rows kept as one setting go through `together`.
+- **A setting is a row** (`SetRow` in `components/settingrow.tsx`, 518), in a soft box with what belongs to it
+  (`SetGroup`, 640): it saves as it is changed, says so beside its control (Undo only on a typed field), and a
+  switch, not a checkbox, for what acts at once. No Save button and no pop-up on Settings. Several rows kept as
+  one setting go through `together`.
 
 ## Words
 

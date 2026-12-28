@@ -10,16 +10,33 @@ const laptop: PowerView = {
 };
 
 describe("how Windows is set, in words", () => {
-  it("says what each supply does, and one sentence where they do the same", () => {
+  it("says when it sleeps on each supply, and once where that is the same", () => {
     expect(powerFacts(laptop)).toBe(
-      "Plugged in, it never sleeps, and closing the lid does nothing. On battery, it sleeps after 10 minutes, and closing the lid puts it to sleep.",
+      "Plugged in: never. On battery: after 10 minutes, or when you close the lid.",
     );
     expect(powerFacts({ ...laptop, sleepAfter: { mains: 60, battery: 60 }, lid: null })).toBe(
-      "Left alone, it sleeps after 1 minute.",
+      "After 1 minute",
     );
     expect(
       powerFacts({ onMains: true, battery: false, sleepAfter: { mains: 1800, battery: 0 }, lid: null }),
-    ).toBe("Left alone, it sleeps after 30 minutes.");
+    ).toBe("After 30 minutes");
+  });
+
+  it("says what closing the lid does where that ends a round", () => {
+    const lid = { mains: "sleep", battery: "shutdown" } as const;
+    expect(powerFacts({ ...laptop, lid })).toBe(
+      "Plugged in: when you close the lid. On battery: after 10 minutes, and closing the lid shuts it down.",
+    );
+    expect(
+      powerFacts({
+        ...laptop,
+        sleepAfter: { mains: 0, battery: 0 },
+        lid: { mains: "shutdown", battery: "shutdown" },
+      }),
+    ).toBe("Never, but closing the lid shuts it down");
+    expect(powerFacts({ ...laptop, lid: { mains: "hibernate", battery: "hibernate" } })).toBe(
+      "Plugged in: when you close the lid. On battery: after 10 minutes, or when you close the lid.",
+    );
   });
 
   it("says nothing it couldn't read", () => {

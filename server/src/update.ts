@@ -17,6 +17,7 @@ import os from "node:os";
 import path from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 // Never from swap.mjs: packed into one file with the server, it takes itself for the program that was started.
 import { MAC_APP, MAC_INSIDE, OWN_NODE, zipNameFor } from "../../scripts/release-parts.mjs";
@@ -175,8 +176,9 @@ export async function fetchFile(input: {
   to: string;
   ask?: typeof fetch;
   onPart?: (share: number) => void;
+  signal?: AbortSignal;
 }): Promise<void> {
-  const { file, to, ask = fetch, onPart } = input;
+  const { file, to, ask = fetch, onPart, signal } = input;
   if (file.sha256 === null)
     throw new NotUpdated("GitHub lists no checksum for the new version, so it wasn't used.");
   const part = `${to}.part`;
@@ -184,7 +186,10 @@ export async function fetchFile(input: {
     // Room for the file, and for what is in it.
     const { bavail, bsize } = statfsSync(path.dirname(to));
     if (bavail * bsize < file.size * 5) throw new NotUpdated("There isn't enough room on the disk for it.");
-    const res = await ask(file.url, { headers: { "user-agent": "idea-tryouts" } });
+    const res = await ask(file.url, {
+      headers: { "user-agent": "idea-tryouts" },
+      ...(signal ? { signal } : {}),
+    });
     if (!res.ok || !res.body) throw new NotUpdated("The new version couldn't be downloaded.");
     const sum = createHash("sha256");
     let got = 0;
@@ -201,6 +206,7 @@ export async function fetchFile(input: {
       Readable.fromWeb(res.body as Parameters<typeof Readable.fromWeb>[0]),
       count,
       createWriteStream(part),
+      ...(signal ? [{ signal }] : []),
     );
     if (got !== file.size || sum.digest("hex") !== file.sha256)
       throw new NotUpdated("The download isn't what GitHub says it is, so it wasn't used.");
@@ -219,12 +225,14 @@ export async function fetchFile(input: {
 function run(
   program: string,
   args: string[],
-  options: { cwd?: string; env?: NodeJS.ProcessEnv; forMs: number },
+  options: { cwd?: string; env?: NodeJS.ProcessEnv; forMs: number; signal?: AbortSignal | undefined },
 ): Promise<{ code: number; out: string }> {
   return new Promise((resolve) => {
     let out = "";
     const child = spawn(program, args, { cwd: options.cwd, env: options.env, windowsHide: true });
     const timer = setTimeout(() => child.kill(), options.forMs);
+    const end = (): void => void child.kill();
+    options.signal?.addEventListener("abort", end, { once: true });
     const add = (b: Buffer): void => {
       if (out.length < 4_000_000) out += b.toString("utf8");
     };
@@ -232,10 +240,12 @@ function run(
     child.stderr.on("data", add);
     child.on("error", (err) => {
       clearTimeout(timer);
+      options.signal?.removeEventListener("abort", end);
       resolve({ code: 1, out: err.message });
     });
     child.on("close", (code) => {
       clearTimeout(timer);
+      options.signal?.removeEventListener("abort", end);
       resolve({ code: code ?? 1, out });
     });
   });
@@ -262,13 +272,13 @@ export function takeOutOfApp(into: string): void {
 }
 
 /** Unpacks a release into a folder of its own, which must come out as one. */
-export async function unpack(zip: string, into: string): Promise<void> {
-  const listed = await run(TAR, ["-tf", zip], { forMs: 60_000 });
+export async function unpack(zip: string, into: string, signal?: AbortSignal): Promise<void> {
+  const listed = await run(TAR, ["-tf", zip], { forMs: 60_000, signal });
   const names = listed.out.split(/\r?\n/).filter((n) => n !== "");
   if (listed.code !== 0 || names.length === 0 || !namesStayInside(names))
     throw new NotUpdated("The new version couldn't be unpacked.");
   mkdirSync(into, { recursive: true });
-  const done = await run(TAR, ["-xf", zip, "-C", into], { forMs: 300_000 });
+  const done = await run(TAR, ["-xf", zip, "-C", into], { forMs: 300_000, signal });
   takeOutOfApp(into);
   // Its checksum was the one GitHub lists. macOS marks what an app from the web writes, as if each file had come from there (635).
   if (process.platform === "darwin")
@@ -286,12 +296,16 @@ export const nodeFor = (root: string): string => {
 };
 
 /** Starts a version once, beside this one, to see that it runs here and can read this town. It changes nothing. */
-export async function tries(root: string, dataDir: string): Promise<{ ok: boolean; said: string }> {
+export async function tries(
+  root: string,
+  dataDir: string,
+  signal?: AbortSignal,
+): Promise<{ ok: boolean; said: string }> {
   const { code, out } = await run(
     // On the Node it brings: that is what it will run on.
     nodeFor(root),
     [path.join(root, "server", "dist", "main.mjs"), "--check"],
-    { cwd: root, env: { ...process.env, AGENT_CITY_DATA_DIR: dataDir }, forMs: 60_000 },
+    { cwd: root, env: { ...process.env, AGENT_CITY_DATA_DIR: dataDir }, forMs: 60_000, signal },
   );
   return { ok: code === 0, said: out.trim() };
 }
@@ -365,6 +379,8 @@ export class Updates {
   private failed = false;
   private doing: UpdateView["doing"] = null;
   private problem: string | null = null;
+  /** The update that is on its way: what stops it, and its end. */
+  private way: { stop: AbortController; over: Promise<void> } | null = null;
   private readonly standing: { version: string; packed: boolean };
   constructor(private readonly parts: UpdateParts) {
     this.standing = standingIn(parts.root);
@@ -439,7 +455,25 @@ export class Updates {
     if (!release || !isNewer(release.version, this.standing.version))
       return { ok: false, reason: "There is no newer version. Check again tomorrow." };
     this.problem = null;
-    void this.install(release).catch((err) => this.gaveUp(err));
+    // Said at once: the page asks what it is doing only while it does something.
+    this.doing = this.parts.busy() ? { what: "waits", share: null } : { what: "downloads", share: 0 };
+    const stop = new AbortController();
+    const over = this.install(release, stop.signal).catch((err) => {
+      if (!stop.signal.aborted) return this.gaveUp(err);
+      this.doing = null;
+      this.parts.say("the update was stopped");
+    });
+    this.way = { stop, over };
+    return { ok: true };
+  }
+
+  /** Stops an update that has touched nothing of this version yet, and is done once nothing of it is left (637). */
+  async stop(): Promise<{ ok: true } | { ok: false; reason: string }> {
+    if (!this.doing) return { ok: true };
+    if (!this.way || this.doing.what === "copies" || this.doing.what === "restarts")
+      return { ok: false, reason: "The new version is taking over already. Go back in Settings, Updates." };
+    this.way.stop.abort();
+    await this.way.over;
     return { ok: true };
   }
 
@@ -450,17 +484,18 @@ export class Updates {
     this.parts.say(`not updated: ${err instanceof Error ? err.message : String(err)}`);
   }
 
-  private async quiet(): Promise<void> {
+  private async quiet(signal: AbortSignal): Promise<void> {
     while (this.parts.busy()) {
       this.doing = { what: "waits", share: null };
-      await new Promise((r) => setTimeout(r, this.parts.waitMs ?? 2000));
+      await sleep(this.parts.waitMs ?? 2000, undefined, { signal });
     }
+    signal.throwIfAborted();
   }
 
-  private async install(release: Release): Promise<void> {
+  private async install(release: Release, signal: AbortSignal): Promise<void> {
     const { root, dataDir } = this.parts;
     if (!release.file) throw new NotUpdated("The new version has no file for this computer yet.");
-    await this.quiet();
+    await this.quiet(signal);
     this.doing = { what: "downloads", share: 0 };
     const folder = path.join(dataDir, "update");
     const zip = path.join(folder, "new.zip");
@@ -474,21 +509,24 @@ export class Updates {
         onPart: (share) => {
           this.doing = { what: "downloads", share };
         },
+        signal,
       });
       this.doing = { what: "checks", share: null };
       // Left by a try that was cut short: it is no version anybody runs.
       if (existsSync(next)) rmSync(next, { recursive: true, force: true });
-      await unpack(zip, next);
+      await unpack(zip, next, signal);
       rmSync(folder, { recursive: true, force: true });
       if (standingIn(next).version !== release.version)
         throw new NotUpdated("The download holds another version than GitHub says.");
-      const tried = await tries(next, dataDir);
+      const tried = await tries(next, dataDir, signal);
+      signal.throwIfAborted();
       if (!tried.ok) {
         this.parts.say(`the new version's check: ${tried.said.slice(0, 500)}`);
         throw new NotUpdated("The new version doesn't start on this computer, so this one was kept.");
       }
       // A round may have begun meanwhile.
-      await this.quiet();
+      await this.quiet(signal);
+      // From here on it can't be stopped.
       this.doing = { what: "copies", share: null };
       const copy = await this.parts.copy();
       this.doing = { what: "restarts", share: null };
@@ -501,10 +539,11 @@ export class Updates {
         }),
       );
     } catch (err) {
-      rmSync(next, { recursive: true, force: true });
+      // A program that was just ended holds its files a moment longer on Windows.
+      rmSync(next, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
       throw err;
     } finally {
-      rmSync(folder, { recursive: true, force: true });
+      rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     }
   }
 

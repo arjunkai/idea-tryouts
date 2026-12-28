@@ -285,12 +285,13 @@ export const CHECK_AGAINST: Readonly<Record<string, string>> = {
   Q21: "Needs two kinds of people at once, with no plan for the first",
   Q22: "These people seldom pay",
   Q23: "Too big to start",
-  Q24: "Doesn't know the customer first-hand",
-  Q25: "Can't build the first version alone",
-  Q26: "Can't reach ten customers this week",
-  Q27: "The first test costs more than is affordable",
-  Q28: "No advantage others lack",
-  Q29: "Goes against the founder's constraints",
+  // About whoever filled in the six answers, who is the one reading this.
+  Q24: "You don't know these customers first-hand",
+  Q25: "You can't build the first version alone",
+  Q26: "You can't reach ten customers this week",
+  Q27: "The first test costs more than you can afford to lose",
+  Q28: "You have no advantage that others lack",
+  Q29: "It goes against something you said you'd never do",
 };
 
 /** The questions about the idea itself (asked of every idea). */

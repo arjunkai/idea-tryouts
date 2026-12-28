@@ -47,7 +47,7 @@ Nothing else to install, and no account.
 
 1. Download [the zip](https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-windows-x64.zip) (50 MB) and unzip it: right-click it, Extract All.
 2. Double-click `Idea Tryouts` in the folder. It isn't signed, so Windows may ask first. At "Windows protected your PC" press **More
-   info**, then **Run anyway**. At "The publisher could not be verified" press **Run**.
+   info**, then **Run anyway**. At "The publisher could not be verified" untick **Always ask before opening this file** and press **Run**.
    With Smart App Control on, as on some Windows 11 computers, Windows blocks it and makes no exception for a single app.
 
 **Mac with an Apple chip** (M1 or newer), macOS 13.5 or later

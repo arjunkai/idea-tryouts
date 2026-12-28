@@ -233,7 +233,9 @@ export function CameraRig(props: RigProps) {
   // The town page is told of an end once, and a page that comes back to a kept town is told where the camera stands.
   const ended = useRef<ZoomEnd>(null);
   const { onEnd } = props;
-  useEffect(() => onEnd(ended.current), [onEnd]);
+  useEffect(() => {
+    onEnd(ended.current);
+  }, [onEnd]);
 
   /** `paced`: the tour's own frames come thirty a second from the town's pulse, not as many as the card can give. */
   const apply = (paced = false): void => {

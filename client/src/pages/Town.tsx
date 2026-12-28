@@ -25,8 +25,11 @@ export function TownPage({
   const thing = focusId ? findTownThing(state, focusId) : null;
   // What was pressed says what it is under the map: out of sight, a press seemed to do nothing.
   const [spot, setSpot] = useState<HTMLElement | null>(null);
+  // In braces: Chrome gives a promise back, and React took it for the clean-up (effects.test.ts).
   // biome-ignore lint/correctness/useExhaustiveDependencies: another thing pressed is the trigger.
-  useEffect(() => spot?.scrollIntoView({ block: "nearest", behavior: "smooth" }), [spot, focusId]);
+  useEffect(() => {
+    spot?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [spot, focusId]);
   const none = useMemo(() => [], []);
   return (
     <Page>

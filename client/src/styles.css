@@ -62,6 +62,7 @@
   --menu: #0c0c0e;
   --page: #141416;
   --box: #1b1b1e;
+  --soft: #1b1b1e;
   --ctl: #27272b;
   --ctl2: #33333a;
   --pick: #232327;
@@ -98,6 +99,7 @@
   --menu: #f6f6f8;
   --page: #ffffff;
   --box: #ffffff;
+  --soft: #f6f6f8;
   --ctl: #ececf0;
   --ctl2: #e0e0e6;
   --pick: #e7e7ec;
@@ -172,6 +174,10 @@ button:disabled {
 a {
   color: inherit;
   text-decoration: none;
+}
+/* also while its address is put away (quietlinks.ts): without one the browser shows an arrow (the owner, 2026-12-28) */
+a:is([href], [data-to]) {
+  cursor: pointer;
 }
 fieldset {
   border: 0;
@@ -649,6 +655,13 @@ h2,
 .toast .btn:hover,
 .panel .btn:not(.gold):hover {
   background: color-mix(in srgb, var(--ctl2) 86%, var(--ink));
+}
+/* it opens what is under its line */
+.btn.opens svg {
+  transition: transform var(--quick);
+}
+.btn.opens[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 .btn.bare {
   background: none;
@@ -1507,12 +1520,6 @@ tr.gone .icon[aria-pressed="true"]:hover {
 }
 
 /* a second part of a page of Settings */
-.part2 {
-  margin-top: 40px;
-}
-.part2 > h2 {
-  margin-bottom: 14px;
-}
 #former p {
   padding: 6px 0;
 }
@@ -2113,7 +2120,7 @@ tr.trial > td {
 .filters {
   margin-bottom: 20px;
 }
-.more1 {
+.addai {
   margin-top: 20px;
 }
 .told {
@@ -2915,46 +2922,87 @@ tr.inside > td {
   margin-top: 8px;
 }
 
-/* ═══ settings: one control to a line */
-/* its name, what it does, its control: something stands between a name and the switch at the other side */
-.set {
-  border-bottom: 1px solid var(--line);
+/* ═══ settings: what belongs together in one soft box, a control to a line (the owner's pick of 2026-12-27; 640) */
+.sets .colm {
+  max-width: 720px;
 }
+/* only in a run from the source with real AIs switched off */
+.sets .off1 {
+  margin: -8px 0 20px;
+}
+.setgroup + .setgroup {
+  margin-top: 40px;
+}
+.setgroup:not(:has(.setrows > *)) {
+  display: none;
+}
+.setgroup > h2 {
+  margin-bottom: 14px;
+  font: var(--text);
+  font-weight: 500;
+}
+.setgroup > h2 + .st {
+  margin: -12px 0 14px;
+  font: var(--second);
+}
+.setrows {
+  padding: 0 20px;
+  border-radius: var(--r-box);
+  background: var(--soft);
+}
+.setrows > * + * {
+  border-top: 1px solid var(--line);
+}
+.setrows > .after {
+  margin: 0;
+  padding: 14px 0;
+}
+/* its name with what it does right under it, its control at the right end of the line */
 .set .r1 {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr) auto;
-  gap: 0 var(--gap);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 32px;
   align-items: center;
   min-height: var(--row-person);
-  padding: 10px 0;
+  padding: 14px 0;
   color: var(--ink);
+}
+.set .r1:has(> .st) {
+  grid-template-rows: auto 1fr;
 }
 .set .r1 > * {
   min-width: 0;
 }
-.set.f .r1 {
-  align-items: start;
-  padding: 20px 0;
+.set .r1 > :first-child {
+  font-weight: 500;
 }
-.set.f .r1 > span {
-  padding-top: 7px;
+.set .r1 > .st {
+  grid-row: 2;
+  align-self: start;
+  font: var(--second);
+  text-wrap: pretty;
+}
+.set.f .r1 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 16px 0 24px;
+}
+.set.f .r1 > span .sm {
+  margin-top: 2px;
+  font: var(--second);
 }
 .set.f .r1 > div {
   position: relative;
-  grid-column: 2 / -1;
 }
 /* that it was saved stands in the room under the field, which is there already: every save moved the page down and up again */
 .set.f .un[role="status"] {
   position: absolute;
   left: 0;
-  top: calc(100% + 1px);
+  top: calc(100% + 3px);
   margin: 0;
 }
-.set.f .field {
-  max-width: 360px;
-}
 .mid2 {
-  margin-left: calc(320px + var(--gap));
+  margin-left: 56px;
   padding-bottom: 20px;
 }
 .subs {
@@ -2999,26 +3047,38 @@ tr.inside > td {
   margin-left: 10px;
   color: var(--body);
 }
-.after.mid2 {
-  padding: 0;
-}
 .set .sm {
   display: block;
 }
 .set .end {
+  grid-column: 2;
   display: flex;
   align-items: center;
   gap: 14px;
   flex: none;
 }
+.set .r1:has(> .st) > .end {
+  grid-row: 1 / 3;
+}
 .set .mark {
+  max-width: 240px;
   font: var(--small);
   color: var(--quiet);
+  text-align: right;
 }
 .set .mark.bad {
   color: var(--bad);
 }
+/* its building beside both of its lines */
+.set .r1:has(> * > .ai1) {
+  position: relative;
+  padding-left: 56px;
+}
 .set .ai1 img {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
   width: 40px;
   height: 40px;
 }
@@ -3050,7 +3110,12 @@ tr.inside > td {
 }
 .key1 .field {
   flex: 1;
+  min-width: 0;
   max-width: 420px;
+}
+/* in Settings its button ends where the other buttons do */
+.set .key1 .field {
+  max-width: none;
 }
 .key1 p {
   margin-top: 10px;
@@ -3119,6 +3184,13 @@ dialog.dlg::backdrop {
 }
 .dlg.form1 {
   width: 560px;
+}
+/* three answers in a row, and "Open the download page" is a long one */
+.dlg.upd {
+  width: 520px;
+}
+.dlg.upd .acts1 {
+  flex-wrap: wrap;
 }
 /* longer than the window, its fields scroll under Cancel and Save */
 .dlg.form1 .acts1 {
@@ -4153,8 +4225,9 @@ a.sign1:hover {
     transform: none;
   }
 }
+/* not `both`: held at its end it stays a layer of its own, and a list opened in it lay under the next line (2026-12-27) */
 .in-soft {
-  animation: come var(--come) var(--ease) both;
+  animation: come var(--come) var(--ease) backwards;
 }
 
 .dlg {
@@ -4398,25 +4471,6 @@ a.sign1:hover {
   .sub1 .field {
     width: 220px !important;
   }
-  .set .r1 {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 24px;
-  }
-  .set .r1 > :nth-child(2) {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .set .end {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-  .set.f .r1 > div {
-    grid-column: 1 / -1;
-    margin-top: 8px;
-  }
-  .mid2 {
-    margin-left: 0;
-  }
   .req col:nth-child(4) {
     width: 120px !important;
   }
@@ -4472,7 +4526,7 @@ a.sign1:hover {
     justify-content: center;
     position: relative;
   }
-  .menu .dot {
+  .menu:has(.new) .dot {
     position: absolute;
     right: 5px;
     top: 7px;
@@ -4546,6 +4600,9 @@ a.sign1:hover {
   }
 }
 @media (max-width: 760px) {
+  .set .end .sel {
+    min-width: 0;
+  }
   .req col:nth-child(4),
   .req tr:not(.inside) > :nth-child(4) {
     display: none;
@@ -5041,6 +5098,28 @@ a.item svg {
   }
   .card1 > .about1 {
     margin: 96px 0 0;
+  }
+}
+/* a setting in a narrow window: its button or list goes under the words, which were left with a word to a line; a switch stays */
+@media (max-width: 640px) {
+  .set .r1:has(> .end > :is(.btn, .picker, .code1)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .set .r1:has(> .end > :is(.btn, .picker, .code1)) > .end {
+    grid-column: 1;
+    grid-row: auto;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .set .r1:has(> .end > :is(.btn, .picker, .code1)) .mark {
+    order: 1;
+    text-align: left;
+  }
+  .set .key1 .do {
+    flex-wrap: wrap;
+  }
+  .set .key1 .field {
+    flex-basis: 100%;
   }
 }
 /* the rounds in a narrow window: whoever wrote is a face, and parts that take turns go on in a second line */

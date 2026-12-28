@@ -91,7 +91,7 @@ provider, gate and status details. A file with no folder before it is in `server
   must re-check or queue: two requests can pass the same check (`planBuilding` queues).
 - **The app is started with no console** (515): spawn Node itself with `windowsHide`, never tsx's command. One
   server for each town (`server/src/running.ts`).
-- **New versions** (`server/src/update.ts`, `scripts/swap.mjs`, 584): every step can be put back, and a test
+- **New versions** (`server/src/update.ts`, `scripts/swap.mjs`, 584, 637): every step can be put back, and a test
   hands in its own GitHub. `npm run release -- 1.1.0` makes a release and publishes nothing.
 - **The phone is its own small app** (520): `server/src/phone/` (a second listener, off until switched on),
   `client/src/phone/`, and `shared/src/phone.ts`, the only thing that says what a phone sees. A new field or

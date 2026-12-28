@@ -5,10 +5,11 @@ import { KEYS_QUIET_MS, type Moment, mayOpen, OPEN_BOX, wasWelcomed } from "./up
 
 const good: Moment = {
   newest: "1.1",
-  notNow: undefined,
+  skipped: undefined,
+  later: null,
   opened: true,
   welcomed: true,
-  playedOne: true,
+  settledIn: true,
   playing: false,
   typing: false,
   boxOpen: false,
@@ -23,10 +24,11 @@ describe("the box about a new version", () => {
 
   const reasons: Array<[string, Partial<Moment>]> = [
     ["there is no newer version", { newest: null }],
-    ["it was closed with Not now", { notNow: "1.1" }],
+    ["it was skipped", { skipped: "1.1" }],
+    ["it was closed in this window", { later: "1.1" }],
     ["the opening still plays", { opened: false }],
     ["the welcome wasn't closed", { welcomed: false }],
-    ["the town has had no round that ended", { playedOne: false }],
+    ["the welcome was only just closed and no round has ended", { settledIn: false }],
     ["a round is running or waits", { playing: true }],
     ["something is typed and not saved", { typing: true }],
     ["another box is open", { boxOpen: true }],
@@ -45,8 +47,12 @@ describe("the box about a new version", () => {
     expect(update).toContain("boxOpen: document.querySelector(OPEN_BOX) !== null");
   });
 
-  it("opens once more for a version newer than the one put off", () => {
-    expect(mayOpen({ ...good, notNow: "1.0" })).toBe(true);
+  it("opens once more for a version newer than the one skipped or put off", () => {
+    expect(mayOpen({ ...good, skipped: "1.0", later: "1.0" })).toBe(true);
+  });
+
+  it("opens at once with the app, where no key was pressed yet", () => {
+    expect(mayOpen({ ...good, sinceKey: performance.now() - Number.NEGATIVE_INFINITY })).toBe(true);
   });
 
   it("comes after the welcome in a new town, also when the app was closed half-way through it", () => {

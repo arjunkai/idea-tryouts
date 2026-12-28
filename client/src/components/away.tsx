@@ -25,25 +25,17 @@ export function usePower(): PowerView | null {
   return power;
 }
 
-const LID_DOES = {
-  nothing: S.labels.lidNothing,
-  sleep: S.labels.lidSleep,
-  hibernate: S.labels.lidHibernate,
-  shutdown: S.labels.lidShutdown,
-} as const;
-
-/** What Windows does with this computer when it is left alone, in sentences: only what could be read. */
+/** When Windows puts this computer to sleep, in one line: only what could be read (640). */
 export function powerFacts({ battery, sleepAfter, lid }: PowerView): string {
   if (!sleepAfter) return "";
-  const fact = (from: string, on: "mains" | "battery"): string => {
+  const when = (on: "mains" | "battery"): string => {
     const seconds = sleepAfter[on];
-    return S.body.powerFact(
-      from,
+    return S.body.sleepsWhen(
       seconds > 0 ? Math.max(1, Math.round(seconds / 60)) : null,
-      lid ? LID_DOES[lid[on]] : null,
+      lid?.[on] ?? "nothing",
     );
   };
-  const same = sleepAfter.mains === sleepAfter.battery && lid?.mains === lid?.battery;
-  if (!battery || same) return fact(S.labels.leftAlone, "mains");
-  return `${fact(S.labels.pluggedIn, "mains")} ${fact(S.labels.onBattery, "battery")}`;
+  const [mains, onBattery] = [when("mains"), when("battery")];
+  if (!battery || mains === onBattery) return `${mains.charAt(0).toUpperCase()}${mains.slice(1)}`;
+  return S.body.sleepsBoth(mains, onBattery);
 }

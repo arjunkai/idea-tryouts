@@ -2,7 +2,19 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
-## Unreleased
+## 1.0.2 (2026-12-28)
+
+- **A new version is told as the app opens**, with what is new in it. You can put it off, skip it, or switch the asking off in Settings.
+  In the menu it has a line of its own and leaves the app's name alone.
+- **Cancel stops an update** that is downloading. "Not now" had only closed the box.
+- **Privacy says who may learn from your words**, an AI to a line, and Claude's own switch is explained there.
+- **Settings are laid out anew**: what belongs together stands in one box, and an explanation right under its name.
+- **The app went black** when you pressed a building on the flat town (a narrow window, or a computer without 3D) and then opened
+  another page, in new versions of Chrome and Edge. Mended; and should the app ever break, it says so and opens again.
+- Full screen is a switch in Settings, General.
+- What stands behind each AI in Settings is under "Options", and the answer to "Check now" stands beside its button.
+- The address of the app no longer shows in the corner when the mouse is over a button.
+- An AI that answers again is no longer called "Keeps failing" for the rounds before.
 
 ## 1.0.1 (2026-12-27)
 

@@ -11,7 +11,8 @@ import {
   type TowerState,
   type WorldState,
 } from "@agent-city/shared";
-import { type ReactNode, useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { aisToAdd, connectedAis, type ToAdd } from "../ais";
 import { api, type ConfigView, failed } from "../api";
 import { AiBuilding } from "../components/aibuilding";
@@ -22,14 +23,21 @@ import { dataUseOf } from "../components/datause";
 import { AboutYouRows, EveryRoundNote } from "../components/focus";
 import { FounderFold } from "../components/founder";
 import { KeyForm, learnsOf, useKey } from "../components/keyfield";
-import { Page, Top } from "../components/kit";
+import { Ic, Page, Top } from "../components/kit";
 import { BackMenu } from "../components/menu";
 import { leftFromHere } from "../components/person";
 import { Pick, Switch } from "../components/popover";
 import { say } from "../components/said";
-import { ChoiceSetting, SetRow, SwitchSetting, together, useRowSave } from "../components/settingrow";
+import {
+  ChoiceSetting,
+  SetGroup,
+  SetRow,
+  SwitchSetting,
+  together,
+  useRowSave,
+} from "../components/settingrow";
 import { useTheme } from "../components/ui";
-import { UpdateRows } from "../components/update";
+import { UpdateRows, useOffered } from "../components/update";
 import { shortTower } from "../feedlines";
 import { useWriters } from "../pickedtowers";
 import { PICTURE_LABEL, PICTURE_LEVELS } from "../picture";
@@ -322,17 +330,6 @@ function ConnectedAi({
   const name = shortTower(tower.name);
   const is = aiState(state, tower, config, false, Date.now());
   const claude = tower.providerId === "claude-cli";
-  /** On their own key nothing is learned from their words, so there is nothing to confirm. */
-  const asksPrivacy = claude && claudePaysBy(state.settings) === "plan";
-  const confirmed = state.settings[`tower.${tower.id}.privacyConfirmed`] === true;
-  // "I turned it off" is taken back where it was just said, and from then on under Change: an idea kept private goes to
-  // Claude on the strength of it, so it can always be taken back.
-  const [justSaid, setJustSaid] = useState(false);
-  const confirm = async (): Promise<void> => {
-    setJustSaid(!confirmed);
-    const result = await api.setSetting(`tower.${tower.id}.privacyConfirmed`, !confirmed);
-    if (failed(result)) say(S.errors.settingNotSaved(result.reason));
-  };
   const close = async (): Promise<void> => {
     const sure = await confirmAction({
       title: S.headings.closeAiAsk(name),
@@ -351,16 +348,12 @@ function ConnectedAi({
       id={cloud ? `cloud-${cloud.id}` : `tower-${tower.id}`}
       name={<AiName state={state} id={tower.id} name={name} off={is.trouble} />}
       note={
-        <span className="ink">
+        <>
           {view ? modelsIn(view).join(", ") : ""}
           <span className={is.trouble ? "sm bad" : "sm"}>
-            {is.trouble
-              ? is.word
-              : asksPrivacy && !confirmed
-                ? S.body.learnsUnless
-                : learnsOf(dataUseOf(tower, state))}
+            {is.trouble ? is.word : learnsOf(dataUseOf(tower, state))}
           </span>
-        </span>
+        </>
       }
       below={
         open && view ? (
@@ -370,13 +363,6 @@ function ConnectedAi({
               {claude ? <ClaudePays state={state} config={config} tower={tower} /> : null}
               {cloud?.role === "tower" ? <KeyLine provider={cloud} /> : null}
               <TestLine tower={tower} />
-              {asksPrivacy && confirmed ? (
-                <Sub name={S.labels.learning} mark={S.body.youTurnedOff}>
-                  <button type="button" className="btn" onClick={() => void confirm()}>
-                    {S.buttons.undo}
-                  </button>
-                </Sub>
-              ) : null}
               {tower.custom ? (
                 <Sub name={S.labels.thisAi}>
                   <button type="button" className="btn" onClick={() => void close()}>
@@ -389,19 +375,9 @@ function ConnectedAi({
         ) : null
       }
     >
-      {asksPrivacy && (!confirmed || (justSaid && !open)) ? (
-        <button
-          type="button"
-          className="btn"
-          id="claude-privacy"
-          title={confirmed ? undefined : S.body.claudeWhere}
-          onClick={() => void confirm()}
-        >
-          {confirmed ? S.buttons.undo : S.buttons.turnedOff}
-        </button>
-      ) : null}
-      <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {S.buttons.changeIt}
+      <button type="button" className="btn opens" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {S.labels.aiOptions}
+        <Ic of={ChevronDown} />
       </button>
       <Switch on={on} label={S.body.takesPartNamed(name)} onFlip={onSwitch} />
     </SetRow>
@@ -481,22 +457,65 @@ function Ais({ state, config, section }: { state: WorldState; config: ConfigView
     section !== null && [`tower-${id}`, `models-${id}`, `cloud-${providerId}`, `ai-${id}`].includes(section);
   return (
     <>
-      {real.map((t) => (
-        <ConnectedAi
-          key={t.id}
-          state={state}
-          config={config}
-          tower={t}
-          on={writers.on.includes(t.id)}
-          onSwitch={() => writers.toggle(t.id)}
-          named={names(t.id, t.providerId)}
-        />
-      ))}
-      {aisToAdd(state, config).map((ai) => (
-        <OneToConnect key={ai.id} state={state} config={config} ai={ai} named={names(ai.id, ai.cloud?.id)} />
-      ))}
+      <SetGroup>
+        {real.map((t) => (
+          <ConnectedAi
+            key={t.id}
+            state={state}
+            config={config}
+            tower={t}
+            on={writers.on.includes(t.id)}
+            onSwitch={() => writers.toggle(t.id)}
+            named={names(t.id, t.providerId)}
+          />
+        ))}
+        {aisToAdd(state, config).map((ai) => (
+          <OneToConnect
+            key={ai.id}
+            state={state}
+            config={config}
+            ai={ai}
+            named={names(ai.id, ai.cloud?.id)}
+          />
+        ))}
+      </SetGroup>
       {config.mockOnly ? <p className="after">{S.body.addInPractice}</p> : null}
     </>
+  );
+}
+
+/** The whole screen for the app, as F11 does. Not there where the browser can't, as in the Mac's window, which has its own button. */
+function FullScreenRow() {
+  const can = globalThis.document?.fullscreenEnabled === true;
+  const now = (): boolean =>
+    document.fullscreenElement !== null || window.matchMedia("(display-mode: fullscreen)").matches;
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const look = (): void => setOn(now());
+    look();
+    document.addEventListener("fullscreenchange", look);
+    window.addEventListener("resize", look);
+    return () => {
+      document.removeEventListener("fullscreenchange", look);
+      window.removeEventListener("resize", look);
+    };
+  });
+  if (!can) return null;
+  const flip = (): void => {
+    const done = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen();
+    // One that F11 began ends with F11 alone.
+    void done.catch(() => undefined);
+  };
+  return (
+    <SetRow
+      name={S.labels.fullScreen}
+      // A Mac's browsers have another key for it.
+      note={/Mac OS/.test(navigator.userAgent) ? undefined : S.body.fullScreenIs}
+    >
+      <Switch on={on} label={S.labels.fullScreen} onFlip={flip} />
+    </SetRow>
   );
 }
 
@@ -542,67 +561,72 @@ function General({ state }: { state: WorldState }) {
   };
   return (
     <>
-      <SetRow name={S.labels.theme}>
-        <Pick
-          label={S.labels.theme}
-          value={choice}
-          options={[...THEME_CHOICES]
-            .sort((a, b) => Number(a === "light") - Number(b === "light"))
-            .map((c) => ({ value: c, label: words[c] }))}
-          onPick={(to) => themeStore.set(to)}
-        />
-      </SetRow>
-      {threeD ? (
-        <ChoiceSetting
-          settingKey="town.picture"
-          name={S.labels.picture}
-          note={S.body.pictureHint}
-          value={PICTURE_LEVELS.find((p) => p === state.settings["town.picture"]) ?? "auto"}
-          options={PICTURE_LEVELS.map((p) => ({ value: p, label: PICTURE_LABEL[p] }))}
-        />
-      ) : null}
-      <SwitchSetting
-        settingKey="town.stillView"
-        name={S.labels.stillView}
-        on={state.settings["town.stillView"] === true}
-      />
-      {threeD ? (
-        <SwitchSetting
-          settingKey="town.idleWatch"
-          name={S.labels.watchWhenIdle}
-          note={S.body.idleWatchHint}
-          on={state.settings["town.idleWatch"] !== false}
-        />
-      ) : null}
-      {power === null ? null : power.battery ? (
-        <ChoiceSetting
-          settingKey={AWAKE_KEY}
-          name={S.labels.keepAwake}
-          note={S.body.keepAwakeHint}
-          value={awakeChoice(state.settings)}
-          options={[
-            { value: "mains", label: S.labels.awakeMains },
-            { value: "always", label: S.labels.awakeAlways },
-            { value: "off", label: S.labels.awakeOff },
-          ]}
-        />
-      ) : (
-        <SwitchSetting
-          settingKey={AWAKE_KEY}
-          name={S.labels.keepAwake}
-          note={S.body.keepAwakeHint}
-          on={awakeChoice(state.settings) !== "off"}
-          toValue={(on) => (on ? "mains" : "off")}
-        />
-      )}
-      {power === null ? null : (
-        <SetRow id="sleep" name={S.labels.howWindowsIsSet} note={powerFacts(power)}>
-          <button type="button" className="btn" onClick={() => void open()}>
-            {S.buttons.openPower}
-          </button>
+      <SetGroup title={S.headings.howItLooks}>
+        <SetRow name={S.labels.theme}>
+          <Pick
+            label={S.labels.theme}
+            value={choice}
+            options={[...THEME_CHOICES]
+              .sort((a, b) => Number(a === "light") - Number(b === "light"))
+              .map((c) => ({ value: c, label: words[c] }))}
+            onPick={(to) => themeStore.set(to)}
+          />
         </SetRow>
-      )}
-      <StartMenuRow />
+        {threeD ? (
+          <ChoiceSetting
+            settingKey="town.picture"
+            name={S.labels.picture}
+            note={S.body.pictureHint}
+            value={PICTURE_LEVELS.find((p) => p === state.settings["town.picture"]) ?? "auto"}
+            options={PICTURE_LEVELS.map((p) => ({ value: p, label: PICTURE_LABEL[p] }))}
+          />
+        ) : null}
+        <FullScreenRow />
+        <SwitchSetting
+          settingKey="town.stillView"
+          name={S.labels.stillView}
+          on={state.settings["town.stillView"] === true}
+        />
+        {threeD ? (
+          <SwitchSetting
+            settingKey="town.idleWatch"
+            name={S.labels.watchWhenIdle}
+            note={S.body.idleWatchHint}
+            on={state.settings["town.idleWatch"] !== false}
+          />
+        ) : null}
+      </SetGroup>
+      <SetGroup title={S.headings.thisComputer}>
+        {power === null ? null : power.battery ? (
+          <ChoiceSetting
+            settingKey={AWAKE_KEY}
+            name={S.labels.keepAwake}
+            note={S.body.keepAwakeHint}
+            value={awakeChoice(state.settings)}
+            options={[
+              { value: "mains", label: S.labels.awakeMains },
+              { value: "always", label: S.labels.awakeAlways },
+              { value: "off", label: S.labels.awakeOff },
+            ]}
+          />
+        ) : (
+          <SwitchSetting
+            settingKey={AWAKE_KEY}
+            name={S.labels.keepAwake}
+            note={S.body.keepAwakeHint}
+            on={awakeChoice(state.settings) !== "off"}
+            toValue={(on) => (on ? "mains" : "off")}
+          />
+        )}
+        {power === null ? null : (
+          <SetRow id="sleep" name={S.labels.howWindowsIsSet} note={powerFacts(power)}>
+            <button type="button" className="btn" onClick={() => void open()}>
+              {S.buttons.openPower}
+            </button>
+          </SetRow>
+        )}
+        <StartMenuRow />
+      </SetGroup>
     </>
   );
 }
@@ -627,38 +651,42 @@ function Rounds({ state, config }: { state: WorldState; config: ConfigView | nul
   const cycles = round.critiqueCycles ?? 1;
   return (
     <>
-      <SwitchSetting
-        settingKey={MARKS_FIRST_KEY}
-        name={S.labels.marksFirst}
-        note={S.body.marksFirstNote}
-        on={state.settings[MARKS_FIRST_KEY] === true}
-      />
-      <div id="note">
-        <EveryRoundNote state={state} />
-      </div>
-      <ChoiceSetting
-        settingKey="round.settings"
-        name={S.labels.ideasPerAgent}
-        value={each}
-        options={upTo(1, 2)}
-        toValue={(n) => inRound({ ideasPerAgent: n })}
-      />
-      <ChoiceSetting
-        settingKey="round.settings"
-        name={S.labels.critics}
-        note={S.body.criticsAre}
-        value={critics}
-        options={upTo(0, 3)}
-        toValue={(n) => inRound({ critics: n })}
-      />
-      <ChoiceSetting
-        settingKey="round.settings"
-        name={S.labels.critiqueCycles}
-        note={S.body.revisionsAre}
-        value={cycles}
-        options={upTo(1, 2)}
-        toValue={(n) => inRound({ critiqueCycles: n })}
-      />
+      <SetGroup title={S.headings.inEveryRound}>
+        <SwitchSetting
+          settingKey={MARKS_FIRST_KEY}
+          name={S.labels.marksFirst}
+          note={S.body.marksFirstNote}
+          on={state.settings[MARKS_FIRST_KEY] === true}
+        />
+        <div id="note">
+          <EveryRoundNote state={state} />
+        </div>
+      </SetGroup>
+      <SetGroup title={S.headings.ideaWork}>
+        <ChoiceSetting
+          settingKey="round.settings"
+          name={S.labels.ideasPerAgent}
+          value={each}
+          options={upTo(1, 2)}
+          toValue={(n) => inRound({ ideasPerAgent: n })}
+        />
+        <ChoiceSetting
+          settingKey="round.settings"
+          name={S.labels.critics}
+          note={S.body.criticsAre}
+          value={critics}
+          options={upTo(0, 3)}
+          toValue={(n) => inRound({ critics: n })}
+        />
+        <ChoiceSetting
+          settingKey="round.settings"
+          name={S.labels.critiqueCycles}
+          note={S.body.revisionsAre}
+          value={cycles}
+          options={upTo(1, 2)}
+          toValue={(n) => inRound({ critiqueCycles: n })}
+        />
+      </SetGroup>
     </>
   );
 }
@@ -679,8 +707,54 @@ const judgesOf = (state: WorldState, config: ConfigView | null) => {
   );
 };
 
+/**
+ * What the owner set at Claude itself, which nothing here can see: from then on a question kept from AIs that learn goes to
+ * Claude too (629). It stood beside Change as "I turned it off", and nobody could tell what (the owner, 2026-12-27; 639).
+ */
+function ClaudeLearns({ state, tower, name }: { state: WorldState; tower: TowerState; name: string }) {
+  const off = state.settings[`tower.${tower.id}.privacyConfirmed`] === true;
+  return (
+    <ChoiceSetting
+      id="claude-privacy"
+      settingKey={`tower.${tower.id}.privacyConfirmed`}
+      name={name}
+      note={S.body.claudeWhere}
+      value={off ? "off" : "may"}
+      options={[
+        { value: "may", label: S.labels.claudeMay },
+        { value: "off", label: S.labels.claudeOff },
+      ]}
+      toValue={(to) => to === "off"}
+    />
+  );
+}
+
+/** Who may learn from the owner's words, an AI to a line, and what is kept of what the AIs were asked. */
+function Privacy({ state, config }: { state: WorldState; config: ConfigView | null }) {
+  const ais = connectedAis(state, config).filter((t) => t.policy !== "mock");
+  return (
+    <>
+      {ais.length > 0 ? (
+        <SetGroup title={S.headings.whoLearns}>
+          {ais.map((t) =>
+            // On their own key nothing is learned from their words, so there is nothing to say.
+            t.providerId === "claude-cli" && claudePaysBy(state.settings) === "plan" ? (
+              <ClaudeLearns key={t.id} state={state} tower={t} name={shortTower(t.name)} />
+            ) : (
+              <SetRow key={t.id} name={shortTower(t.name)} note={learnsOf(dataUseOf(t, state))} />
+            ),
+          )}
+        </SetGroup>
+      ) : null}
+      <SetGroup title={S.headings.whatIsKept}>
+        <KeptRequests />
+      </SetGroup>
+    </>
+  );
+}
+
 /** Forget the text of every stored request (decision 280). The world and its events stay. */
-function Privacy() {
+function KeptRequests() {
   const [done, setDone] = useState<{ bad: boolean; words: string } | null>(null);
   const clear = async (): Promise<void> => {
     const sure = await confirmAction({
@@ -729,6 +803,7 @@ const PARTS: ReadonlyArray<readonly [Part, string]> = GROUPS.flat();
 /** Every address a part of Settings has had, and the part it is in now. */
 export function partOf(section: string | null): Part {
   if (section === null) return "general";
+  if (section === "claude-privacy") return "privacy";
   if (/^(setup|towers|cloud|models|tower-|ai-|claude-)/.test(section)) return "ai";
   const at: Record<string, Part> = {
     profile: "about",
@@ -763,6 +838,7 @@ export function SettingsPage({
   ready?: boolean;
 }) {
   const part = partOf(section);
+  const offered = useOffered(state);
   // An address that names something in a part leads to it.
   useEffect(() => {
     if (section === null || section === part) return;
@@ -779,7 +855,9 @@ export function SettingsPage({
     general: () => <General state={state} />,
     about: () => (
       <>
-        <AboutYouRows state={state} />
+        <SetGroup title={S.headings.aboutYou} note={S.body.everyRoundStarts}>
+          <AboutYouRows state={state} />
+        </SetGroup>
         <FounderFold state={state} />
       </>
     ),
@@ -794,23 +872,28 @@ export function SettingsPage({
           </a>
         </p>
       ) : (
-        judges.map((j) => (
-          <SwitchSetting
-            key={j.id}
-            settingKey={`jury.${j.id}.off`}
-            name={j.name.replace(/ judge$/, "")}
-            note={judgeIs(state, j.towerId)}
-            on={state.settings[`jury.${j.id}.off`] !== true}
-            toValue={(on) => !on}
-          />
-        ))
+        <SetGroup>
+          {judges.map((j) => (
+            <SwitchSetting
+              key={j.id}
+              settingKey={`jury.${j.id}.off`}
+              name={j.name.replace(/ judge$/, "")}
+              note={judgeIs(state, j.towerId)}
+              on={state.settings[`jury.${j.id}.off`] !== true}
+              toValue={(on) => !on}
+            />
+          ))}
+        </SetGroup>
       ),
-    phone: () => <PhoneSettings />,
-    privacy: () => <Privacy />,
+    phone: () => (
+      <SetGroup>
+        <PhoneSettings />
+      </SetGroup>
+    ),
+    privacy: () => <Privacy state={state} config={config} />,
     updates: () => <UpdateRows state={state} />,
   };
   const line: Partial<Record<Part, string>> = {
-    about: S.body.everyRoundStarts,
     judges: S.body.judgesOnlyGrade(Math.round((roundSettings(state, config).juryShare ?? 0.5) * 100)),
   };
   return (
@@ -828,13 +911,19 @@ export function SettingsPage({
                       <span className="dot" aria-hidden="true" />
                     </>
                   ) : null}
+                  {id === "updates" && offered ? (
+                    <>
+                      <span className="sr">{S.labels.newVersion}</span>
+                      <span className="dot" aria-hidden="true" />
+                    </>
+                  ) : null}
                 </a>
               </li>
             ))}
           </ul>
         ))}
       </BackMenu>
-      <Page>
+      <Page className="sets">
         <Top
           key={part}
           title={PARTS.find(([id]) => id === part)?.[1]}
@@ -846,11 +935,11 @@ export function SettingsPage({
             )
           }
         />
-        {config?.mockOnly || !config?.realProvidersOff ? null : <p className="after">{S.body.realOff}</p>}
+        {config?.mockOnly || !config?.realProvidersOff ? null : (
+          <p className="after off1">{S.body.realOff}</p>
+        )}
         {ready ? (
-          <div className="topline" key={`rows-${part}`}>
-            {body[part]()}
-          </div>
+          <Fragment key={`rows-${part}`}>{body[part]()}</Fragment>
         ) : (
           <p className="st" role="status">
             {S.body.pageOpening}

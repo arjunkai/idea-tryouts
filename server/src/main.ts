@@ -245,11 +245,12 @@ async function main(): Promise<void> {
     setInterval(() => void backUp(), 3_600_000).unref();
   }
 
-  // Once a day, and only while the owner wants to be told (Settings, Updates; decision 584).
+  // At each start and once a day, and only while the owner wants to be told (Settings, Updates; decision 584).
   const askForNew = (): void => {
     if (updates && app.store.state.settings["update.tell"] !== false && updates.due()) void updates.look();
   };
-  setTimeout(askForNew, 4_000).unref();
+  // Early: the box about it belongs to the opening of the app, not to the middle of something (637).
+  setTimeout(askForNew, 1_000).unref();
   setInterval(askForNew, 3_600_000).unref();
 
   if (process.env.AGENT_CITY_CLOSE_WITH_WINDOWS === "1") {

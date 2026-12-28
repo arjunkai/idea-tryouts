@@ -37,7 +37,8 @@ export function reasonParts(reason: string): { plain: string; said: string | nul
 export const S = {
   headings: {
     updates: "Updates",
-    updateReady: (version: string) => `Idea Tryouts ${version} is ready`,
+    updateReady: (version: string) => `Idea Tryouts ${version} is out`,
+    updatingTo: (version: string) => `Updating to ${version}`,
     goBackAsk: (version: string) => `Go back to version ${version}?`,
     goBackCopyAsk: "Put the town back as well?",
     asAGrader: "As a grader",
@@ -55,7 +56,7 @@ export const S = {
     stoppingRound: "Stopping",
     seeGradesNow: "See the grades now?",
     // Before an action that loses something (decision 433): the question names what is lost.
-    clearCallsAsk: "Clear the kept requests?",
+    clearCallsAsk: "Clear what the AIs were asked?",
     removeKeyAsk: (name: string) => `Remove ${name}’s key?`,
     removeBriefAsk: "Take this question out?",
     stopRoundAsk: "Stop this round?",
@@ -106,7 +107,14 @@ export const S = {
     // "Briefs" until 2026-12-23: none of four new people read it as the place to ask (decision 509).
     briefs: "New round",
     askFor: "What do you want ideas for?",
-    callHistory: "Kept requests",
+    callHistory: "What the AIs were asked",
+    whoLearns: "Who may learn from your words",
+    whatIsKept: "What is kept",
+    howItLooks: "How it looks",
+    thisComputer: "This computer",
+    aboutYou: "About you",
+    inEveryRound: "In every round",
+    ideaWork: "How much each idea is worked on",
     closeAiAsk: (name: string) => `Close ${name}?`,
     checksFound: "What the checks found",
     whoWrites: "Who writes",
@@ -131,6 +139,8 @@ export const S = {
   buttons: {
     updateNow: "Update and restart",
     updateNotNow: "Not now",
+    updateSkip: "Skip this version",
+    updateHide: "Hide",
     updateAfter: "Update after the round",
     openDownloads: "Open the download page",
     checkNow: "Check now",
@@ -188,7 +198,7 @@ export const S = {
     gradeAgain: "Try the grading again",
     stopIt: "Stop the grading",
     openSettings: "Go to Settings",
-    openPower: "Open Windows power settings",
+    openPower: "Change in Windows",
     changeSleep: "Change this",
     closeForm: "Close",
     saveKey: "Save key",
@@ -230,6 +240,7 @@ export const S = {
     connectAnAi: "Connect an AI",
     watchPrizes: "Watch the prize-giving",
     tryAgain: "Try again",
+    openAgain: "Open it again",
     openTown: "Open town",
     clearSearch: "Clear the search",
     runChecks: "Run the checks",
@@ -252,7 +263,6 @@ export const S = {
     removeIt: "Remove",
     replaceIt: "Replace",
     testIt: "Test",
-    turnedOff: "I turned it off",
     showCode: "Show a code",
     clearIt: "Clear",
     testJudges: "Test them",
@@ -335,7 +345,7 @@ export const S = {
     // Navigation and toggles on the town home: links and switches, not actions.
     view: "View",
     stillView: "Reduce motion",
-    watchWhenIdle: "Watch the town when I’m away",
+    watchWhenIdle: "Turn the town while I’m away",
     saving: "Saving",
     savedMark: "Saved",
     phoneOn: "Use Idea Tryouts on your phone",
@@ -347,6 +357,9 @@ export const S = {
     light: "Time of day",
     // "Graphics", not "Picture": "Picture: Automatic" reads as something other than the drawing quality (decision 251).
     picture: "Graphics",
+    fullScreen: "Full screen",
+    claudeMay: "May learn",
+    claudeOff: "Doesn’t learn",
     pictureAuto: "Automatic",
     pictureHigh: "Full",
     pictureMedium: "Balanced",
@@ -443,7 +456,7 @@ export const S = {
     affordableLoss: "What you can afford to lose",
     advantage: "What you have that others don’t",
     constraints: "What you’d never do",
-    privateProfile: "Only AIs that don’t learn from my words may read these",
+    privateProfile: "Keep these from AIs that learn from my words",
     sampleSize: "Out of how many",
     resultPass: "Pass",
     resultFail: "Fail",
@@ -456,15 +469,7 @@ export const S = {
     awakeMains: "While plugged in",
     awakeAlways: "Always",
     awakeOff: "Never",
-    howWindowsIsSet: "How Windows is set",
-    pluggedIn: "Plugged in",
-    onBattery: "On battery",
-    leftAlone: "Left alone",
-    // After "closing the lid": what it does.
-    lidNothing: "does nothing",
-    lidSleep: "puts it to sleep",
-    lidHibernate: "makes it hibernate",
-    lidShutdown: "shuts it down",
+    howWindowsIsSet: "Sleep in Windows",
     // Idea focus: the four choices, and the box for the user's own words (research 38, section 5).
     focusAiBuild: "Things you can build with AI",
     focusSoftware: "Software and apps",
@@ -585,7 +590,7 @@ export const S = {
     startMenu: "Start menu",
     thisAi: "This AI",
     whereKey: "Where to get one",
-    learning: "Learning from your words",
+    aiOptions: "Options",
     grade: "Grade",
     notFinished: "Not finished",
     yours: "Yours",
@@ -627,6 +632,8 @@ export const S = {
     // Anything else that stops a page being drawn: not a stale tab, so it does not say so.
     pageBroke:
       "This page hit a fault and can’t be shown. Open another page and come back. If it still fails, reload the tab.",
+    // The whole app, not one page: nothing else is on the screen then (components/broke.tsx).
+    appBroke: "Idea Tryouts hit a fault. Open it again: what you saved is still there.",
     ownNeedsYes: "Say what counts as a yes, then try again.",
     copyBriefFailed:
       "The browser didn’t allow copying. Allow clipboard access for this page, then try again.",
@@ -647,9 +654,11 @@ export const S = {
     updateKeeps: "Your town and your ideas stay as they are.",
     updateRoundFirst: "A round is running, and it will finish first.",
     updateAfterSaid: "It will update after the round.",
+    updateStopped: "The update was stopped.",
     updateWaits: "Waiting for the round to finish",
     updateCopies: "Copying your town first",
     updateDownloads: (pct: number) => `Downloading, ${pct}%`,
+    updateShare: (pct: number) => `${pct}%`,
     updateChecks: "Trying the new version before it takes this one’s place",
     updateRestarts: "Restarting. This window comes back by itself.",
     updateNotAsked: "Couldn’t ask GitHub. Try again later.",
@@ -911,10 +920,10 @@ export const S = {
     whyPrivate: "Not for a private round",
     unsavedOne: (what: string) => `You changed ${what}.`,
     // What a form with unsaved changes holds, in "You changed …".
-    unsavedFocusLists: "your background and target users",
+    unsavedFocusLists: "what you wrote about yourself",
     unsavedTry: (idea: string) => `how you’ll try out ${idea}`,
-    unsavedFocusWords: "your own words for the focus",
-    unsavedProfile: "your founder profile",
+    unsavedFocusWords: "the note to every writer",
+    unsavedProfile: "what you wrote about yourself",
     unsavedKey: (name: string) => `the ${name} key you typed`,
     unsavedMany: "You changed more than one thing on this page.",
     unsavedMixed:
@@ -971,12 +980,15 @@ export const S = {
     askHint: "A problem, a kind of customer or a place. Or leave it empty.",
     // Sleep and closing (decision 556). Minutes, or null for never.
     keepAwakeHint: "The screen stays on too",
-    /** Where the power comes from, or "Left alone" where that makes no difference; then sleep, then the lid. */
-    powerFact: (from: string, minutes: number | null, lid: string | null) => {
-      const sleeps =
-        minutes === null ? "never sleeps" : `sleeps after ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
-      return `${from}, it ${sleeps}${lid === null ? "" : `, and closing the lid ${lid}`}.`;
+    /** When it goes to sleep, left alone or by its lid. Hibernating is sleep to whoever waits for a round; shutting down isn't. */
+    sleepsWhen: (minutes: number | null, lid: "nothing" | "sleep" | "hibernate" | "shutdown") => {
+      const alone = minutes === null ? "never" : `after ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+      if (lid === "nothing") return alone;
+      if (lid === "shutdown")
+        return `${alone}, ${minutes === null ? "but" : "and"} closing the lid shuts it down`;
+      return minutes === null ? "when you close the lid" : `${alone}, or when you close the lid`;
     },
+    sleepsBoth: (mains: string, battery: string) => `Plugged in: ${mains}. On battery: ${battery}.`,
     sleepsFirst: (minutes: number) =>
       `Left alone, this computer sleeps after ${minutes} ${minutes === 1 ? "minute" : "minutes"}. The round waits, and goes on when it wakes.`,
     nobodyGrades: "Nobody would grade these.",
@@ -1134,7 +1146,7 @@ export const S = {
     replaceTypedAsk: "It takes the place of what you typed.",
     removeNoteAsk: (text: string) => `“${text}” goes for good.`,
     phoneCountLine: (label: string, yes: number, of: number) => `${label}, ${yes} of ${of}`,
-    callsKept: "The last 2,000, on this computer only",
+    callsKept: "The last 2,000 requests with their answers, on this computer only",
     callLoading: "Loading…",
     callNotKept:
       "This request’s text isn’t kept. The app keeps the last 2,000, and clearing the history forgets them all.",
@@ -1180,7 +1192,7 @@ export const S = {
     resultAskBody: (numbers: string) => `${numbers}. It can’t be changed afterwards.`,
     // As the app comes: no judge is set up on a subscription or paid tower.
     pictureHint: "Automatic draws less when this computer falls behind",
-    idleWatchHint: "After two quiet minutes it turns by itself, until you touch something",
+    idleWatchHint: "It begins after two minutes, and ends when you touch something",
     buildingLine: (name: string, archetype: string, stage: string) => `${name}, ${archetype}. ${stage}.`,
     // On its own sheet, whose heading is the idea's name.
     fieldOfficeLine: (title: string, test: string, sign: string) => `${title}: ${test}. ${sign}.`,
@@ -1433,8 +1445,8 @@ export const S = {
     modelGone: (name: string, model: string) =>
       `${name} no longer has ${model}. The one before is still in use.`,
     answeredIn: (seconds: string) => `Answered in ${seconds} s`,
-    learnsUnless: "May learn from your words, unless you turned that off",
-    claudeWhere: "In Claude’s own settings, under Privacy: “Help improve Claude”",
+    claudeWhere: "Set here what you chose for “Help improve Claude” in Claude’s own privacy settings",
+    fullScreenIs: "The F11 key does the same",
     costsLocal: "Free, runs on this computer, no limit",
     costsPlan: "Uses your Claude plan",
     costsPaid: "Paid for each request",
@@ -1451,7 +1463,6 @@ export const S = {
     phoneStep5: "Pair the phone with the code that comes up.",
     unsavedAddress: "the address you typed",
     runsHere: "Runs on this computer",
-    youTurnedOff: "You turned it off",
     testRead: (n: number) =>
       `Each judge read ${n} real launches whose outcome is known, without being told it. This is how often it put one that went well above one that didn’t.`,
     testReads:
@@ -1481,6 +1492,8 @@ export const S = {
     pointsOf: (n: number) => (n === 1 ? "1 point" : `${n} points`),
     pointsToward: (n: number, of: number) => `${n} of ${of} points`,
     updateByPage: "Download it from its page.",
+    fitsYouIs: "The judges read these. Where an idea doesn’t fit you, its page says so.",
+    privateProfileIs: "They still take part in rounds",
     townRound: (n: number, percent: number) => `Round ${n}, ${percent}%`,
     checkingIdeas: (n: number) => (n === 1 ? "Checking 1 idea" : `Checking ${n} ideas`),
     testingJudges: "Testing the judges",

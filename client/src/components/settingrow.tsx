@@ -8,8 +8,8 @@ import { Pick, Switch } from "./popover";
 import { useUnsaved } from "./unsaved";
 
 /**
- * One setting: its name at the left, what it does in the middle, its control at the right, and beside the control what
- * became of the last change (decision 518). Every setting is saved as it is changed, so there is one way of saving on the
+ * One setting: its name with what it does under it, its control at the right, and beside the control what became of the last
+ * change (decisions 518 and 640). Every setting is saved as it is changed, so there is one way of saving on the
  * page and no Save button.
  */
 
@@ -67,6 +67,18 @@ export function together<T extends object>(key: string, patch: T): T {
   return { ...((world.state.settings[key] as object | undefined) ?? {}), ...part } as T;
 }
 
+/** Settings that belong together, in one soft box, and over it what they are about. An empty one isn't drawn. */
+export function SetGroup({ title, note, children }: { title?: string; note?: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <section className="setgroup" aria-labelledby={title ? id : undefined}>
+      {title ? <h2 id={id}>{title}</h2> : null}
+      {note ? <p className="st">{note}</p> : null}
+      <div className="setrows">{children}</div>
+    </section>
+  );
+}
+
 export function SetRow({
   id,
   name,
@@ -113,7 +125,7 @@ export function SetRow({
         ) : (
           <>
             <span>{name}</span>
-            <span className="st">{note}</span>
+            {note ? <span className="st">{note}</span> : null}
             <span className="end">
               <span className={wrong ? "mark bad" : "mark"} role="status">
                 {said}
@@ -163,6 +175,7 @@ export function SwitchSetting({
 
 /** One of a few, kept as it is picked. */
 export function ChoiceSetting<T extends string | number>({
+  id,
   settingKey,
   name,
   note,
@@ -170,6 +183,7 @@ export function ChoiceSetting<T extends string | number>({
   options,
   toValue = (v) => v,
 }: {
+  id?: string;
   settingKey: string;
   name: string;
   note?: ReactNode;
@@ -181,7 +195,7 @@ export function ChoiceSetting<T extends string | number>({
   const [ahead, setAhead] = useState<T | null>(null);
   if (ahead !== null && ahead === value) setAhead(null);
   return (
-    <SetRow name={name} note={note} mark={mark}>
+    <SetRow id={id} name={name} note={note} mark={mark}>
       <Pick
         label={name}
         value={String(ahead ?? value)}

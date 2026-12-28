@@ -1,26 +1,30 @@
 import { WELCOME_KEY } from "./welcomekey";
 
 /**
- * When the box about a new version may open by itself (the owner, 2026-12-25; decision 584). All of these, or it waits, and
- * only the words in the menu show: a new person must get the welcome and their first round first, and nobody is interrupted.
+ * When the box about a new version may open by itself (the owner, 2026-12-25 and 27; decisions 584 and 637). All of these, or
+ * it waits, and only the line in the menu shows: it belongs to the opening of the app, a new person gets the welcome and their
+ * first round first, and nobody is interrupted.
  */
 export interface Moment {
-  /** The version that is running, the newest there is, and the one whose box was closed with "Not now". */
+  /** The newest version there is, where this one is older. */
   newest: string | null;
-  notNow: unknown;
+  /** The one that was skipped, for good. */
+  skipped: unknown;
+  /** The one whose box was closed in this window: it opens again with the app. */
+  later: string | null;
   /** The opening is over. */
   opened: boolean;
   /** The welcome has been closed, by whoever this town belongs to, and isn't on screen. */
   welcomed: boolean;
-  /** A round of this town has ended. */
-  playedOne: boolean;
+  /** The welcome was over when this window opened, or a round of this town has ended since. */
+  settledIn: boolean;
   /** A round is running, or a run of them is on. */
   playing: boolean;
   /** Something is typed and not saved. */
   typing: boolean;
   /** Another box is open. */
   boxOpen: boolean;
-  /** How long ago the last key was pressed, in ms. */
+  /** How long ago the last key was pressed, in ms; endless where none was. */
   sinceKey: number;
   /** The window is the one in front. */
   inFront: boolean;
@@ -32,10 +36,11 @@ export const OPEN_BOX = 'dialog[open], [role="dialog"]';
 export function mayOpen(m: Moment): boolean {
   return (
     m.newest !== null &&
-    m.notNow !== m.newest &&
+    m.skipped !== m.newest &&
+    m.later !== m.newest &&
     m.opened &&
     m.welcomed &&
-    m.playedOne &&
+    m.settledIn &&
     !m.playing &&
     !m.typing &&
     !m.boxOpen &&

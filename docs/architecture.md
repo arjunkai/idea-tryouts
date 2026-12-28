@@ -582,7 +582,7 @@ events; it never keeps state of its own.
 |---|---|
 | `POST /api/staff/hire`, `/api/staff/:id/:action` | Edit somebody. Hiring, firing and moving are still there and no page calls them |
 | `POST /api/towers/:id/floor`, `/:id/close` | Add a floor; close a tower founded by hand before decision 579. A new AI comes with its key (`PUT /api/cloud/:id/key`) |
-| `GET /api/update`, `POST /api/update/*` | New versions (decision 584): what is known, look now, update and restart, go back |
+| `GET /api/update`, `POST /api/update/*` | New versions (decisions 584 and 637): what is known, look now, update and restart, stop it, go back |
 | `POST /api/briefs`, `/api/briefs/:id/remove` | The briefs queue |
 | `POST /api/autoplay/start`, `/stop` | Several rounds in a row |
 | `POST /api/ideas/:id/tests/review`, `/outcome`, `/reminders` | After a result: the lesson, what the user did, and reminder answers |

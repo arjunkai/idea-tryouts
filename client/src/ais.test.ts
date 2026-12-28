@@ -45,4 +45,24 @@ describe("an AI that keeps failing", () => {
     expect(keepsFailing(town({ old }, {}, "new"), "groq")).toBe(false);
     expect(keepsFailing(town({ old }, {}, "old"), "groq")).toBe(true);
   });
+
+  it("is over once the last finished round it was asked in went right", () => {
+    const after = (...rounds: [calls: number, failedCalls: number, status?: string][]) =>
+      ({
+        ...town({ old: times(9, "timeout") }),
+        roundOrder: rounds.map((_, i) => `r${i}`),
+        rounds: Object.fromEntries(
+          rounds.map(([calls, failedCalls, status = "finished"], i) => [
+            `r${i}`,
+            { status, usage: calls + failedCalls > 0 ? { groq: { calls, failedCalls } } : {} },
+          ]),
+        ),
+      }) as unknown as WorldState;
+    expect(keepsFailing(after([0, 6], [1, 5]), "groq")).toBe(true);
+    expect(keepsFailing(after([0, 6], [1, 5], [3, 0]), "groq")).toBe(false);
+    // A round without it says nothing, and one that still runs may yet go wrong.
+    expect(keepsFailing(after([0, 6], [3, 0], [0, 0]), "groq")).toBe(false);
+    expect(keepsFailing(after([0, 6], [3, 0, "running"]), "groq")).toBe(true);
+    expect(keepsFailing(after([0, 6], [3, 0], [0, 4]), "groq")).toBe(true);
+  });
 });

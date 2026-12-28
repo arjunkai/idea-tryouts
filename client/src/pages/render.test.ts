@@ -1017,7 +1017,7 @@ describe("Settings (decisions 570 and 581)", () => {
       ["towers", S.headings.yourAis],
       ["cloud", S.headings.yourAis],
       ["models-per-rank", S.headings.yourAis],
-      ["claude-privacy", S.headings.yourAis],
+      ["claude-privacy", S.headings.privacy],
       ["round-settings", S.headings.roundSettings],
       ["note", S.headings.roundSettings],
       ["evidence-settings", S.headings.judges],
@@ -1036,10 +1036,10 @@ describe("Settings (decisions 570 and 581)", () => {
     expect(html).toMatch(new RegExp(`<h1[^>]*>${S.headings.updates}</h1>`));
     expect(count(html, 'aria-current="page"')).toBe(1);
     expect(html).toContain(S.body.pageOpening);
-    expect(html).not.toContain('class="topline"');
-    expect(draw("Settings", everyAi(), { config: configFor(everyAi()), section: "updates" })).not.toContain(
-      S.body.pageOpening,
-    );
+    expect(html).not.toContain('class="setrows"');
+    const ready = draw("Settings", everyAi(), { config: configFor(everyAi()), section: "updates" });
+    expect(ready).toContain('class="setrows"');
+    expect(ready).not.toContain(S.body.pageOpening);
   });
 
   it("leaves no line standing by itself: what General said of being away is one of the app's words (the owner, 2026-12-26)", () => {

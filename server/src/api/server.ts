@@ -211,7 +211,7 @@ function settingSchema(key: string): z.ZodType | null {
   if (key === "town.season") return z.enum(["date", "spring", "summer", "autumn", "winter"]);
   // How much the 3D town's picture costs: found by measuring, or picked by the user.
   if (key === "town.picture") return z.enum(["auto", "high", "medium", "low"]);
-  // Whether GitHub is asked for a new version once a day, and the version whose box was closed with "Not now".
+  // Whether GitHub is asked for a new version once a day, and the version that was skipped.
   if (key === "update.tell") return z.boolean();
   if (key === "update.notNow") return z.string().regex(/^\d{1,6}(\.\d{1,6}){0,3}$/);
   // The last level-up banner the user closed, so it doesn't come back.
@@ -312,7 +312,7 @@ export interface ApiOptions {
    */
   fitAfterMs?: number;
   /** New versions (update.ts). Without it, as in a test or in practice, nothing is asked and nothing is offered. */
-  updates?: Pick<Updates, "view" | "look" | "start" | "back">;
+  updates?: Pick<Updates, "view" | "look" | "start" | "stop" | "back">;
   /** Where a line for the server's own log goes: the one-click start keeps it in data/app.log. */
   say?: (text: string) => void;
 }
@@ -615,6 +615,11 @@ export async function buildServer(
         .send({ ok: false, reason: "Practice doesn't update itself. Start your own town." });
     const begun = updates.start();
     return begun.ok ? { ok: true, update: updates.view() } : reply.code(409).send(begun);
+  });
+  server.post("/api/update/stop", async (_request, reply) => {
+    const { updates } = options;
+    const stopped = (await updates?.stop()) ?? { ok: true };
+    return stopped.ok ? { ok: true, update: updates?.view() ?? null } : reply.code(409).send(stopped);
   });
   server.post("/api/update/back", async (request, reply) => {
     const { updates } = options;

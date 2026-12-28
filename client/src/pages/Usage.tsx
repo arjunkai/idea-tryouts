@@ -518,7 +518,7 @@ export function UsagePage({
         </table>
       ) : null}
       {!practiceOnly && aisToAdd(state, config).length > 0 ? (
-        <div className="do more1">
+        <div className="do addai">
           <a className="btn" href="#/settings/ai">
             <Ic of={Plus} />
             {S.buttons.connectAnother}

@@ -1,5 +1,5 @@
 import type { WorldState } from "@agent-city/shared";
-import { Check } from "lucide-react";
+import { Check, CircleArrowUp } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { api, failed, type UpdateView } from "../api";
 import { formatClock, formatDay } from "../format";
@@ -10,11 +10,11 @@ import { confirmAction } from "./confirm";
 import { Dialog } from "./dialog";
 import { Bar, Ic } from "./kit";
 import { say } from "./said";
-import { SetRow, SwitchSetting } from "./settingrow";
+import { SetGroup, SetRow, SwitchSetting } from "./settingrow";
 
 /**
- * A new version (decision 584): one box for each, at a quiet moment, then only the words in the menu; Settings, Updates; and a
- * line once it is there. What the server knows is read here for every part of the page at once.
+ * A new version (decisions 584 and 637): a box as the app opens, a line in the menu until it is there; Settings, Updates; and a
+ * word once it is. What the server knows is read here for every part of the page at once.
  */
 let view: UpdateView | null = null;
 let open = false;
@@ -63,6 +63,12 @@ function sayIfNew(version: string): void {
   if (last !== null) say(S.body.nowHave(version));
 }
 
+/** Kept in this window: the version whose box was closed with Not now. The next window asks again. */
+const LATER_KEY = "agentCity.updateLater";
+const laterFor = (): string | null => globalThis.sessionStorage?.getItem(LATER_KEY) ?? null;
+/** Whether the welcome was over when this window opened; null until somebody has looked. */
+let welcomedBefore: boolean | null = null;
+
 const roundOn = (state: WorldState): boolean =>
   state.autoplay.on || state.rounds[state.currentRoundId ?? ""]?.status === "running";
 
@@ -70,21 +76,26 @@ const roundOn = (state: WorldState): boolean =>
 export function UpdateHost({ state, opened }: { state: WorldState; opened: boolean }) {
   const now = useUpdate();
   const shown = useOpen();
-  const keyAt = useRef(performance.now());
+  const keyAt = useRef(Number.NEGATIVE_INFINITY);
   const latest = useRef(state);
   latest.current = state;
   useEffect(() => {
     void read();
     // The server asks GitHub a moment after it starts, then once a day; what it is doing changes by the second.
     const slow = window.setInterval(() => void read(), 60_000);
-    const soon = window.setTimeout(() => void read(), 10_000);
+    // As the app opens, what GitHub says is looked for until it is here: the box comes then or not in the middle of something.
+    const until = performance.now() + 15_000;
+    const soon = window.setInterval(() => {
+      if (view?.askedAt || performance.now() > until) return window.clearInterval(soon);
+      void read();
+    }, 1_000);
     const onKey = (): void => {
       keyAt.current = performance.now();
     };
     window.addEventListener("keydown", onKey, true);
     return () => {
       window.clearInterval(slow);
-      window.clearTimeout(soon);
+      window.clearInterval(soon);
       window.removeEventListener("keydown", onKey, true);
     };
   }, []);
@@ -97,13 +108,17 @@ export function UpdateHost({ state, opened }: { state: WorldState; opened: boole
   useEffect(() => {
     const look = (): void => {
       const s = latest.current;
+      // Before the town has arrived every setting reads as not set, and the welcome as never closed.
+      if (s.world === null) return;
+      welcomedBefore ??= wasWelcomed(s.settings);
       if (open || view === null || view.doing) return;
       const may = mayOpen({
         newest: view.latest?.version ?? null,
-        notNow: s.settings["update.notNow"],
+        skipped: s.settings["update.notNow"],
+        later: laterFor(),
         opened,
         welcomed: wasWelcomed(s.settings),
-        playedOne: Object.values(s.rounds).some((r) => r.status === "finished"),
+        settledIn: welcomedBefore === true || Object.values(s.rounds).some((r) => r.status === "finished"),
         playing: roundOn(s),
         typing: anyDirty() || typedSomewhere(),
         boxOpen: document.querySelector(OPEN_BOX) !== null,
@@ -112,7 +127,7 @@ export function UpdateHost({ state, opened }: { state: WorldState; opened: boole
       });
       if (may) showUpdate();
     };
-    const timer = window.setInterval(look, 3_000);
+    const timer = window.setInterval(look, 1_000);
     return () => window.clearInterval(timer);
   }, [opened]);
   if (!shown || !now?.latest) return null;
@@ -136,6 +151,10 @@ function doingWords(doing: NonNullable<UpdateView["doing"]>): string {
   }[doing.what];
 }
 
+/** Until the town is copied nothing of this version was touched. */
+const canStop = (doing: NonNullable<UpdateView["doing"]>): boolean =>
+  doing.what === "waits" || doing.what === "downloads" || doing.what === "checks";
+
 function UpdateBox({
   state,
   view: now,
@@ -146,13 +165,26 @@ function UpdateBox({
   latest: NonNullable<UpdateView["latest"]>;
 }) {
   const main = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
+  const hide = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState<string | null>(null);
-  /** Not now, Escape and a press beside it: it never opens by itself again for this version. */
+  /** Not now, Hide, Escape and a press beside it: it opens by itself again when the app does. What it was doing goes on. */
   const close = (): void => {
     open = false;
+    globalThis.sessionStorage?.setItem(LATER_KEY, latest.version);
     changed();
-    if (state.settings["update.notNow"] !== latest.version)
-      void api.setSetting("update.notNow", latest.version);
+  };
+  /** Never again for this version, nor the line in the menu. Settings, Updates still has it. */
+  const skip = (): void => {
+    close();
+    void api.setSetting("update.notNow", latest.version);
+  };
+  /** Stops it: nothing of this version was touched yet. */
+  const cancel = async (): Promise<void> => {
+    const result = await api.updateStop();
+    if (failed(result)) return void read();
+    take(result.update);
+    close();
+    say(S.body.updateStopped);
   };
   const playing = roundOn(state);
   const start = async (): Promise<void> => {
@@ -165,10 +197,18 @@ function UpdateBox({
       say(S.body.updateAfterSaid);
     }
   };
-  const bad = now.doing ? null : (error ?? now.problem);
+  const doing = now.doing;
+  const busy = doing !== null;
+  // The button that was pressed goes as it begins.
+  useEffect(() => {
+    if (busy) hide.current?.focus();
+  }, [busy]);
+  const bad = doing ? null : (error ?? now.problem);
   return (
-    <Dialog labelledBy="update-title" first={main} onCancel={close}>
-      <h2 id="update-title">{S.headings.updateReady(latest.version)}</h2>
+    <Dialog className="upd" labelledBy="update-title" first={main} onCancel={close}>
+      <h2 id="update-title">
+        {doing ? S.headings.updatingTo(latest.version) : S.headings.updateReady(latest.version)}
+      </h2>
       {latest.notes.length > 0 ? (
         <ul className="what">
           {latest.notes.map((n) => (
@@ -185,8 +225,8 @@ function UpdateBox({
         </p>
       ) : (
         <p role="status">
-          {now.doing
-            ? doingWords(now.doing)
+          {doing
+            ? doingWords(doing)
             : !now.packed
               ? S.body.updateByPage
               : playing
@@ -194,20 +234,31 @@ function UpdateBox({
                 : S.body.updateKeeps}
         </p>
       )}
-      {now.doing ? (
+      {doing ? (
         <div className="note1">
-          <Bar gold at={now.doing.what === "downloads" ? (now.doing.share ?? 0) * 100 : 100} />
+          <Bar gold at={doing.what === "downloads" ? (doing.share ?? 0) * 100 : 100} />
         </div>
       ) : null}
       <div className="acts1">
-        <button type="button" className="btn" onClick={close}>
-          {S.buttons.updateNotNow}
+        {doing ? (
+          canStop(doing) ? (
+            <button type="button" className="btn bare first" onClick={() => void cancel()}>
+              {S.buttons.cancel}
+            </button>
+          ) : null
+        ) : (
+          <button type="button" className="btn bare first" onClick={skip}>
+            {S.buttons.updateSkip}
+          </button>
+        )}
+        <button type="button" className="btn" ref={hide} onClick={close}>
+          {doing ? S.buttons.updateHide : S.buttons.updateNotNow}
         </button>
         {!now.packed ? (
           <a className="btn gold" ref={main} href={now.page} target="_blank" rel="noreferrer" onClick={close}>
             {S.buttons.openDownloads}
           </a>
-        ) : now.doing ? null : (
+        ) : doing ? null : (
           <button type="button" className="btn gold" ref={main} onClick={() => void start()}>
             {bad ? S.buttons.tryAgain : playing ? S.buttons.updateAfter : S.buttons.updateNow}
           </button>
@@ -217,14 +268,29 @@ function UpdateBox({
   );
 }
 
-/** "New version" in the menu, from Not now until it is there. */
-export function UpdateWords() {
+/** The version the menu speaks of: a newer one that wasn't skipped, or any that is on its way. */
+export function useOffered(state: WorldState | undefined): UpdateView | null {
   const now = useUpdate();
   if (!now?.latest) return null;
+  return now.doing || state?.settings["update.notNow"] !== now.latest.version ? now : null;
+}
+
+/** "New version" as the last line of the menu, under Settings, so that nothing moves as it comes. It opens the box. */
+export function UpdateLine({ state }: { state: WorldState }) {
+  const now = useOffered(state);
+  if (!now?.latest) return null;
   return (
-    <button type="button" className="word link" onClick={showUpdate}>
-      {S.labels.newVersion}
-    </button>
+    <li>
+      <button type="button" title={S.labels.newVersion} onClick={showUpdate}>
+        <Ic of={CircleArrowUp} />
+        <span>{S.labels.newVersion}</span>
+        <span className="end num">
+          {now.doing?.what === "downloads"
+            ? S.body.updateShare(Math.round((now.doing.share ?? 0) * 100))
+            : now.latest.version}
+        </span>
+      </button>
+    </li>
   );
 }
 
@@ -236,7 +302,12 @@ export function UpdateRows({ state }: { state: WorldState }) {
   useEffect(() => {
     if (now === null) void read();
   }, [now]);
-  if (now === null) return <SetRow name={S.headings.updates} note={S.body.noUpdatesHere} />;
+  if (now === null)
+    return (
+      <SetGroup>
+        <SetRow name={S.headings.updates} note={S.body.noUpdatesHere} />
+      </SetGroup>
+    );
   const look = async (): Promise<void> => {
     if (looking) return;
     setLooking(true);
@@ -282,28 +353,35 @@ export function UpdateRows({ state }: { state: WorldState }) {
           : null;
   return (
     <>
-      <SetRow
-        name={S.body.versionIs(now.version)}
-        note={cannot ? null : <span role="status">{note}</span>}
-        bad={cannot ? S.body.updateNotAsked : now.problem && !now.doing ? now.problem : null}
-      >
-        <button type="button" className="btn" onClick={() => (now.latest ? showUpdate() : void look())}>
-          {now.latest ? S.buttons.seeNew : S.buttons.checkNow}
-        </button>
-      </SetRow>
-      <SwitchSetting
-        settingKey="update.tell"
-        name={S.labels.tellNew}
-        note={S.body.tellNewIs}
-        on={state.settings["update.tell"] !== false}
-      />
-      {now.back ? (
-        <SetRow name={S.body.versionBefore(now.back.version)} note={S.body.versionBeforeIs}>
-          <button type="button" className="btn" onClick={() => void back()}>
-            {S.buttons.goBackTo(now.back.version)}
+      <SetGroup>
+        <SetRow
+          name={S.body.versionIs(now.version)}
+          bad={cannot ? S.body.updateNotAsked : now.problem && !now.doing ? now.problem : null}
+        >
+          {/* Beside the button whose answer it is: in the middle of the line nobody took it for that (the owner, 2026-12-27). */}
+          {cannot ? null : (
+            <span className="mark" role="status">
+              {note}
+            </span>
+          )}
+          <button type="button" className="btn" onClick={() => (now.latest ? showUpdate() : void look())}>
+            {now.latest ? S.buttons.seeNew : S.buttons.checkNow}
           </button>
         </SetRow>
-      ) : null}
+        <SwitchSetting
+          settingKey="update.tell"
+          name={S.labels.tellNew}
+          note={S.body.tellNewIs}
+          on={state.settings["update.tell"] !== false}
+        />
+        {now.back ? (
+          <SetRow name={S.body.versionBefore(now.back.version)} note={S.body.versionBeforeIs}>
+            <button type="button" className="btn" onClick={() => void back()}>
+              {S.buttons.goBackTo(now.back.version)}
+            </button>
+          </SetRow>
+        ) : null}
+      </SetGroup>
       <p className="st own1">{S.body.ownApp}</p>
     </>
   );

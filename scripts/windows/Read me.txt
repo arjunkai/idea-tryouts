@@ -2,7 +2,8 @@ IDEA TRYOUTS
 
 1. Double-click "Idea Tryouts" in this folder. Windows may ask first:
      "Windows protected your PC"               press More info, then Run anyway
-     "The publisher could not be verified"     press Run
+     "The publisher could not be verified"     untick "Always ask before
+                                               opening this file", press Run
    With Smart App Control on, Windows blocks it: this app isn't signed.
    Windows Security, App & browser control, shows whether it is on.
 

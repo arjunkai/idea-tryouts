@@ -67,8 +67,8 @@ your name. Press Connect, then "Where to get one": you sign in there, make a key
 
 **Does it learn from your words?** It says so beside each AI. If you switch on "Only use AIs that don't
 learn from my words" for a question, only Ollama, Groq and Claude are asked, and Claude only
-if you confirmed that you've turned that off there, or pay with a key.
-The others sit that round out.
+if you turned that off at Claude and said so in Settings, Privacy, or pay with a key.
+The others sit that round out. Settings, Privacy lists every AI you connected.
 
 ## A round, and the grades
 
@@ -93,10 +93,11 @@ people, and press Said yes or Said no for each. It says "Build it", "Drop it" or
 ## New versions
 
 When the app starts, and once a day while it is open, it asks GitHub whether there is a newer version. It sends nothing but its name and its version, and
-you can switch it off in Settings, Updates. When there is one, "New version" stands in the menu.
+you can switch it off in Settings, Updates. When there is one, a box says what is new as the app opens. **Not now** closes it until you open the
+app again, **Skip this version** closes it for good. "New version" stands in the menu under Settings until you update or skip.
 
-**Update and restart** downloads it, checks that it is the file GitHub lists, copies your town and swaps the folders. If any step fails, the
-old version starts again and says why. **Go back**, also under Updates, returns to the version before, which stays beside the new one in a
+**Update and restart** downloads it, checks that it is the file GitHub lists, copies your town and swaps the folders. **Cancel** stops the
+download, **Hide** lets it go on out of sight. If any step fails, the old version starts again and says why. **Go back**, also under Updates, returns to the version before, which stays beside the new one in a
 folder that ends in `.before` until the next update. On a Mac this renews the program in your Library, not the app in Applications,
 and you never need to change that one by hand. If you do put a newer one there, it brings its program along and your town stays. If you run the code from
 Git, the app shows you the page instead, and you update with `git pull`.
@@ -145,7 +146,7 @@ What stopped an AI stands on Usage in a few words, with what helps.
   sign in, do, and press Try again.
 - **Claude says "Your plan's limit reached".** Your plan is used up, or past the line this app keeps free for your own work.
   It goes on by itself.
-- **"Key refused" or "No key".** In Settings, AI providers, press Change beside that AI and paste a new key.
+- **"Key refused" or "No key".** In Settings, AI providers, press Options beside that AI and paste a new key.
 - **"Daily limit reached" or "Too many requests at once".** Its free allowance is used up, or it was held back for a moment. The others carry
   on, and Usage says when it is back.
 - **"Another program is using port 8787".** Close that program, or give this app another port. Add `AGENT_CITY_PORT=8790` to the file `.env` in the app's folder.

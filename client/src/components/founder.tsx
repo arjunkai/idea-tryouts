@@ -2,7 +2,7 @@ import type { WorldState } from "@agent-city/shared";
 import { api, type FounderProfile, failed } from "../api";
 import { S } from "../strings";
 import { Switch } from "./popover";
-import { SetRow, useRowSave, WordsSetting } from "./settingrow";
+import { SetGroup, SetRow, useRowSave, WordsSetting } from "./settingrow";
 
 const EMPTY: FounderProfile = {
   knows: "",
@@ -39,8 +39,7 @@ export function FounderFold({ state }: { state: WorldState }) {
     return failed(result) ? { ok: false, why: result.reason } : { ok: true };
   };
   return (
-    <section className="part2" aria-labelledby="fits-you">
-      <h2 id="fits-you">{S.headings.fitsYou}</h2>
+    <SetGroup title={S.headings.fitsYou} note={S.body.fitsYouIs}>
       {FIELDS.map(({ key, label }) => (
         <WordsSetting
           key={key}
@@ -52,13 +51,13 @@ export function FounderFold({ state }: { state: WorldState }) {
           onSave={(text) => keep({ profile: { [key]: text } })}
         />
       ))}
-      <SetRow name={S.labels.privateProfile} mark={priv.mark}>
+      <SetRow name={S.labels.privateProfile} note={S.body.privateProfileIs} mark={priv.mark}>
         <Switch
           on={isPrivate}
           label={S.labels.privateProfile}
           onFlip={(to) => void priv.run(() => keep({ private: to }))}
         />
       </SetRow>
-    </section>
+    </SetGroup>
   );
 }

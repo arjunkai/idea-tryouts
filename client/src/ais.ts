@@ -21,6 +21,17 @@ export function lately(state: WorldState, towerId: string): { ok: number; asked:
   return { ok, asked };
 }
 
+/** Whether the last finished round that asked it anything went right. */
+function rightAgain(state: WorldState, towerId: string): boolean {
+  for (const id of state.roundOrder.slice(-LATELY).reverse()) {
+    const round = state.rounds[id];
+    const use = round?.usage[towerId];
+    if (!use || round.status === "running" || use.calls + use.failedCalls === 0) continue;
+    return use.calls > use.failedCalls;
+  }
+  return false;
+}
+
 /** The models the owner has given an AI in this town; null where it has those it came with. */
 function modelsPicked(state: WorldState, towerId: string): string[] | null {
   const set = state.settings[`tower.${towerId}.modelByTitle`];
@@ -31,9 +42,11 @@ function modelsPicked(state: WorldState, towerId: string): string[] | null {
 
 /**
  * More of its requests went wrong lately than right. Once the owner has given it another model, only what that one did
- * counts: an AI just mended stood in red for what the old model had failed at (2026-12-26).
+ * counts: an AI just mended stood in red for what the old model had failed at (2026-12-26). And it is over with the first
+ * round that goes right: six rounds added up would have said it for three more (636).
  */
 export function keepsFailing(state: WorldState, towerId: string): boolean {
+  if (rightAgain(state, towerId)) return false;
   const picked = modelsPicked(state, towerId);
   const tried = Object.entries(state.towers[towerId]?.modelOutcomes ?? {});
   if (picked && tried.some(([model]) => !picked.includes(model))) {

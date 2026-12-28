@@ -630,3 +630,9 @@ reasons, as far as they are needed, stand in the comments beside the code.
 633. What only real services showed: Claude stopped over seven characters, and a made-up key was taken by three of four.
 634. With Smart App Control on, the download doesn't start, and it says so in plain words.
 635. The Mac download is an app whose window is macOS's own and whose program lies in the person's Library.
+636. "Keeps failing" is over with the first round that goes right.
+637. A new version is told as the app opens, has its own line in the menu, and Cancel stops it.
+638. The app's address no longer shows in the corner under the mouse.
+639. A control says what it belongs to.
+640. Settings stand in soft boxes, what belongs together in one.
+641. An effect gives React nothing but a clean-up, and there is a net under the whole app.
