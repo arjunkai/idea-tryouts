@@ -10,8 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-windows-x64.zip"><b>Download for Windows</b></a> &nbsp;·&nbsp;
-  <a href="#download">macOS and Linux</a> &nbsp;·&nbsp;
+  <a href="https://github.com/arjunkai/idea-tryouts/releases/latest/download/idea-tryouts-windows-x64.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Download_for-Windows-0078D4?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMy40IDkuOCAydjkuNUgwek0xMC45IDEuOSAyNCAwdjExLjVIMTAuOXpNMCAxMi42aDkuOHY5LjVMMCAyMC42ek0xMC45IDEyLjZIMjRWMjRsLTEzLjEtMS45eiIvPjwvc3ZnPg=="></a>
+  <a href="#macos-and-linux"><img alt="Run from source on macOS" src="https://img.shields.io/badge/Run_from_source_on-macOS-D1D1D6?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="#macos-and-linux"><img alt="Run from source on Linux" src="https://img.shields.io/badge/Run_from_source_on-Linux-D1D1D6?style=for-the-badge&logo=linux&logoColor=white"></a>
+</p>
+
+<p align="center">
   <a href="#how-a-round-goes">How a round goes</a> &nbsp;·&nbsp;
   <a href="#connect-an-ai">Connect an AI</a> &nbsp;·&nbsp;
   <a href="docs/GUIDE.md">User guide</a>
@@ -42,7 +46,9 @@ request to an AI.
 
 It opens in a window of its own, and stops by itself after you close it. A round that is running is finished first.
 
-**macOS and Linux**, or if you'd rather run the code: you need [Node 24](https://nodejs.org) and Git.
+### macOS and Linux
+
+There is no download for these yet, so you run the code. You need [Node 24](https://nodejs.org) and Git. It works the same way on Windows.
 
 ```
 git clone https://github.com/arjunkai/idea-tryouts.git
