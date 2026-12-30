@@ -345,6 +345,33 @@ describe("New round (decision 580)", () => {
 });
 
 describe("Ideas and an idea (decisions 516, 561 and 576)", () => {
+  it("offers to search the web for an idea, and not for one from a private round (646)", () => {
+    const state = WORLDS["a first round done"]();
+    const round = newest(state);
+    const open = (): string =>
+      draw("Board", state, { config: configFor(state), openId: ideasOf(state, round)[0]?.id });
+    expect(open().split('href="https://www.google.com/search?q=')).toHaveLength(2);
+    expect(open()).toContain(S.labels.existsAlready);
+    round.private = true;
+    expect(open()).not.toContain("google.com");
+    expect(open()).not.toContain(S.labels.existsAlready);
+  });
+
+  it("asks how many have to say yes where a saved idea has no number, and speaks of answers only where it has (647)", () => {
+    const state = WORLDS["a first round done"]();
+    const idea = ideasOf(state, newest(state))[0];
+    if (!idea) throw new Error("no idea in the round");
+    idea.status = "shortlist";
+    const open = (): string => draw("Board", state, { config: configFor(state), openId: idea.id });
+    idea.current.passIf = "3 of 5 do it again.";
+    expect(open()).toContain(S.labels.answersSoFar);
+    expect(open()).not.toContain(S.body.howManyYes);
+    idea.current.passIf = "Most of them seem keen.";
+    expect(open()).toContain(S.body.howManyYes);
+    expect(open()).toContain(S.buttons.setNumber);
+    expect(open()).not.toContain(S.labels.answersSoFar);
+  });
+
   it("says that a round wasn't graded only where none of its ideas was, and keeps the others' letters", () => {
     const done = WORLDS["a first round done"]();
     const graded = draw("Board", done, { config: configFor(done) });

@@ -1,6 +1,7 @@
 import { type PowerView, sleepsBefore } from "@agent-city/shared";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildServer } from "./api/server";
+import { awakeProgram } from "./game/overnight";
 import {
   KeepAwake,
   openPowerSettings,
@@ -109,6 +110,18 @@ describe("keeping it awake", () => {
     awake.look(true, "off");
     awake.stop();
     expect(log).toHaveLength(4);
+  });
+
+  it("asks each system's own program, tied to the app that asked", () => {
+    expect(awakeProgram("darwin", 4711, true)).toEqual({
+      file: "/usr/bin/caffeinate",
+      args: ["-s", "-w", "4711"],
+    });
+    expect(awakeProgram("darwin", 4711, false)?.args).toEqual(["-i", "-w", "4711"]);
+    const windows = awakeProgram("win32", 4711, true);
+    expect(windows?.file).toBe("powershell");
+    expect(windows?.args.at(-1)).toContain("$parent = 4711;");
+    expect(awakeProgram("linux", 4711, true)).toBeNull();
   });
 
   it("warns only where the computer would sleep before the round is done", () => {

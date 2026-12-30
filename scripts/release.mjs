@@ -23,7 +23,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { licencesOf } from "./licences.mjs";
 import { packServer } from "./pack-server.mjs";
-import { MAC_APP, MAC_INSIDE, OWN_NODE, zipNameFor } from "./release-parts.mjs";
+import { MAC_APP, MAC_INSIDE, OWN_NODE, WINDOWS_PROGRAM, zipNameFor } from "./release-parts.mjs";
+import { makeProgram } from "./windows/program.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const own = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
@@ -139,7 +140,6 @@ await packServer(root, path.join(at, "server", "dist", "main.mjs"));
 
 /** What runs, and nothing of anybody's own: no data, no .env, no notes. */
 const FOR_WINDOWS = [
-  "Idea Tryouts.cmd",
   "scripts/focus-window.ps1",
   "scripts/window-icon.ps1",
   "scripts/shortcut.ps1",
@@ -161,7 +161,10 @@ for (const what of [
   if (!existsSync(from)) stop(`${what} isn't there, and a release needs it.`);
   cpSync(from, path.join(at, what), { recursive: true });
 }
-if (windows) cpSync(path.join(root, "scripts", "windows", "Read me.txt"), path.join(at, "Read me.txt"));
+if (windows) {
+  makeProgram(at, version);
+  cpSync(path.join(root, "scripts", "windows", "Read me.txt"), path.join(at, "Read me.txt"));
+}
 writeFileSync(path.join(at, "LICENSES.txt"), licencesOf(root));
 writeFileSync(
   path.join(at, "package.json"),
@@ -206,7 +209,7 @@ for (const needed of [
   `node_modules/better-sqlite3/prebuilds/${kind}.node`,
   "LICENSES.txt",
   "release.json",
-  ...(windows ? ["Idea Tryouts.cmd", "Read me.txt"] : []),
+  ...(windows ? [WINDOWS_PROGRAM, "Read me.txt"] : []),
   ...(node ? [OWN_NODE, "node/LICENSE"] : []),
   ...(mac ? ["scripts/mac/app.mjs"] : []),
 ])

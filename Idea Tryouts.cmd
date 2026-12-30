@@ -19,7 +19,7 @@ exit /b 1
 rem Pressed inside the zip, Windows takes out this one file alone.
 echo.
 echo   Unzip it first: right-click the file you downloaded and press Extract All.
-echo   Then open Idea Tryouts in the folder that makes.
+echo   Then open Idea Tryouts from the new folder.
 echo.
 if not defined HIDDEN pause
 exit /b 1

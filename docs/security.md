@@ -12,6 +12,7 @@ to stay that way: whoever can reach it can read your whole town, private questio
 | An AI you connected | Your question, the kind of ideas you picked, the lines about yourself if you use them, the ideas it argues against or grades, the titles of up to 30 of your latest ideas, and the notes your agents keep | In a round, and when you ask for a check |
 | Anthropic, through Claude Code | The same, and what Claude Code adds by itself, your account's e-mail address included | When Claude takes part |
 | GitHub | The name and version of the app | When the app starts and once a day while it is open, unless you switch it off |
+| Google | The one sentence that says what the idea is, without its price | When you press "Search the web" on an idea's page. Ideas from a private round don't have it |
 | webrobots.io and its storage at Amazon (Kickstarter's launches), hn.algolia.com (Show HN), yc-oss.github.io (Y Combinator's companies) | A request for past launches, nothing of yours | When you build a test set in the Grader lab |
 
 With Ollama alone, nothing you write leaves the computer. There is no account, no statistics and no crash report.
@@ -47,6 +48,7 @@ round (you can switch that off), and to read from Windows' own log why it went t
 On a Mac the app in Applications is a window made with macOS's own web view. It starts the Node that comes with it, shows only the page from this computer, and
 hands every other link to your browser. macOS puts a mark on files from the web and asks about them. The app takes that mark off its own program in your
 Library: you let the app through once, and that counts for its parts. It does the same with an update, after the checksum below has been held against GitHub's.
+During a round it starts macOS's own `caffeinate`, which keeps a Mac awake while it is plugged in and ends with the round.
 
 ## The phone
 

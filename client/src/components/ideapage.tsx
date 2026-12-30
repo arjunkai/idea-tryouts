@@ -20,7 +20,7 @@ import { ratesBeside } from "../roundwords";
 import { world } from "../store";
 import { S } from "../strings";
 import { strongestWords, type Word, whyLower } from "../weigh";
-import { calledBy, shortName, wholeLine } from "../words";
+import { calledBy, searchAddress, shortName, wholeLine } from "../words";
 import { FaceOf } from "./face";
 import { CheckRows } from "./findings";
 import { ActionError, shortDate, useAction } from "./game";
@@ -371,6 +371,19 @@ export function IdeaPage({
       body: (
         <Facts>
           <PitchRows idea={idea} state={state} />
+          {/* The answer is left to whoever looks: AIs that looked it up were right four times in five (645, 646). */}
+          {round?.private ? null : (
+            <Fact name={S.labels.existsAlready}>
+              <a
+                className="link"
+                href={searchAddress(idea.current.oneLiner)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {S.labels.searchWeb}
+              </a>
+            </Fact>
+          )}
           {graded ? <Weighed idea={idea} state={state} /> : null}
           {hidden ? null : <ArguedRows idea={idea} state={state} />}
           {risk ? <Fact name={S.labels.riskiestGuess}>{sentence(risk)}</Fact> : null}

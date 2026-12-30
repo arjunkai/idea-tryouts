@@ -42,3 +42,23 @@ export function wholeLine(text: string): string {
     .replace(/\s+(a|an|the|to|of|and|or|with|for|in)$/i, "…");
   return cut.replace(/[;,:]\s*$/, ".");
 }
+
+/** As many words as Google reads. */
+const SEARCH_WORDS = 32;
+/**
+ * The address that looks an idea up on the web, from its one sentence (646). The price goes: with it a search finds shops, not
+ * the idea. Nothing is sent before somebody presses it.
+ */
+export function searchAddress(oneLiner: string): string {
+  const words = oneLiner
+    .replace(
+      /(?:\b(?:for|at|from)\s+)?[$€£]\s?\d[\d.,]*(?:\s*(?:\/|\bper\b|\ban?\b)\s*\p{L}+|\s+once\b)?/giu,
+      " ",
+    )
+    .replace(/[^\p{L}\p{N}\s'’-]+/gu, " ")
+    .trim()
+    .replace(/^(?:an?|the)\s+/i, "")
+    .split(/\s+/)
+    .slice(0, SEARCH_WORDS);
+  return `https://www.google.com/search?q=${encodeURIComponent(words.join(" "))}`;
+}

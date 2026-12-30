@@ -2,6 +2,14 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
+## 1.0.3 (2026-12-30)
+
+- **"Does it already exist? Search the web"** on an idea's page opens Google with the idea's own sentence. Nothing is sent before you press it, and ideas from a
+  private round don't have it. We tried letting an AI answer this: about one answer in five was wrong, so the app leaves it to you.
+- **The Windows download starts with a program of its own**, `Idea Tryouts.exe`. No black window at the start any more. A pin you made before still works.
+- **A Mac stays awake while a round runs**, as long as it is plugged in.
+- A saved idea whose writer gave no number asks how many people have to say yes. It had said "Answers so far" where nobody could answer yet.
+
 ## 1.0.2 (2026-12-28)
 
 - **A new version is told as the app opens**, with what is new in it. You can put it off, skip it, or switch the asking off in Settings.

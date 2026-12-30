@@ -636,3 +636,9 @@ reasons, as far as they are needed, stand in the comments beside the code.
 639. A control says what it belongs to.
 640. Settings stand in soft boxes, what belongs together in one.
 641. An effect gives React nothing but a clean-up, and there is a net under the whole app.
+642. No free grader in the app: off Hacker News it guesses.
+643. No figure for "will it catch on" from Claude either.
+644. The Windows download starts with a program of its own.
+645. Looking an idea up on the web stays out: three tests, none passed.
+646. An idea's page has a link that asks the web whether it exists already; and a Mac stays awake during a round.
+647. A saved idea without a number asks for one, and speaks of answers only where somebody can answer.

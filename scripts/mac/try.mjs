@@ -74,6 +74,12 @@ const marked = () =>
 const open = () =>
   execFileSync("open", ["--env", `AGENT_CITY_UPDATE_URL=http://127.0.0.1:${web.address().port}/latest`, app]);
 const quit = () => execFileSync("osascript", ["-e", `tell application id "${ID}" to quit`]);
+/** What macOS itself says of the `caffeinate` the app started for itself (646), or nothing where none holds. */
+const heldAwake = () => {
+  const by = spawnSync("pgrep", ["-f", `caffeinate -s -w ${now?.pid}$`], { encoding: "utf8" }).stdout.trim();
+  const all = spawnSync("pmset", ["-g", "assertions"], { encoding: "utf8" }).stdout.split("\n");
+  return by && (all.find((l) => l.includes(`pid ${by}(`) && l.includes("PreventSystemSleep")) ?? "").trim();
+};
 const isOpen = () => spawnSync("pgrep", ["-f", `${MAC_APP}/Contents/MacOS`]).status === 0;
 
 const began = Date.now();
@@ -87,11 +93,19 @@ picture("1-first");
 
 const started = await ask("POST", "/api/round/start", { towers: ["mock"] });
 is("a practice round starts", started.ok === true, started.reason ?? "");
+const held = await until(20, async () => heldAwake(), Boolean);
+is("the Mac is held awake for it", held !== null, held ?? "");
 await sleep(8000);
 picture("2-round");
 const done = await until(240, rounds, (all) => all[0]?.status === "finished");
 is("and ends with ideas", (done?.[0]?.ideaIds.length ?? 0) > 0, `${done?.[0]?.ideaIds.length} ideas`);
 picture("3-done");
+const letGo = await until(
+  30,
+  async () => ({ held: heldAwake() }),
+  (got) => !got.held,
+);
+is("and let go after it", letGo !== null);
 
 const before = versionThere();
 await ask("POST", "/api/update/look", {});

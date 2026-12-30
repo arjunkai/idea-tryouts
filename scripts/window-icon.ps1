@@ -17,18 +17,22 @@ $icons = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Agent
 New-Item -ItemType Directory -Force -Path $icons | Out-Null
 $ico = Join-Path $icons "agent-city-$hash.ico"
 if (-not (Test-Path -LiteralPath $ico)) { Copy-Item -LiteralPath $source -Destination $ico }
-# What a pin made from the window runs: Idea Tryouts.cmd with no console window (see shortcut.ps1).
+# What a pin made from the window runs: the download's own program, or in a copy of the source Idea Tryouts.cmd with no
+# console window (see shortcut.ps1).
 $cmd = Join-Path $root 'Idea Tryouts.cmd'
 $conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
 $hidden = '--headless "' + $cmd + '" --hidden'
-$relaunch = '"' + $conhost + '" ' + $hidden
+$program = Join-Path $root 'Idea Tryouts.exe'
+if (Test-Path -LiteralPath $program) { $runs = $program; $with = ''; $relaunch = '"' + $program + '"' }
+else { $runs = $conhost; $with = $hidden; $relaunch = '"' + $conhost + '" ' + $hidden }
 # The app was called Agent City until 2026-12-27: a pin of that time runs a file that only passes on to this one.
 $cmdBefore = Join-Path $root 'Agent City.cmd'
 $hiddenBefore = '--headless "' + $cmdBefore + '" --hidden'
 # A pin or shortcut made before 2026-12-23 runs Idea Tryouts.cmd by itself, which flashes a terminal: it is
 # pointed at the same file with no window, and at the logo of today: Windows keeps old pins and uses one again
-# for a new pin of the same window, and it showed the logo of three weeks ago (the owner, 2026-12-23). Only
-# ones that run this very file are touched.
+# for a new pin of the same window, and it showed the logo of three weeks ago (the owner, 2026-12-23). One made
+# before 1.1 runs a .cmd that the download no longer has, and is pointed at its program (644). Only ones that run
+# this very copy are touched.
 $shell = New-Object -ComObject WScript.Shell
 $pins = Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned'
 $links = @()
@@ -41,10 +45,10 @@ foreach ($link in $links) {
   if (-not (Test-Path -LiteralPath $link)) { continue }
   try {
     $s = $shell.CreateShortcut($link)
-    if ($s.TargetPath -notin $cmd, $cmdBefore -and $s.Arguments -notin $hidden, $hiddenBefore) { continue }
-    if ($s.Arguments -eq $hidden -and $s.IconLocation -eq "$ico,0") { continue }
-    $s.TargetPath = $conhost
-    $s.Arguments = $hidden
+    if ($s.TargetPath -notin $cmd, $cmdBefore, $program -and $s.Arguments -notin $hidden, $hiddenBefore) { continue }
+    if ($s.TargetPath -eq $runs -and $s.Arguments -eq $with -and $s.IconLocation -eq "$ico,0") { continue }
+    $s.TargetPath = $runs
+    $s.Arguments = $with
     $s.IconLocation = "$ico,0"
     $s.Save()
     $changed = $true

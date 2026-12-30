@@ -82,7 +82,8 @@ AIs, and nobody has shown that they pick better ideas than chance would. "What t
 stands for and how often the grades have agreed with you. [How ideas are graded](grading-design.md) has the whole story.
 
 An idea's page also has the strongest objection with what its writer changed, every grader's reason, and what the checks
-found: its riskiest guess, what the judges on your computer doubt, what made-up customers said, and similar past launches. The checks need Ollama. They are there to argue with. Nobody looks anything up on the web.
+found: its riskiest guess, what the judges on your computer doubt, what made-up customers said, and similar past launches. The checks need Ollama. They are there to argue with.
+No AI looks anything up on the web. "Search the web" opens Google with the idea's one sentence, so you can see whether it exists already.
 
 ## Trying an idea out
 

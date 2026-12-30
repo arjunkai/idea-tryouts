@@ -6,5 +6,6 @@ export function swapFolders(places: {
   tries?: number;
   waitMs?: number;
 }): Promise<void>;
+export function keepProgram(places: { root: string; old: string }): void;
 export function inWords(err: unknown): string;
 export function clearOld(old: string): void;

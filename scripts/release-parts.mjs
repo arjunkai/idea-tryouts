@@ -7,5 +7,8 @@ export const zipNameFor = (platform, arch) => `idea-tryouts-${SYSTEMS[platform] 
 export const MAC_APP = "Idea Tryouts.app";
 export const MAC_INSIDE = `${MAC_APP}/Contents/Resources/app`;
 
+/** What somebody presses to start the Windows download (644); a copy of the source has "Idea Tryouts.cmd". */
+export const WINDOWS_PROGRAM = "Idea Tryouts.exe";
+
 /** Where in its folder a release has the Node it brings along; a copy of the source has none (decision 630). */
 export const OWN_NODE = process.platform === "win32" ? "node/node.exe" : "node/node";

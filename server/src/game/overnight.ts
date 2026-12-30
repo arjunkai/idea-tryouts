@@ -148,23 +148,45 @@ export async function readMachine(ollamaUp: () => Promise<boolean>): Promise<Mac
  * PowerShell that calls `SetThreadExecutionState` (continuous, system and display required) every
  * 50 s and ends with this process. The display too: on a Modern Standby laptop the screen's idle
  * timeout starts standby whatever "system required" says, and in standby the graphics card is held
- * to 24 W of 55 (measured 2026-12-18, decision 342). Elsewhere it does nothing. `mainsOnly` lets go
- * within half a minute of the plug coming out, and holds again when it is back.
+ * to 24 W of 55 (measured 2026-12-18, decision 342). `mainsOnly` lets go within half a minute of
+ * the plug coming out, and holds again when it is back.
  */
-export function holdAwake(mainsOnly = false): () => void {
-  if (process.platform !== "win32") return () => undefined;
+function windowsAwake(pid: number, mainsOnly: boolean): string[] {
   const script = [
     "Add-Type -Namespace W -Name P -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint f);'",
-    `$parent = ${process.pid}`,
+    `$parent = ${pid}`,
     ...(mainsOnly ? ["Add-Type -AssemblyName System.Windows.Forms"] : []),
     // 0x80000003: from now on, the system and the display. 0x80000000: neither any more.
     mainsOnly
       ? "while (Get-Process -Id $parent -ErrorAction SilentlyContinue) { $f = if ([System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus -eq 'Offline') { 2147483648 } else { 2147483651 }; [W.P]::SetThreadExecutionState([uint32]$f) | Out-Null; Start-Sleep -Seconds 25 }"
       : "while (Get-Process -Id $parent -ErrorAction SilentlyContinue) { [W.P]::SetThreadExecutionState([uint32]2147483651) | Out-Null; Start-Sleep -Seconds 50 }",
   ].join("; ");
+  return ["-NoProfile", "-WindowStyle", "Hidden", "-Command", script];
+}
+
+/**
+ * The program that holds this computer awake for as long as the process `pid` runs, or null where there is none. A Mac brings
+ * its own, `caffeinate` (646): `-s` holds it only while it is plugged in, `-i` on battery too, `-w` ends it with the app. Its
+ * screen may go dark, which on a Mac stops no work.
+ */
+export function awakeProgram(
+  platform: NodeJS.Platform,
+  pid: number,
+  mainsOnly: boolean,
+): { file: string; args: string[] } | null {
+  if (platform === "win32") return { file: "powershell", args: windowsAwake(pid, mainsOnly) };
+  if (platform === "darwin")
+    return { file: "/usr/bin/caffeinate", args: [mainsOnly ? "-s" : "-i", "-w", String(pid)] };
+  return null;
+}
+
+/** Holds the computer awake until the returned function is called. */
+export function holdAwake(mainsOnly = false): () => void {
+  const program = awakeProgram(process.platform, process.pid, mainsOnly);
+  if (!program) return () => undefined;
   let child: ChildProcess | null = null;
   try {
-    child = spawn("powershell", ["-NoProfile", "-WindowStyle", "Hidden", "-Command", script], {
+    child = spawn(program.file, program.args, {
       stdio: "ignore",
       windowsHide: true,
     });

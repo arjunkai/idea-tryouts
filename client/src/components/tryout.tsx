@@ -160,6 +160,8 @@ export function Count({ state, idea }: { state: WorldState; idea: IdeaState }) {
   const later = isToCome(log);
   const numbers = !t.byHand && log !== null;
   const counts = !numbers && t.need !== null && t.of !== null;
+  // Its writer gave no number: there is nothing to count towards yet, so the box asks for one (647).
+  const unset = !counts && !numbers;
   const end = endWords(t);
   const undo = asked > 0 && undoStands(t);
   const due = remindersFor(state, now).find((r) => r.ideaId === idea.id && r.show !== "waiting");
@@ -181,9 +183,11 @@ export function Count({ state, idea }: { state: WorldState; idea: IdeaState }) {
               ? S.body.fromDay(formatIsoDay(log?.startDate ?? ""))
               : numbers
                 ? S.labels.whatCameOfIt
-                : asked === 0 && log?.startDate === isoToday()
-                  ? S.body.todayIsTheDay
-                  : S.labels.answersSoFar}
+                : unset
+                  ? S.body.howManyYes
+                  : asked === 0 && log?.startDate === isoToday()
+                    ? S.body.todayIsTheDay
+                    : S.labels.answersSoFar}
           </span>
         )}
         {(counts || numbers) && free ? (
@@ -237,9 +241,9 @@ export function Count({ state, idea }: { state: WorldState; idea: IdeaState }) {
               {S.labels.saidNo}
             </button>
           </>
-        ) : !counts && !numbers ? (
+        ) : unset ? (
           <button type="button" className="btn" onClick={() => setChanging(true)}>
-            {S.buttons.sayHowMany}
+            {S.buttons.setNumber}
           </button>
         ) : null}
         {t.full && t.end === "build" ? (
@@ -297,7 +301,10 @@ export function ChangePlan({
   const mayGuess = idea.decision === null && idea.testLogIds.length === 0;
   useEffect(() => {
     box.current?.showModal();
-    form.current?.querySelector("textarea")?.focus();
+    // What is still missing: the number, where what to do is written already.
+    const what = form.current?.querySelector("textarea");
+    const yes = form.current?.querySelector<HTMLInputElement>("[name=yes]");
+    (what?.value && yes?.value === "" ? yes : what)?.focus();
   }, []);
   useEffect(() => {
     if (wrong) form.current?.querySelector<HTMLElement>(`[name="${wrong.field}"]`)?.focus();

@@ -7,6 +7,7 @@
 //   node swap.mjs plan.json
 import { spawn } from "node:child_process";
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -64,6 +65,18 @@ export async function swapFolders({ root, next, old, tries = 40, waitMs = 500 })
   }
 }
 
+/** The program shortcuts and pins start since 1.1 (decision 644). This file runs alone, so it can't ask release-parts.mjs. */
+const PROGRAM = "Idea Tryouts.exe";
+
+/**
+ * Gone back to a version from before there was that program, a pin made since would start nothing. It starts any version, so
+ * the older one gets it too.
+ */
+export function keepProgram({ root, old }) {
+  const [from, to] = [path.join(old, PROGRAM), path.join(root, PROGRAM)];
+  if (existsSync(from) && !existsSync(to)) copyFileSync(from, to);
+}
+
 async function gone(pid, forMs) {
   const until = Date.now() + forMs;
   while (Date.now() < until) {
@@ -108,6 +121,11 @@ async function main(file) {
     writeFileSync(plan.result, `${JSON.stringify({ ...plan.note, ...result, at: Date.now() })}\n`);
   } catch {
     // The app starts all the same; it only can't say how it went.
+  }
+  try {
+    if (result.ok) keepProgram(plan);
+  } catch {
+    // Only a pin is lost, not the version that starts now.
   }
   // Whichever version stands there now is started, on the Node it brings, in the window that is still open.
   const own = path.join(plan.root, plan.ownNode);
