@@ -60,7 +60,7 @@ export async function unsaveIdea(idea: IdeaState): Promise<void> {
       title: S.body.unsaveAsk(title),
       body: S.body.unsaveCounting(going),
       confirm: S.buttons.unsave,
-      cancel: S.buttons.keepSaved,
+      cancel: S.buttons.cancel,
       final: true,
     });
     if (!sure) return;
@@ -99,7 +99,7 @@ export async function rejectIdea(idea: IdeaState): Promise<void> {
       title: S.body.rejectAsk(title),
       body: S.body.unsaveCounting(going),
       confirm: S.buttons.rejectIdea,
-      cancel: S.buttons.keepSaved,
+      cancel: S.buttons.cancel,
       final: true,
     });
     if (!sure) return;

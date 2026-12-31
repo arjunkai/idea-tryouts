@@ -83,7 +83,7 @@ function Pairing({ phone, onChange }: { phone: PhoneState; onChange: () => void 
     <SetRow name={S.buttons.pairPhone} note={note} bad={action.error}>
       {live ? (
         <>
-          <span className="h1 num code1">{`${code.code.slice(0, 3)} ${code.code.slice(3)}`}</span>
+          <span className="h1 num code1">{code.code}</span>
           <Qr text={`https://${phone.address}/`} />
         </>
       ) : phone.full ? null : (
@@ -186,7 +186,7 @@ export function PhoneSettings(): ReactNode {
                     title: S.headings.removePhoneAsk(p.name),
                     body: S.body.removePhoneAsk,
                     confirm: S.buttons.removePhone,
-                    cancel: S.buttons.keepPhone,
+                    cancel: S.buttons.cancel,
                   }).then(async (sure) => {
                     const left = sure ? await removing.run(api.removePhone(p.id)) : null;
                     if (left) take(left);

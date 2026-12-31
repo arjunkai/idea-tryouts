@@ -10,6 +10,10 @@ Last pass: December 31, 2026, on 1.0.3 and what is not released yet. Only what c
 | Every page from 1280 to 520 wide | odd states | done | a script for broken words, overlaps and things out of their box, and pictures; also rounds without ideas, an own idea, names of 56 letters | none |
 | Search the web | promise | done | words.test.ts, private rounds by hand | none |
 | Idea Tryouts.exe, shortcuts | whole job | done | odd folder names, started twice, shortcuts from before 1.0.3 | a real double-click |
+| Every control: 183 in the code | pressed | partly | a build that reports each one: 166 were on a screen, 143 were pressed by it, in 1,252 presses with no script error | 17 that need rare states, such as a slow graphics card |
+| Every pop-up, list and question | odd states | done | about 170 pictures, looked at one by one | none |
+| Every text: 1,149 on the pages | promise | partly | 767 seen on a screen, the others read in the code | |
+| Against real apps | words and layout | done | December 31, 2026: Chrome, Home Assistant, Canny, GitHub, Apple, itch.io, Excalidraw, Primer, Duolingo, Hugging Face | none |
 | Accessibility rules a machine can check | promise | done | `npm run check:a11y`, 25 pages, light and dark | none |
 | Privacy during a round: Claude's choice, a key taken out | promise | done | round.test.ts, "asks Claude nothing more" | with the real Claude |
 | A round with the real Ollama | whole job | done | December 31, 2026: private, 139 requests, none failed | none |

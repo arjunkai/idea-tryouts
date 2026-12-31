@@ -8,7 +8,7 @@ import { City } from "./aibuilding";
 import { cardMs } from "./ceremony-lines";
 import { Dialog } from "./dialog";
 import { Bust, FaceOf } from "./face";
-import { Cols, Who } from "./kit";
+import { Cols, vars, Who } from "./kit";
 import { bestOf, prizesOf, seasonRounds } from "./seasons";
 import { nameOf } from "./ui";
 
@@ -120,7 +120,7 @@ export function Ceremony({
   return (
     <Dialog className="cer" labelledBy="ceremony-title" first={main} onCancel={close}>
       {whole ? null : card.kind === "prizes" ? (
-        <div className="stage1 group" aria-hidden="true">
+        <div className="stage1 group" aria-hidden="true" style={vars({ "--n": prizes.length })}>
           {prizes.map((p) => (
             <Bust key={p.name} id={p.agentId} coat={state.agents[p.agentId]?.profile.look.palette[0]} />
           ))}
@@ -158,7 +158,7 @@ export function Ceremony({
               />
             </div>
           ) : card.kind === "prizes" ? (
-            <div className="who3">
+            <div className="who3" style={vars({ "--n": prizes.length })}>
               {prizes.map((p) => (
                 <div key={p.name}>
                   <b className="ink">{nameOf(state, p.agentId)}</b>

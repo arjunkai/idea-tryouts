@@ -17,7 +17,11 @@ The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 - "Search the web" leaves out a price however it is written.
 - On a Mac, "Go back" lasts: the next start had put the newer version there again.
 - A very long word is broken at the end of its line, and no longer lies over what stands beside it.
-- Many words are now the ones other apps use, such as Appearance, Effort, Input and Output.
+- The awards at the end of a season show all four winners side by side. The fourth stood over the names of the others.
+- With every judge off, Settings says that only your agents grade. It had said that nobody would.
+- When Claude's plan is used up, Usage says so, and no longer speaks of free requests for today.
+- The code for pairing a phone stands as it is typed, and a list whose lines are long no longer lays them over each other.
+- Many words are now the ones other apps use, such as Appearance, Effort, Input and Output, Request history, and Cancel in every question.
 
 ## 1.0.3 (2026-12-30)
 

@@ -325,7 +325,7 @@ export function UpdateRows({ state }: { state: WorldState }) {
       title: S.headings.goBackAsk(version),
       body: S.body.goBackIs,
       confirm: S.buttons.goBackIt,
-      cancel: S.buttons.keepVersion,
+      cancel: S.buttons.cancel,
       final: true,
     });
     if (!sure) return;
@@ -337,7 +337,7 @@ export function UpdateRows({ state }: { state: WorldState }) {
       title: S.headings.goBackCopyAsk,
       body: S.body.goBackCopy(version, `${formatDay(copyAt)}, ${formatClock(copyAt)}`),
       confirm: S.buttons.useCopy,
-      cancel: S.buttons.keepVersion,
+      cancel: S.buttons.cancel,
     });
     if (!withCopy) return;
     const again = await api.updateBack(true);

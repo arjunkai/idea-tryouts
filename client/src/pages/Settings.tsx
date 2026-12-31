@@ -213,7 +213,7 @@ function KeyLine({ provider, claude }: { provider: ConfigView["cloud"][number]; 
       title: S.headings.removeKeyAsk(provider.name),
       body: claude ? S.body.removeClaudeKeyAsk : S.body.removeKeyAsk(provider.name),
       confirm: S.buttons.removeIt,
-      cancel: S.buttons.keepNote,
+      cancel: S.buttons.cancel,
     });
     if (!sure) return;
     setBusy(true);
@@ -342,7 +342,7 @@ function ConnectedAi({
       title: S.headings.closeAiAsk(name),
       body: S.body.closeTowerAsk(tower.agentIds.length),
       confirm: S.buttons.closeAi,
-      cancel: S.buttons.keepAi,
+      cancel: S.buttons.cancel,
     });
     if (!sure) return;
     for (const id of tower.agentIds) leftFromHere.add(id);
@@ -768,7 +768,7 @@ function KeptRequests() {
       title: S.headings.clearCallsAsk,
       body: S.body.clearCallsAsk,
       confirm: S.buttons.clearIt,
-      cancel: S.buttons.keepCalls,
+      cancel: S.buttons.cancel,
     });
     if (!sure) return;
     const result = await api.clearCalls();
@@ -856,7 +856,7 @@ export function SettingsPage({
     return () => window.clearTimeout(timer);
   }, [section, part]);
   const judges = judgesOf(state, config);
-  // Said without a press: a round nobody would grade is found out too late (decision 539).
+  // Said as it is: with every judge off the agents still grade each other's ideas. It had said that nobody would.
   const noJudge = judges.length > 0 && !judges.some((j) => state.settings[`jury.${j.id}.off`] !== true);
   const body: Record<Part, () => ReactNode> = {
     general: () => <General state={state} />,
@@ -912,12 +912,6 @@ export function SettingsPage({
               <li key={id}>
                 <a className="deep" href={`#/settings/${id}`} aria-current={id === part ? "page" : undefined}>
                   <span>{title}</span>
-                  {id === "judges" && noJudge ? (
-                    <>
-                      <span className="sr">{S.labels.noJudgeLeft}</span>
-                      <span className="dot" aria-hidden="true" />
-                    </>
-                  ) : null}
                   {id === "updates" && offered ? (
                     <>
                       <span className="sr">{S.labels.newVersion}</span>
@@ -934,13 +928,7 @@ export function SettingsPage({
         <Top
           key={part}
           title={PARTS.find(([id]) => id === part)?.[1]}
-          line={
-            !ready ? null : part === "judges" && noJudge ? (
-              <span className="bad">{S.body.nobodyWould}</span>
-            ) : (
-              line[part]
-            )
-          }
+          line={!ready ? null : part === "judges" && noJudge ? S.body.judgesOff : line[part]}
         />
         {config?.mockOnly || !config?.realProvidersOff ? null : (
           <p className="after off1">{S.body.realOff}</p>

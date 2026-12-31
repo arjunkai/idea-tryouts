@@ -649,3 +649,5 @@ reasons, as far as they are needed, stand in the comments beside the code.
 652. A word that well-known apps have a set phrase for is that phrase (Appearance, Effort, Input, Output).
 653. Every request of a private round asks again whether its AI may see it, not only the round as it starts.
 654. On a Mac the app doesn't put back a version the person went back from; a newer one it does.
+655. What a page says of a state is held against what the app then does: with every judge off the agents still grade.
+656. The way out of a question is "Cancel", but where that could mean the thing itself (stopping a round).

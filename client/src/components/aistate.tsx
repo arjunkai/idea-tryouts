@@ -132,7 +132,8 @@ function fixOf(tower: TowerState, config: ConfigView | null): ReactNode {
         </>
       );
     default:
-      return S.body.helpDay;
+      // A used-up plan of Claude's was told as "Its free requests for today are used up".
+      return plainStop(tower.statusReason ?? "") === S.body.whyPlan ? S.body.helpPlan : S.body.helpDay;
   }
 }
 

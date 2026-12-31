@@ -1076,7 +1076,25 @@ describe("Settings (decisions 570 and 581)", () => {
     expect(plain(draw("How", state))).toContain(`${S.labels.wordAway} ${S.body.wordAway}`);
   });
 
-  it("says when no judge is left for a real round, in the menu whatever part is open", () => {
+  it("says of a used-up plan of Claude's what it is, and nothing of free requests", () => {
+    const state = everyAi();
+    const claude = state.towers.claude;
+    if (!claude) throw new Error("no Claude");
+    const resetsAt = Date.now() + 86_400_000;
+    const message = "Your Claude plan's weekly limit is used up.";
+    Object.assign(claude, {
+      opened: true,
+      status: "closed_week",
+      statusReason: message,
+      backAt: resetsAt,
+      limitHit: { kind: "week", message, resetsAt, at: Date.now() },
+    });
+    const page = plain(draw("Usage", state, { config: configFor(state), openId: "claude" }));
+    expect(page).toContain(S.body.helpPlan);
+    expect(page).not.toContain(S.body.helpDay);
+  });
+
+  it("says when every judge is off, and that the agents still grade", () => {
     const state = everyAi();
     const judges = ["claude", "ollama", "mock"].map((towerId) => ({
       id: `judge-${towerId}`,
@@ -1089,9 +1107,7 @@ describe("Settings (decisions 570 and 581)", () => {
       state.settings = {};
       for (const id of off) state.settings[`jury.judge-${id}.off`] = true;
       const config = { ...configFor(state), judges, mockOnly };
-      const said = draw("Settings", state, { config, section: "judges" }).includes(S.body.nobodyWould);
-      expect(draw("Settings", state, { config }).includes(S.labels.noJudgeLeft)).toBe(said);
-      return said;
+      return draw("Settings", state, { config, section: "judges" }).includes(S.body.judgesOff);
     };
     expect(nobody(["claude"])).toBe(false);
     // The practice judge is still seated, and sits in no real round.

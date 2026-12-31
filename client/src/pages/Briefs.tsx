@@ -71,7 +71,7 @@ function Queue({ state }: { state: WorldState }) {
       title: S.headings.removeBriefAsk,
       body: S.body.removeBriefAsk,
       confirm: S.buttons.takeQuestionOut,
-      cancel: S.buttons.keepNote,
+      cancel: S.buttons.cancel,
     }).then((sure) => (sure ? action.run(api.removeBrief(item.queueItemId)) : null));
   return (
     <>
@@ -109,7 +109,7 @@ function PhoneNotes({
       title: S.headings.removeNoteAsk,
       body: S.body.removeNoteAsk(quotes(shortened(note.text, 90))),
       confirm: S.buttons.removeNote,
-      cancel: S.buttons.keepNote,
+      cancel: S.buttons.cancel,
     }).then((sure) => (sure ? action.run(api.removeNote(note.noteId)) : null));
   return (
     <>
