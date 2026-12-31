@@ -2,6 +2,8 @@
 
 Last pass: December 31, 2026, on 1.0.4. Only what changed since 1.0.0, then every page at eight window widths, then a second look by a fresh agent. All with pretend AIs.
 
+1.0.5, the same day: only the light on the towers' ground floor at night (decision 657). Looked at on six towers from three sides, two of them by day, a practice round, and 1.0.4 updating itself to it. Not on a Mac.
+
 | What | Kind | State | Rests on | Open |
 |---|---|---|---|---|
 | First opening, a practice round, rating | whole job | done | by hand in a hidden browser | none |
