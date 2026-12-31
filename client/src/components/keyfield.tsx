@@ -49,7 +49,11 @@ export function useKey(provider: CloudProviderView, onSaved: (checked: boolean) 
     field: (label: string, id?: string): ReactNode => (
       <Input
         id={id}
-        type={shown ? "text" : "password"}
+        // Not a password field: the browser would put an eye of its own beside ours and offer to save the key.
+        type="text"
+        className={shown ? undefined : "keydots"}
+        autoCapitalize="off"
+        autoCorrect="off"
         autoComplete="off"
         spellCheck={false}
         aria-label={label}

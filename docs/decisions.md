@@ -642,3 +642,4 @@ reasons, as far as they are needed, stand in the comments beside the code.
 645. Looking an idea up on the web stays out: three tests, none passed.
 646. An idea's page has a link that asks the web whether it exists already; and a Mac stays awake during a round.
 647. A saved idea without a number asks for one, and speaks of answers only where somebody can answer.
+648. The key field is a plain field that shows dots, no password field: Edge, whose window the app runs in, put a second eye beside ours and offered to save the key.

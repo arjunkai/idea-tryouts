@@ -189,6 +189,10 @@ dialog {
 [hidden] {
   display: none !important;
 }
+/* A key in a field shows as dots. The field is no password field, or the browser offers to save the key (keyfield.tsx). */
+input.keydots {
+  -webkit-text-security: disc;
+}
 input::-webkit-search-cancel-button {
   display: none;
 }
