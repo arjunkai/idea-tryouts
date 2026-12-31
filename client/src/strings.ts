@@ -240,7 +240,6 @@ export const S = {
     connectAnother: "Connect another AI",
     showAllCalls: "Show all of them",
     openItAgain: "Open it again",
-    takeQuestionOut: "Take it out",
     goToIt: "Go to it",
     turnJudgeOn: "Turn a judge on",
     stopNow: "Stop now",

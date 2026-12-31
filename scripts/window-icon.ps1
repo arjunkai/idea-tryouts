@@ -31,7 +31,7 @@ $hiddenBefore = '--headless "' + $cmdBefore + '" --hidden'
 # A pin or shortcut made before 2026-12-23 runs Idea Tryouts.cmd by itself, which flashes a terminal: it is
 # pointed at the same file with no window, and at the logo of today: Windows keeps old pins and uses one again
 # for a new pin of the same window, and it showed the logo of three weeks ago (the owner, 2026-12-23). One made
-# before 1.1 runs a .cmd that the download no longer has, and is pointed at its program (644). Only ones that run
+# before 1.0.3 runs a .cmd that the download no longer has, and is pointed at its program (644). Only ones that run
 # this very copy are touched.
 $shell = New-Object -ComObject WScript.Shell
 $pins = Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned'

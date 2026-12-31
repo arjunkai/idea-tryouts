@@ -65,7 +65,7 @@ export async function swapFolders({ root, next, old, tries = 40, waitMs = 500 })
   }
 }
 
-/** The program shortcuts and pins start since 1.1 (decision 644). This file runs alone, so it can't ask release-parts.mjs. */
+/** The program shortcuts and pins start since 1.0.3 (decision 644). This file runs alone, so it can't ask release-parts.mjs. */
 const PROGRAM = "Idea Tryouts.exe";
 
 /**

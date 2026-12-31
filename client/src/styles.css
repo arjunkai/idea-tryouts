@@ -4620,7 +4620,10 @@ a.sign1:hover {
     display: none;
   }
   .req col:nth-child(1) {
-    width: 74px !important;
+    width: 86px !important;
+  }
+  .req tr:not(.inside) > :first-child {
+    padding-right: 12px;
   }
   .req col:nth-child(2) {
     width: 140px !important;

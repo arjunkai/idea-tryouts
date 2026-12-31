@@ -70,13 +70,13 @@ function Queue({ state }: { state: WorldState }) {
     void confirmAction({
       title: S.headings.removeBriefAsk,
       body: S.body.removeBriefAsk,
-      confirm: S.buttons.takeQuestionOut,
+      confirm: S.buttons.removeIt,
       cancel: S.buttons.cancel,
     }).then((sure) => (sure ? action.run(api.removeBrief(item.queueItemId)) : null));
   return (
     <>
       {all.slice(0, QUEUED).map((item, k) => (
-        <Told key={item.queueItemId} does={does(S.buttons.takeQuestionOut, () => takeOut(item))}>
+        <Told key={item.queueItemId} does={does(S.buttons.removeIt, () => takeOut(item))}>
           {k === 0
             ? S.body.nextQuestion(quotes(shortened(item.brief, 90)))
             : S.body.thenQuestion(quotes(shortened(item.brief, 90)))}
