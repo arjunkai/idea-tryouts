@@ -653,3 +653,4 @@ reasons, as far as they are needed, stand in the comments beside the code.
 656. The way out of a question is "Cancel", but where that could mean the thing itself (stopping a round).
 657. A light after dark stops at what stands through its wall, or lies in front of it: the night layer is drawn nearer than it is, and came through a face just before it in teeth.
 658. Where updating fails, the download page is one press away: an app that can't update can't get its own repair.
+659. "Check now" opens the box when there is a new version: whoever pressed asked for it.

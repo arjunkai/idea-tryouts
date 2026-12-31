@@ -57,6 +57,14 @@ describe("the box about a new version", () => {
     expect(mayOpen({ ...good, sinceKey: performance.now() - Number.NEGATIVE_INFINITY })).toBe(true);
   });
 
+  it("opens when somebody pressed Check now and there is one, whatever keeps it from opening by itself (659)", () => {
+    const look = update.slice(update.indexOf("const look = async"), update.indexOf("const back = async"));
+    expect(look).toMatch(
+      /result\.update\?\.latest && here\.current && .*OPEN_BOX\) === null\) showUpdate\(\)/,
+    );
+    expect(look).not.toContain("mayOpen");
+  });
+
   it("comes after the welcome in a new town, also when the app was closed half-way through it", () => {
     expect(wasWelcomed({})).toBe(false);
     expect(wasWelcomed({ "update.notNow": "1.0" })).toBe(false);

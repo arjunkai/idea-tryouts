@@ -301,6 +301,14 @@ export function UpdateRows({ state }: { state: WorldState }) {
   const now = useUpdate();
   const [looking, setLooking] = useState(false);
   const [looked, setLooked] = useState(false);
+  /** Still on the page: an answer that comes after the person left opens nothing in the middle of something else. */
+  const here = useRef(false);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
   useEffect(() => {
     if (now === null) void read();
   }, [now]);
@@ -316,7 +324,10 @@ export function UpdateRows({ state }: { state: WorldState }) {
     const result = await api.updateLook();
     setLooking(false);
     setLooked(true);
-    if (!failed(result)) take(result.update);
+    if (failed(result)) return;
+    take(result.update);
+    // Whoever pressed asked for it: a new version opens its box, "1.0.5 is out" beside the button was overlooked (decision 659).
+    if (result.update?.latest && here.current && document.querySelector(OPEN_BOX) === null) showUpdate();
   };
   const back = async (): Promise<void> => {
     if (!now.back) return;
