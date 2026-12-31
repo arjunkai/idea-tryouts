@@ -201,9 +201,10 @@ export function drawNoticeboard(L: Layers, w: number, _d: number, offices: reado
   const faces = [1, -1] as const;
   for (const f of faces) L.solid.box(0, g + 0.29, f * 0.03, bw - 0.1, 0.38, 0.012, C.cream);
   // A lamp's light on its face after dark, and on what is pinned to it: it stood a black square in a lit
-  // street, and nobody could read a card by night (every kind in every light, side by side, 2026-12-23).
+  // street, and nobody could read a card by night (every kind in every light, side by side, 2026-12-23). It lies
+  // just in front of the cards, not between them and the board (decision 657).
   for (const f of faces)
-    L.night.pane(0, g + 0.29, f * 0.0375, bw - 0.1, 0.38, f > 0 ? 0 : Math.PI, ROOM_LIGHT);
+    L.night.pane(0, g + 0.29, f * 0.0465, bw - 0.1, 0.38, f > 0 ? 0 : Math.PI, ROOM_LIGHT);
   L.solid.prism(0, g + 0.72, 0, bw + 0.2, 0.14, 0.26, "#8d6d4d", false, snowyRoof("#8d6d4d"));
   // Its symbol: a pin. The cards appear only when ideas are being tested.
   L.solid.ball(0, g + 0.86, 0, 0.06, C.pizza);

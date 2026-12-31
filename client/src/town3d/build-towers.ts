@@ -96,6 +96,48 @@ export function coreFor(shape: string): Box {
   }
 }
 
+/**
+ * Where the lift core comes out through a wall of the lobby, as a stretch along that wall from its
+ * middle; null where it stays inside. The wall is `along` wide and stands `out` from the middle of
+ * its plate, facing +z turned by `ry`.
+ */
+export function coreThrough(
+  shape: string,
+  plate: { x: number; z: number },
+  out: number,
+  ry: number,
+): [number, number] | null {
+  const core = coreFor(shape);
+  const [cos, sin] = [Math.round(Math.cos(ry)), Math.round(Math.sin(ry))];
+  const [x, z] = [core.x - plate.x, core.z - plate.z];
+  const deep = (Math.abs(sin) * core.w + Math.abs(cos) * core.d) / 2;
+  const wide = (Math.abs(cos) * core.w + Math.abs(sin) * core.d) / 2;
+  const face = sin * x + cos * z;
+  if (face + deep <= out || face - deep >= out) return null;
+  const middle = cos * x - sin * z;
+  return [middle - wide, middle + wide];
+}
+
+/** A wall's stretch from `from` to `to` without the gaps: what is left of it, slivers dropped. */
+export function besideGaps(
+  from: number,
+  to: number,
+  gaps: ReadonlyArray<readonly [number, number]>,
+): Array<[number, number]> {
+  let left: Array<[number, number]> = [[from, to]];
+  for (const [a, b] of gaps)
+    left = left.flatMap(
+      ([l, r]): Array<[number, number]> =>
+        b <= l || a >= r
+          ? [[l, r]]
+          : [
+              [l, a],
+              [b, r],
+            ],
+    );
+  return left.filter(([l, r]) => r - l > 0.03);
+}
+
 const DESKS: Record<string, Array<[number, number]>> = {
   slab: [
     [-0.3, 0.2],
@@ -152,6 +194,11 @@ const FLOOR_LIGHT = ROOM_LIGHT;
 
 /** How far the lobby's glass stands in from the edge of the plate above it, all round: where the door is (`doorSpot`). */
 export const LOBBY_INSET = DOOR_INSET;
+/** How far a lobby's mullions stand in front of its glass, and its light in front of them: under the door's face (`DOOR_DEPTH`). */
+const MULLION_OUT = 0.02;
+const LOBBY_LIGHT_OUT = 0.022;
+/** How wide the front door is, frame and all. */
+const DOOR_W = 0.52;
 /** The lobby's own floor. */
 export const LOBBY_Y = KERB + 0.03;
 
@@ -591,36 +638,39 @@ export function drawTower(L: Layers, spec: TowerSpec, tall: boolean, pavement: s
     if (!shut) {
       L.solid.box(p.x, ground + high - 0.16, p.z, gw + 0.012, 0.12, gd + 0.012, LOBBY_SKY, 0.06);
       for (const face of [
-        { along: gw, x: 0, z: gd / 2 + 0.008, ry: 0 },
-        { along: gw, x: 0, z: -gd / 2 - 0.008, ry: Math.PI },
-        { along: gd, x: gw / 2 + 0.008, z: 0, ry: Math.PI / 2 },
-        { along: gd, x: -gw / 2 - 0.008, z: 0, ry: -Math.PI / 2 },
+        { along: gw, out: gd / 2, ry: 0 },
+        { along: gw, out: gd / 2, ry: Math.PI },
+        { along: gd, out: gw / 2, ry: Math.PI / 2 },
+        { along: gd, out: gw / 2, ry: -Math.PI / 2 },
       ]) {
+        const [cos, sin] = [Math.cos(face.ry), Math.sin(face.ry)];
+        /** A place on this wall: `t` along it from its middle, `d` in front of its glass. */
+        const on = (t: number, d: number): [number, number] => [
+          p.x + sin * (face.out + d) + cos * t,
+          p.z + cos * (face.out + d) - sin * t,
+        ];
+        const core = coreThrough(shape, p, face.out, face.ry);
         const n = Math.max(1, Math.round(face.along / 0.42));
         for (let i = 1; i < n; i++) {
           const t = -face.along / 2 + (face.along / n) * i;
-          // The front door is in the middle of the front plate's front face: no mullion across it.
+          // The front door is in the middle of the front plate's front face: no mullion across it,
+          // and none where the lift core stands through the wall.
           if (p === base[0] && face.ry === 0 && Math.abs(t) < 0.32) continue;
-          L.solid.box(
-            p.x + face.x + Math.cos(face.ry) * t,
-            ground,
-            p.z + face.z - Math.sin(face.ry) * t,
-            0.024,
-            high,
-            0.024,
-            dark,
-          );
+          if (core && t > core[0] - 0.012 && t < core[1] + 0.012) continue;
+          const [x, z] = on(t, MULLION_OUT - 0.012);
+          L.solid.box(x, ground, z, 0.024, high, 0.024, dark);
         }
+        // The light lies on the glass and stops at what stands through it, the core and the door.
+        // Laid across them, a hair behind their faces, it broke through in teeth from further off:
+        // the night layer is drawn nearer than it is (decision 657).
+        const gaps: Array<[number, number]> = [];
+        if (core) gaps.push(core);
+        if (p === base[0] && face.ry === 0) gaps.push([-DOOR_W / 2, DOOR_W / 2]);
         if (lobbyLit)
-          L.night.pane(
-            p.x + face.x * 1.01,
-            ground + 0.06,
-            p.z + face.z * 1.01,
-            face.along - 0.14,
-            high - 0.26,
-            face.ry,
-            LOBBY_LIGHT,
-          );
+          for (const [l, r] of besideGaps(-face.along / 2 + 0.07, face.along / 2 - 0.07, gaps)) {
+            const [x, z] = on((l + r) / 2, LOBBY_LIGHT_OUT);
+            L.night.pane(x, ground + 0.06, z, r - l, high - 0.26, face.ry, LOBBY_LIGHT);
+          }
       }
     }
     const ix = p.w / 2 - 0.12 - p.corner * 0.25;
@@ -649,8 +699,10 @@ export function drawTower(L: Layers, spec: TowerSpec, tall: boolean, pavement: s
   // The door, its canopy, and the light inside. TODO(door-pulse): the light should glow up for
   // PULSE_MS each time a box goes in (`doorPulse` in rides.ts); it is merged into the town's one
   // glow mesh with every other light, so it cannot yet be lit door by door.
-  L.solid.box(door.x, ground, doorZ, 0.52, 0.58, DOOR_DEPTH, dark, 0.02);
+  L.solid.box(door.x, ground, doorZ, DOOR_W, 0.58, DOOR_DEPTH, dark, 0.02);
   if (!shut) L.glow.box(door.x, ground + 0.04, doorZ + 0.028, 0.4, 0.48, 0.012, C.light);
+  // The lobby's light in the doorway, in front of the lit door: together they are bright enough to glow.
+  if (lobbyLit) L.night.pane(door.x, ground + 0.06, doorZ + 0.036, 0.4, 0.46, 0, LOBBY_LIGHT);
   L.solid.box(door.x, ground + 0.6, doorZ + 0.14, 0.74, 0.05, 0.34, colour, 0.02);
   if (shape === "arcade") {
     // An arcade of arches along the front, the shape's namesake.

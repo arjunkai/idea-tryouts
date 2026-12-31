@@ -63,6 +63,9 @@ A number in brackets is a decision in `docs/decisions.md`.
   `C.cardShade`, where its lit panes come on at night.
 - A `flat` lifts itself 0.01 and a `drift` 0.014: never add a lift of your own to either. Two flat things at one
   height flicker through each other as the camera moves, and a still picture can look fine.
+- **Nothing lies just in front of a night pane** (657, `nightlight.test.ts`): that layer is pulled nearer, the more the
+  flatter it is seen, so it comes through a face up to 0.065 before it. Leave the stretch out, or put the pane in front.
+  A round's notes on their whiteboard are the one exception.
 - **A rod casts no shadow** (`Bag.fine` in `kit.ts`, 469): draw a scaffold's bars, a crane, a thin rail or a cable
   inside `L.solid.fine(() => ...)`. It is still one mesh and still in a picked thing's halo; the shadow pass
   alone leaves it out (`castDepth`).

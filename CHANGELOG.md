@@ -2,6 +2,11 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
+## Unreleased
+
+- **At night the ground floor of a building stays whole from every angle.** From some sides the lit wall and the lift shaft tore into each other like a comb,
+  most of all on OpenRouter's.
+
 ## 1.0.4 (2026-12-31)
 
 - **A private question stays with AIs that don't learn from it, also when you change something during the round.** Claude was asked on after you set it to
