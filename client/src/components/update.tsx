@@ -358,7 +358,18 @@ export function UpdateRows({ state }: { state: WorldState }) {
   return (
     <>
       <SetGroup>
-        <SetRow name={S.body.versionIs(now.version)} bad={cannot ? S.body.updateNotAsked : failedLast}>
+        <SetRow
+          name={S.body.versionIs(now.version)}
+          // An app that can't update can't get its own repair either: there is a way on by hand (decision 658).
+          note={
+            cannot || failedLast ? (
+              <a className="link" href={now.page} target="_blank" rel="noreferrer">
+                {S.buttons.openDownloads}
+              </a>
+            ) : null
+          }
+          bad={cannot ? S.body.updateNotAsked : failedLast}
+        >
           {/* Beside the button whose answer it is: in the middle of the line nobody took it for that (the owner, 2026-12-27). */}
           {cannot || failedLast ? null : (
             <span className="mark" role="status">

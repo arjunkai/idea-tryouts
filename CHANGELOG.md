@@ -2,6 +2,10 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
+## Unreleased
+
+- When the app can't check for a new version, or an update fails, Settings has a link to the download page.
+
 ## 1.0.5 (2026-12-31)
 
 - **At night the ground floor of a building stays whole from every angle.** From some sides the lit wall and the lift shaft tore into each other like a comb,
