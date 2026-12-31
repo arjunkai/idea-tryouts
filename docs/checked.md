@@ -1,6 +1,6 @@
 # What has been checked
 
-Last pass: December 31, 2026, on 1.0.3 and what is not released yet. Only what changed since 1.0.0, then every page at eight window widths, then a second look by a fresh agent. All with pretend AIs.
+Last pass: December 31, 2026, on 1.0.4. Only what changed since 1.0.0, then every page at eight window widths, then a second look by a fresh agent. All with pretend AIs.
 
 | What | Kind | State | Rests on | Open |
 |---|---|---|---|---|

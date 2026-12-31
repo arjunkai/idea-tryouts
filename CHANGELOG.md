@@ -2,13 +2,13 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
-## Unreleased
+## 1.0.4 (2026-12-31)
 
+- **A private question stays with AIs that don't learn from it, also when you change something during the round.** Claude was asked on after you set it to
+  "May learn", or took out the key you pay it with.
 - **The field for a key has one eye, not two**, and Edge no longer asks "Save your password?" when you connect an AI.
 - **A narrow window can be used on every page.** On a round's page an idea's text stood one letter under the other, the list of rounds cut the
   names of ideas off already in half a screen, and names lay on top of figures in Usage.
-- **A private question stays with AIs that don't learn from it, also when you change something during the round.** Claude was asked on after you set it to
-  "May learn", or took out the key you pay it with.
 - **An update goes on when you close the window.** It was cut off in the middle of the download, and nothing said so.
 - **Go back, pressed in two windows at the same moment**, threw the older version away. Now it goes back once.
 - **A shortcut you made on the desktop by hand** works again after an update from before 1.0.3.
@@ -21,7 +21,7 @@ The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 - With every judge off, Settings says that only your agents grade. It had said that nobody would.
 - When Claude's plan is used up, Usage says so, and no longer speaks of free requests for today.
 - The code for pairing a phone stands as it is typed, and a list whose lines are long no longer lays them over each other.
-- Many words are now the ones other apps use, such as Appearance, Effort, Input and Output, Request history, and Cancel in every question.
+- Many words are now the ones other apps use, such as Appearance, Effort, Input and Output, Request history, and Cancel in most questions.
 
 ## 1.0.3 (2026-12-30)
 
