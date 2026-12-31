@@ -2,7 +2,7 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
-## Unreleased
+## 1.0.6 (2026-12-31)
 
 - "Check now" opens the box about a new version when there is one. It only said so in small letters beside the button.
 - When the app can't check for a new version, or an update fails, Settings has a link to the download page.

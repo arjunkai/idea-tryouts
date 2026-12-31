@@ -4,6 +4,8 @@ Last pass: December 31, 2026, on 1.0.4. Only what changed since 1.0.0, then ever
 
 1.0.5, the same day: only the light on the towers' ground floor at night (decision 657). Looked at on six towers from three sides, two of them by day, a practice round, and 1.0.4 updating itself to it. Not on a Mac.
 
+1.0.6: "Check now" with nothing new, with a new version, and with the page left while it asks; the link to the download page with GitHub not answering, at three widths; 1.0.5 updating itself to it. Speed was measured on 1.0.5 with 120 made-up rounds: start 1.7 s, pages under 50 ms (0.2 s at a quarter of the speed), memory steady, the town at 75 frames a second or more on built-in graphics.
+
 | What | Kind | State | Rests on | Open |
 |---|---|---|---|---|
 | First opening, a practice round, rating | whole job | done | by hand in a hidden browser | none |
