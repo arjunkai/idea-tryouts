@@ -256,6 +256,7 @@ export function createApp(options: AppOptions = {}): App {
     sleep,
     sqlite: open.sqlite,
     gate,
+    state: () => store.state,
     providers,
     emit,
     transcripts,

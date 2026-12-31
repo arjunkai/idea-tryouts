@@ -12,6 +12,8 @@ export function ruleWords(text: string): string {
     .trim()
     .replace(/^if\s+/i, "")
     .replace(/\.$/, "");
+  // Nothing was said: a full stop by itself stood in the table of saved ideas.
+  if (t === "") return "";
   return `${t.charAt(0).toUpperCase()}${t.slice(1)}${/…$/.test(t) ? "" : "."}`;
 }
 

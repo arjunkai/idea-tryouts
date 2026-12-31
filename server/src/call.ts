@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   ACTIVITY_FOR_PURPOSE,
+  allowsPrivate,
   type CallFailureKind,
   type CallPurpose,
   type NewEvent,
@@ -8,6 +9,7 @@ import {
   type RoundStep,
   type TokenUsage,
   toModelJsonSchema,
+  type WorldState,
   ZERO_USAGE,
 } from "@agent-city/shared";
 import type { Statement } from "better-sqlite3";
@@ -16,6 +18,7 @@ import { type Clock, type Sleep, sleepUnless } from "./clock";
 import { type AppConfig, costAt } from "./config";
 import type { Sqlite } from "./db";
 import type { UsageGate } from "./gate";
+import { effectiveDataUse } from "./privacy";
 import { ClaudeCliProvider } from "./providers/claude-cli";
 import { type ModelProvider, ProviderError } from "./providers/types";
 import type { TranscriptStore } from "./transcripts";
@@ -93,6 +96,8 @@ export interface CallDeps {
   sleep: Sleep;
   sqlite: Sqlite;
   gate: UsageGate;
+  /** The town as it is now, for what the owner may have changed since a round began. */
+  state: () => WorldState;
   providers: Map<string, ModelProvider>;
   emit: (event: NewEvent) => void;
   /** Where each attempt's prompt and answer are kept for the Calls page (decision 280); none in some tests. */
@@ -202,6 +207,14 @@ export class CallRunner {
           this.planRead = null;
         });
     await this.planRead;
+  }
+
+  /** Whether this AI may be sent what belongs to a private round, as things stand now. */
+  private mayRead(spec: CallSpec<unknown>): boolean {
+    const state = this.deps.state();
+    if (spec.roundId === null || state.rounds[spec.roundId]?.private !== true) return true;
+    const tower = this.deps.gate.towerConfig(spec.towerId);
+    return !tower || allowsPrivate(effectiveDataUse(state, tower));
   }
 
   async callModel<T>(spec: CallSpec<T>): Promise<CallResult<T>> {
@@ -336,6 +349,11 @@ export class CallRunner {
       // Let go of in the queue, as its round was stopped: that is no refusal, and no failure of the AI's.
       if (!decision.ok)
         return fail(spec.signal?.aborted ? "aborted" : decision.kind, decision.message, false);
+      // Asked once more for every request: a round went on with an AI that may learn from it since the owner's last press (653).
+      if (!this.mayRead(spec as CallSpec<unknown>)) {
+        decision.release();
+        return fail("aborted", "The question is private, and this AI may learn from it now.", false);
+      }
 
       attemptNow = attempt;
       promptNow = prompt;

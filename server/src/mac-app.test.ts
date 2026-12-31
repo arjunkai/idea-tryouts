@@ -65,6 +65,16 @@ describe("the Mac app puts its program into the person's Library", () => {
     expect(read(p.to, "what.txt")).toBe("1.10.0");
   });
 
+  it("stays on the version the person went back to, until there is a newer app (654)", async () => {
+    const p = places("1.9.0");
+    await bring(p);
+    mkdirSync(path.join(p.to, "data"));
+    const note = { ok: true, from: "1.10.0", to: "1.9.0", back: true };
+    writeFileSync(path.join(p.to, "data", "update.json"), JSON.stringify(note));
+    expect(await bring({ ...places("1.10.0"), to: p.to })).toBe("kept");
+    expect(await bring({ ...places("1.11.0"), to: p.to })).toBe("newer");
+  });
+
   it("touches nothing that isn't its own", async () => {
     const p = places("1.0.1");
     mkdirSync(p.to, { recursive: true });

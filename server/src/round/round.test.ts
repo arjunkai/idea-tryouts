@@ -586,6 +586,40 @@ describe("privacy", () => {
     expect(eventsOfType(a.store.all(), "round.tower_skipped")).toHaveLength(0);
   });
 
+  it("asks Claude nothing more for a private round once it may learn again, in the middle of it (653)", async () => {
+    for (const back of ["privacy", "plan"] as const) {
+      const a = app({
+        realProviders: true,
+        claudeFakeScript: (await import("../testing/harness")).FAKE_CLAUDE,
+        cloudKeys: { ANTHROPIC_API_KEY: "sk-ant-test-0000000000" },
+      });
+      const set = (key: string, value: unknown) =>
+        a.store.append({ type: "settings.changed", actorId: "user", payload: { key, value } });
+      if (back === "privacy") set("tower.claude.privacyConfirmed", true);
+      else a.setClaudePays("key");
+      let turned = 0;
+      const stop = a.store.subscribe((event) => {
+        if (turned > 0 || event.type !== "call.finished") return;
+        turned = event.seq;
+        // Not from inside the event itself: the owner's press comes in between two requests.
+        queueMicrotask(() =>
+          back === "privacy" ? set("tower.claude.privacyConfirmed", false) : a.setClaudePays("plan"),
+        );
+      });
+      await new RoundRunner(a).run({ towers: ["claude"], private: true });
+      stop();
+      const press = a.store.all().find((e) => e.type === "settings.changed" && e.seq > turned)?.seq ?? 0;
+      expect(press).toBeGreaterThan(0);
+      const later = eventsOfType(a.store.all(), "call.started").filter(
+        (e) => e.seq > press && e.towerId === "claude",
+      );
+      expect(
+        later.map((e) => e.payload.purpose),
+        back,
+      ).toEqual([]);
+    }
+  });
+
   it("says so plainly when nobody can take a private brief", async () => {
     const a = app({
       realProviders: true,

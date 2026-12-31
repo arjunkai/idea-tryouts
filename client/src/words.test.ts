@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calledBy, cleanEnd, searchAddress, secondName, shortName, wholeLine } from "./words";
+import { calledBy, cleanEnd, ruleWords, searchAddress, secondName, shortName, wholeLine } from "./words";
 
 describe("what somebody is called in a sentence (30)", () => {
   it("is their first name, and the whole one for a judge and for the practice people", () => {
@@ -25,9 +25,35 @@ describe("looking an idea up on the web (646)", () => {
     );
     expect(new URL(searchAddress("A “quoted” name")).origin).toBe("https://www.google.com");
   });
+  it("leaves out a price with a free part before it", () => {
+    expect(
+      words(
+        "A reply chaser for village newsletter editors, as a small desktop app: free for the first 50 files, then $12 a month.",
+      ),
+    ).toBe("reply chaser for village newsletter editors as a small desktop app");
+    // Free without a price behind it is a part of the idea.
+    expect(words("A free library for tools, then shared by the street")).toBe(
+      "free library for tools then shared by the street",
+    );
+  });
+  it("knows a price however it is written", () => {
+    expect(words("An app that sorts photos: 5 € a month")).toBe("app that sorts photos");
+    expect(words("A budget app for people earning under $30k a year")).toBe("budget app for people earning");
+    expect(words("Finds grants from $5,000 to $50,000 for small farms")).toBe("Finds grants for small farms");
+    expect(words("Sells a $5-$10 box of soil")).toBe("Sells a box of soil");
+    expect(words("A meal planner that costs $9.99/mo per seat")).toBe("meal planner");
+    expect(words("Holds $20 on orders for under-$45 used parts")).toBe("Holds on orders for used parts");
+    expect(words("Turns R&D notes into tax claims, 24/7")).toBe("Turns R D notes into tax claims 24 7");
+  });
   it("sends no more words than are read", () => {
     expect(words("word ".repeat(60))?.split(" ")).toHaveLength(32);
   });
+});
+
+it("says nothing for a rule nobody gave", () => {
+  // It was a full stop by itself, in the table of saved ideas side by side.
+  expect(ruleWords("")).toBe("");
+  expect(ruleWords("if 3 of 5 pay")).toBe("3 of 5 pay.");
 });
 
 describe("an idea's words in a list", () => {

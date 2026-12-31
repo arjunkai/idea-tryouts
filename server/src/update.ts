@@ -591,25 +591,36 @@ export class Updates {
     withCopy: boolean,
   ): Promise<{ ok: true } | { ok: false; reason: string; copyAt?: number | null }> {
     const { back } = this.view();
-    if (!back || this.doing)
-      return { ok: false, reason: "There is no version to go back to. Check again later." };
+    if (this.doing)
+      return { ok: false, reason: "Idea Tryouts is updating or restarting. Wait a moment, then try again." };
+    if (!back) return { ok: false, reason: "There is no version to go back to. Check again later." };
     if (this.parts.busy())
       return { ok: false, reason: "A round is running. Wait for it to finish, then try again." };
-    const last = this.kept();
-    if (!withCopy && !(await tries(this.oldFolder, this.parts.dataDir)).ok)
+    const stamp = this.kept()?.copy ?? null;
+    if (withCopy && stamp === null)
+      return { ok: false, reason: "There is no copy from before. Check the backups folder." };
+    // Taken from here on: asked by two windows at once, the second threw away the version the first had just put aside (650).
+    this.doing = { what: "restarts", share: null };
+    if (!withCopy && !(await tries(this.oldFolder, this.parts.dataDir)).ok) {
+      this.doing = null;
       return {
         ok: false,
         reason: `Version ${back.version} can't read this town. Go back with the copy made before the update, or try again later.`,
         copyAt: back.copyAt,
       };
-    const stamp = last?.copy ?? null;
-    if (withCopy && stamp === null)
-      return { ok: false, reason: "There is no copy from before. Check the backups folder." };
+    }
     // The folders change places: the newer one waits where the old one was put.
     const aside = `${this.parts.root}.next`;
-    rmSync(aside, { recursive: true, force: true });
-    renameSync(this.oldFolder, aside);
-    this.doing = { what: "restarts", share: null };
+    try {
+      rmSync(aside, { recursive: true, force: true });
+      renameSync(this.oldFolder, aside);
+    } catch (err) {
+      this.gaveUp(err);
+      return {
+        ok: false,
+        reason: "The version before couldn't be put back. Close other programs, then try again.",
+      };
+    }
     void this.parts
       .close(async () => {
         if (withCopy && stamp !== null) await this.parts.restore(stamp);

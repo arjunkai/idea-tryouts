@@ -42,6 +42,16 @@ function dittoCopy(from, to) {
   spawnSync("/usr/bin/xattr", ["-dr", "com.apple.quarantine", to]);
 }
 
+/** Whether the person pressed "Go back" from this very version: the app around the program still is that version, and put it back. */
+function wentBackFrom(root, version) {
+  try {
+    const note = JSON.parse(readFileSync(path.join(root, "data", "update.json"), "utf8"));
+    return note.ok === true && note.back === true && note.from === version;
+  } catch {
+    return false;
+  }
+}
+
 /** Whether a copy started from there still answers: its files stay as they are until it has closed. */
 async function answers(root) {
   try {
@@ -62,7 +72,7 @@ async function answers(root) {
 export async function bring({ from, to, copy = dittoCopy, running = answers }) {
   const [mine, there] = [versionIn(from), versionIn(to)];
   if (mine === null) throw new Error("The app isn't whole. Download it again.");
-  if (there !== null && !isNewer(mine, there)) return "kept";
+  if (there !== null && (!isNewer(mine, there) || wentBackFrom(to, mine))) return "kept";
   // Opened again within two minutes of closing the old one: the next start takes the new one.
   if (there !== null && (await running(to))) return "later";
   if (there === null && existsSync(to)) throw new Error(`Something else is in the app's place: ${to}`);

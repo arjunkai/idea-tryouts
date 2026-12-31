@@ -45,20 +45,25 @@ export function wholeLine(text: string): string {
 
 /** As many words as Google reads. */
 const SEARCH_WORDS = 32;
+/** "$5", "$30k", "€2.5 million", "5 €", "$5,000 to $50,000", "$5-10". */
+const AMOUNT = String.raw`(?:[$€£]\s?\d[\d.,]*(?:\s?(?:k|m|b|thousand|million|billion)\b)?|\d[\d.,]*\s?[$€£])`;
+/** A price with all that belongs to it: what is free before it, "for" or "costs", and "a month" behind it. */
+const PRICE = new RegExp(
+  String.raw`(?:\bfree\b[^.;:$€£]{0,60}?\bthen\s+)?(?:\b(?:for|at|from|under|over|below|above|(?:that\s+)?cost(?:s|ing)?)[\s-]+)?${AMOUNT}(?:\s*(?:to|-|–)\s*${AMOUNT}|\s?[-–]\s?\d[\d.,]*)?(?:\s*(?:\/|\bper\b|\ban?\b)\s*\p{L}+){0,2}(?:\s+once\b)?`,
+  "giu",
+);
+const plainWords = (text: string): string[] =>
+  text
+    .replace(/[^\p{L}\p{N}\s'’-]+/gu, " ")
+    .trim()
+    .replace(/^(?:an?|the)\s+/i, "")
+    .split(/\s+/)
+    .filter((w) => w !== "" && w !== "-");
 /**
  * The address that looks an idea up on the web, from its one sentence (646). The price goes: with it a search finds shops, not
  * the idea. Nothing is sent before somebody presses it.
  */
 export function searchAddress(oneLiner: string): string {
-  const words = oneLiner
-    .replace(
-      /(?:\b(?:for|at|from)\s+)?[$€£]\s?\d[\d.,]*(?:\s*(?:\/|\bper\b|\ban?\b)\s*\p{L}+|\s+once\b)?/giu,
-      " ",
-    )
-    .replace(/[^\p{L}\p{N}\s'’-]+/gu, " ")
-    .trim()
-    .replace(/^(?:an?|the)\s+/i, "")
-    .split(/\s+/)
-    .slice(0, SEARCH_WORDS);
+  const words = plainWords(oneLiner.replace(PRICE, " ")).slice(0, SEARCH_WORDS);
   return `https://www.google.com/search?q=${encodeURIComponent(words.join(" "))}`;
 }

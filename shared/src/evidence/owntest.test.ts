@@ -41,7 +41,7 @@ describe("the idea's own test", () => {
   });
 
   it("is a test like the others: its result comes from its numbers", () => {
-    expect(testById(OWN_TEST)?.name).toBe("The idea's own test");
+    expect(testById(OWN_TEST)?.name).toBe("The idea’s own test");
     // Never one a model may pick from the library.
     expect(TEST_LIBRARY.some((t) => t.id === OWN_TEST)).toBe(false);
     const bar = ownCriterion({ yes: 6, of: 10, countsAs: "Pay the $20" });

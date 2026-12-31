@@ -1,6 +1,6 @@
 import { lintUi, type UiStringKind } from "@agent-city/shared";
 import { describe, expect, it } from "vitest";
-import { S, sameAs } from "./strings";
+import { S } from "./strings";
 
 /**
  * Every interface string goes through the style linter. Functions are called
@@ -84,14 +84,6 @@ describe("interface copy", () => {
         ).toBe(true);
       if (group === "empty") expect(text.split(". ").length, `empty.${key}`).toBeGreaterThanOrEqual(2);
     }
-  });
-
-  it("calls the computer's own look by the name of its system", () => {
-    expect(sameAs("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edg/143.0")).toBe("Same as Windows");
-    expect(sameAs("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15")).toBe(
-      "Same as macOS",
-    );
-    expect(sameAs("Mozilla/5.0 (X11; Linux x86_64) Chrome/143.0")).toBe("Same as this computer");
   });
 
   it("names the action on every button", () => {

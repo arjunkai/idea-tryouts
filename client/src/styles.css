@@ -2169,7 +2169,7 @@ tr.trial > td {
 .cmp td {
   height: auto;
   padding: 16px 24px 16px 0;
-  vertical-align: top;
+  vertical-align: baseline;
   overflow-wrap: break-word;
 }
 .cmp td:first-child {
@@ -3036,6 +3036,7 @@ tr.inside > td {
 }
 .sub1 .end {
   gap: 10px;
+  min-width: 0;
 }
 .sub1 .mark {
   margin-right: 4px;
@@ -5136,13 +5137,6 @@ a.item svg {
   .tabs1 button {
     padding: 0 12px;
   }
-  .rated1 col:nth-child(3) {
-    width: 52px !important;
-  }
-  .rated1 th:nth-child(3) {
-    visibility: hidden;
-  }
-  .rated1 .by1 > :not(.face),
   .wait1 .faces1 > :nth-child(n + 4) {
     display: none;
   }
@@ -5150,14 +5144,35 @@ a.item svg {
     width: 96px !important;
   }
 }
+/* already in half a screen: the writer's name left a rated round's idea with five letters of room */
+@media (max-width: 1100px) {
+  .rated1 col:nth-child(3) {
+    width: 52px !important;
+  }
+  .rated1 th:nth-child(3) {
+    visibility: hidden;
+  }
+  .rated1 .by1 > :not(.face) {
+    display: none;
+  }
+}
 @media (max-width: 640px) {
   .rounds1:is(.rated1, .wait1) col:nth-child(1) {
     width: 82px !important;
   }
+  /* no room for whoever wrote it and the day: both stand on the round's own page */
+  .rated1 col:is(:nth-child(3), :nth-child(6)) {
+    width: 0 !important;
+  }
+  .rated1 .by1 {
+    display: none;
+  }
+  .rated1 td.sm {
+    overflow: hidden;
+  }
   .rated1 col:is(:nth-child(4), :nth-child(5)) {
     width: 74px !important;
   }
-  .rated1 col:nth-child(6),
   .wait1 col:is(:nth-child(4), :nth-child(5)) {
     width: 62px !important;
   }
@@ -5190,4 +5205,119 @@ a.item svg {
 }
 .pts .had {
   color: var(--quiet);
+}
+/* ═══ a word longer than its line is broken rather than cut off or laid over the next column */
+.top p,
+.cmp th.c .t,
+.near1 button,
+.next1 .btn {
+  overflow-wrap: anywhere;
+}
+.near1 {
+  min-width: 0;
+}
+/* a short name beside a long one keeps its line */
+.near1 button {
+  min-width: min(100%, 72px);
+}
+.next1 .btn {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--ctl-h);
+  padding-block: 6px;
+  white-space: normal;
+}
+/* ═══ a narrow window, page by page (the pass of 2026-12-31) */
+@media (max-width: 860px) {
+  .usage .ai1 img {
+    display: none;
+  }
+}
+/* who graded whom: whose ideas stand under the other two, or the names broke in the middle */
+@media (max-width: 760px) {
+  .whom,
+  .whom :is(thead, tbody) {
+    display: block;
+  }
+  .whom colgroup,
+  .whom th:nth-child(3) {
+    display: none;
+  }
+  .whom tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .whom td:nth-child(3) {
+    grid-column: 1 / -1;
+    height: auto;
+    padding-top: 0;
+  }
+  .whom td:not(:nth-child(3)) {
+    height: auto;
+    border-bottom: 0;
+  }
+}
+/* the ideas of a round to rate: each has the line to itself, and its grades and answer stand under it */
+@media (max-width: 700px) {
+  .judge1,
+  .judge1 :is(thead, tbody) {
+    display: block;
+  }
+  .judge1 colgroup {
+    display: none;
+  }
+  .judge1 tr {
+    display: grid;
+    grid-template-columns: 84px 84px minmax(0, 1fr) 52px;
+    align-items: center;
+  }
+  .judge1 tr > :first-child {
+    grid-column: 1 / -1;
+  }
+  .judge1 tr:not(.grp) {
+    border-bottom: 1px solid var(--line);
+  }
+  .judge1 tr:not(.grp) > * {
+    height: auto;
+    border-bottom: 0;
+  }
+  .judge1 tr:not(.grp) > td:first-child {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 640px) {
+  .usage colgroup col:nth-child(2) {
+    width: 136px !important;
+  }
+  .usage colgroup col:nth-child(3) {
+    width: 140px !important;
+  }
+  .who :is(.t, .l) {
+    hyphens: auto;
+  }
+  .sub1 .end {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+  .sub1 .end > .picker,
+  .sub1 .end .sel {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sub1 .sel > :first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .step2 {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .step2 .near1 {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
 }

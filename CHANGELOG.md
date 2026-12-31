@@ -5,6 +5,19 @@ The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 ## Unreleased
 
 - **The field for a key has one eye, not two**, and Edge no longer asks "Save your password?" when you connect an AI.
+- **A narrow window can be used on every page.** On a round's page an idea's text stood one letter under the other, the list of rounds cut the
+  names of ideas off already in half a screen, and names lay on top of figures in Usage.
+- **A private question stays with AIs that don't learn from it, also when you change something during the round.** Claude was asked on after you set it to
+  "May learn", or took out the key you pay it with.
+- **An update goes on when you close the window.** It was cut off in the middle of the download, and nothing said so.
+- **Go back, pressed in two windows at the same moment**, threw the older version away. Now it goes back once.
+- **A shortcut you made on the desktop by hand** works again after an update from before 1.0.3.
+- The key of an AI: a half typed one is still there when you close Options and open them again, and once it is removed the line no longer says that there is one.
+- With "Check for updates automatically" switched off, no box about a new version opens by itself.
+- "Search the web" leaves out a price however it is written.
+- On a Mac, "Go back" lasts: the next start had put the newer version there again.
+- A very long word is broken at the end of its line, and no longer lies over what stands beside it.
+- Many words are now the ones other apps use, such as Appearance, Effort, Input and Output.
 
 ## 1.0.3 (2026-12-30)
 

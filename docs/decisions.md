@@ -643,3 +643,9 @@ reasons, as far as they are needed, stand in the comments beside the code.
 646. An idea's page has a link that asks the web whether it exists already; and a Mac stays awake during a round.
 647. A saved idea without a number asks for one, and speaks of answers only where somebody can answer.
 648. The key field is a plain field that shows dots, no password field: Edge, whose window the app runs in, put a second eye beside ours and offered to save the key.
+649. An update that is on its way keeps the app open with its window closed, as a round does.
+650. Going back takes hold before it asks the older version anything: two windows at once threw that version away.
+651. In a narrow window a row to rate has the idea on a line to itself, and its grades and answer under it.
+652. A word that well-known apps have a set phrase for is that phrase (Appearance, Effort, Input, Output).
+653. Every request of a private round asks again whether its AI may see it, not only the round as it starts.
+654. On a Mac the app doesn't put back a version the person went back from; a newer one it does.

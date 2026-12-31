@@ -59,6 +59,8 @@ export function useKey(provider: CloudProviderView, onSaved: (checked: boolean) 
         aria-label={label}
         placeholder={label}
         value={value}
+        // What was typed while a key is asked about was wiped with it.
+        readOnly={busy}
         wrong={bad !== null}
         onChange={(e) => {
           setValue(e.target.value);

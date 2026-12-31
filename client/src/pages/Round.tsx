@@ -542,7 +542,7 @@ function Graded({
   const rate = ratesBeside(state, round) && Object.values(held.current).includes("none");
   let n = 0;
   return (
-    <table ref={table}>
+    <table ref={table} className={rate ? "judge1" : undefined}>
       <Cols of={rate ? [null, 120, 120, 148, 52] : [null, 120, 120, 52]} />
       <thead>
         <tr>

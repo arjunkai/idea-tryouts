@@ -12,6 +12,8 @@ export interface Moment {
   skipped: unknown;
   /** The one whose box was closed in this window: it opens again with the app. */
   later: string | null;
+  /** The owner wants to be told (Settings, Updates). */
+  told: boolean;
   /** The opening is over. */
   opened: boolean;
   /** The welcome has been closed, by whoever this town belongs to, and isn't on screen. */
@@ -38,6 +40,7 @@ export function mayOpen(m: Moment): boolean {
     m.newest !== null &&
     m.skipped !== m.newest &&
     m.later !== m.newest &&
+    m.told &&
     m.opened &&
     m.welcomed &&
     m.settledIn &&

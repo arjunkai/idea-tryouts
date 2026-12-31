@@ -459,4 +459,30 @@ describe("the update as the page sees it", () => {
     appAt(`${p.root}.before`, "1.1");
     expect(new Updates(p).view().back).toBeNull();
   });
+
+  /** An app with the version before beside it, whose own check ends with this number after a moment. */
+  const withBefore = (ends: number): Updates => {
+    const p = parts();
+    const before = `${p.root}.before`;
+    appAt(before, "0.9");
+    mkdirSync(path.join(before, "server", "dist"), { recursive: true });
+    writeFileSync(
+      path.join(before, "server", "dist", "main.mjs"),
+      `setTimeout(() => process.exit(${ends}), 150);`,
+    );
+    return new Updates(p);
+  };
+
+  it("goes back once when two windows ask at the same moment, and keeps the version before (650)", async () => {
+    const updates = withBefore(0);
+    const said = await Promise.all([updates.back(false), updates.back(false)]);
+    expect(said.map((s) => s.ok)).toEqual([true, false]);
+    expect(updates.view().doing?.what).toBe("restarts");
+  });
+
+  it("is free again after a version before that can't read this town", async () => {
+    const updates = withBefore(1);
+    expect(await updates.back(false)).toMatchObject({ ok: false });
+    expect(updates.view()).toMatchObject({ doing: null, back: { version: "0.9" } });
+  });
 });

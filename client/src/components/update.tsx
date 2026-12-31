@@ -6,6 +6,7 @@ import { formatClock, formatDay } from "../format";
 import { S } from "../strings";
 import { anyDirty } from "../unsaved";
 import { mayOpen, OPEN_BOX, wasWelcomed } from "../updatebox";
+import { quotes } from "../words";
 import { confirmAction } from "./confirm";
 import { Dialog } from "./dialog";
 import { Bar, Ic } from "./kit";
@@ -116,6 +117,7 @@ export function UpdateHost({ state, opened }: { state: WorldState; opened: boole
         newest: view.latest?.version ?? null,
         skipped: s.settings["update.notNow"],
         later: laterFor(),
+        told: s.settings["update.tell"] !== false,
         opened,
         welcomed: wasWelcomed(s.settings),
         settledIn: welcomedBefore === true || Object.values(s.rounds).some((r) => r.status === "finished"),
@@ -203,7 +205,7 @@ function UpdateBox({
   useEffect(() => {
     if (busy) hide.current?.focus();
   }, [busy]);
-  const bad = doing ? null : (error ?? now.problem);
+  const bad = doing ? null : quotes(error ?? now.problem ?? "") || null;
   return (
     <Dialog className="upd" labelledBy="update-title" first={main} onCancel={close}>
       <h2 id="update-title">
@@ -351,15 +353,14 @@ export function UpdateRows({ state }: { state: WorldState }) {
         : now.askedAt !== null && !now.failed
           ? S.body.newestHere
           : null;
+  // Said alone: beside "1.0.4 is out" the two stood in each other's way.
+  const failedLast = now.problem && !now.doing ? quotes(now.problem) : null;
   return (
     <>
       <SetGroup>
-        <SetRow
-          name={S.body.versionIs(now.version)}
-          bad={cannot ? S.body.updateNotAsked : now.problem && !now.doing ? now.problem : null}
-        >
+        <SetRow name={S.body.versionIs(now.version)} bad={cannot ? S.body.updateNotAsked : failedLast}>
           {/* Beside the button whose answer it is: in the middle of the line nobody took it for that (the owner, 2026-12-27). */}
-          {cannot ? null : (
+          {cannot || failedLast ? null : (
             <span className="mark" role="status">
               {note}
             </span>

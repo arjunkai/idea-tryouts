@@ -4,14 +4,6 @@ export function listOf(items: readonly string[]): string {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
-/** The look that follows the computer's own, by the name of what is on it. */
-export const sameAs = (agent: string): string =>
-  /Windows/.test(agent)
-    ? "Same as Windows"
-    : /Mac OS/.test(agent)
-      ? "Same as macOS"
-      : "Same as this computer";
-
 /**
  * A tower's reason in the app's words only: the provider's own text, which the app puts in brackets
  * after its sentence, is dropped when it carries a web address (decision 371). It was dropped for a
@@ -110,11 +102,11 @@ export const S = {
     callHistory: "What the AIs were asked",
     whoLearns: "Who may learn from your words",
     whatIsKept: "What is kept",
-    howItLooks: "How it looks",
+    howItLooks: "Appearance",
     thisComputer: "This computer",
     aboutYou: "About you",
     inEveryRound: "In every round",
-    ideaWork: "How much each idea is worked on",
+    ideaWork: "Effort",
     closeAiAsk: (name: string) => `Close ${name}?`,
     checksFound: "What the checks found",
     whoWrites: "Who writes",
@@ -128,7 +120,7 @@ export const S = {
     noGradesYet: "Too few ideas rated yet",
     general: "General",
     personal: "Personalization",
-    fitsYou: "For whether an idea fits you",
+    fitsYou: "Skills and limits",
     yourOwn: "Yours",
     didBest: "The idea that did best",
     prizes: "Prizes",
@@ -278,7 +270,7 @@ export const S = {
   },
   labels: {
     newVersion: "New version",
-    tellNew: "Tell me about new versions",
+    tellNew: "Check for updates automatically",
     appName: "Idea Tryouts",
     wordRound: "Round",
     wordAis: "Ollama, Claude, Groq",
@@ -290,7 +282,7 @@ export const S = {
     moreChoices: "More choices",
     privateLine: "Only use AIs that don’t learn from my words",
     justOne: "Just one",
-    usedOfLimit: "Used of its limit",
+    usedOfLimit: "Used",
     notAsked: "Not asked",
     leftOut: "Left out",
     nextToOthers: "Next to the others",
@@ -308,7 +300,7 @@ export const S = {
     searchWeb: "Search the web",
     forIt: "For it",
     againstIt: "Against it",
-    findIdea: "Find by idea, agent or AI",
+    findIdea: "Search by idea, agent or AI",
     newest: "Newest",
     doFirst: "Do this first",
     buildIf: "Build it if",
@@ -321,8 +313,8 @@ export const S = {
     gradesWord: "Grades",
     pagesOfIdeas: "Pages of ideas",
     pagesOfRequests: "Pages of requests",
-    pageBefore: "The page before",
-    pageAfter: "The next page",
+    pageBefore: "Previous page",
+    pageAfter: "Next page",
     rejected: "Rejected",
     youSaidYes: "You said yes",
     youSaidNo: "You said no",
@@ -330,8 +322,8 @@ export const S = {
     asYouRanked: "As you ranked them",
     usefulFirst: "Most useful first",
     mostUseful: "Most useful idea",
-    allAis: "Every AI",
-    anyRound: "Every round",
+    allAis: "All AIs",
+    anyRound: "All rounds",
     whatItIs: "What it is",
     originality: "Originality",
     usefulness: "Usefulness",
@@ -371,7 +363,7 @@ export const S = {
     lightDusk: "Evening",
     lightNight: "Night",
     theme: "Theme",
-    themeSystem: sameAs(globalThis.navigator?.userAgent ?? ""),
+    themeSystem: "System",
     themeLight: "Light",
     themeDark: "Dark",
     season: "Season",
@@ -391,7 +383,7 @@ export const S = {
     offline: "Offline",
     briefPlaceholder: "startup ideas",
     critics: "Critics",
-    ideasPerAgent: "Ideas from each agent",
+    ideasPerAgent: "Ideas per agent",
     filterTower: "AI",
     filterRound: "Round",
     none: "None",
@@ -421,16 +413,16 @@ export const S = {
     // A scooter's sheet: who and where, beside each link, and why a call waits (the gate's own words).
     awards: "Awards",
     // On a tower's row under Briefs while Private brief is ticked: the brief won't go to it.
-    failedOnly: "Only failed",
+    failedOnly: "Failed only",
     callWhen: "When",
     callWho: "Who",
-    callIn: "In",
-    callOut: "Out",
+    callIn: "Input",
+    callOut: "Output",
     callTime: "Time",
     practice: "Practice",
-    callEveryone: "Everybody",
+    callEveryone: "Everyone",
     callDoing: "What for",
-    callAnything: "Everything",
+    callAnything: "All requests",
     callTown: "The town",
     // One name for the judges outside the rounds' families (decision 236).
     callBackRoom: (ai: string) => `${ai}, an outside judge`,
@@ -466,7 +458,7 @@ export const S = {
     resultYours: "Your call",
     resultNotEnough: "Not enough data",
     critiqueCycles: "Revisions",
-    marksFirst: "Hide the grades",
+    marksFirst: "Hide grades",
     keepAwake: "Stay awake for a round",
     awakeMains: "While plugged in",
     awakeAlways: "Always",
@@ -485,7 +477,7 @@ export const S = {
     // General examples, never the owner's own projects: every user sees these (the owner, 2026-12-20).
     focusAimsList: "Who you want to build for, one per line",
     focusMade: "What you’ve built",
-    focusOwn: "A note to every writer, in every round",
+    focusOwn: "Note to every writer",
     // One-click topics for the own-words box (the owner, 2026-12-20): recognition over typing from a blank
     // box. They are words the owner could have typed, not outside text, so they go where the box goes.
     topicHealth: "Health and care",
@@ -563,7 +555,7 @@ export const S = {
     usedWeek: "Used this week",
     itsRound: "Its round",
     inAllRounds: "In all rounds",
-    lastProblem: "Last problem",
+    lastProblem: "Last error",
     nowWord: "Now",
     planWeek: "Your plan, this week",
     planSession: "Your plan, this session",
@@ -1296,7 +1288,7 @@ export const S = {
     checksTake: "A few minutes, on this computer",
     checkingNow: "Checking. This takes a few minutes.",
     nextIs: (title: string) => `Next idea: ${title}`,
-    ideaBeforeIs: (title: string) => `Idea before: ${title}`,
+    ideaBeforeIs: (title: string) => `Previous idea: ${title}`,
     /** Where an idea's grades will stand, while its round waits for the owner's answers. */
     gradesLater: "They show once you’ve answered every idea of this round.",
     gradesReady: "You’ve answered every idea of this round.",

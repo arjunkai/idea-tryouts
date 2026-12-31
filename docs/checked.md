@@ -1,0 +1,20 @@
+# What has been checked
+
+Last pass: December 31, 2026, on 1.0.3 and what is not released yet. Only what changed since 1.0.0, then every page at eight window widths, then a second look by a fresh agent. All with pretend AIs.
+
+| What | Kind | State | Rests on | Open |
+|---|---|---|---|---|
+| First opening, a practice round, rating | whole job | done | by hand in a hidden browser | none |
+| Settings, all eight parts | pressed | done | every switch twice, two windows, Edge and Firefox; the Windows settings open | none |
+| Updating, 1.0.2 to 1.0.3 to 1.0.4 and back | whole job | done | real downloads from a pretend GitHub: during a round, cancelled, hidden, skipped, a wrong file, window closed, two windows, start against stop 24 times, six times there and back | none |
+| Every page from 1280 to 520 wide | odd states | done | a script for broken words, overlaps and things out of their box, and pictures; also rounds without ideas, an own idea, names of 56 letters | none |
+| Search the web | promise | done | words.test.ts, private rounds by hand | none |
+| Idea Tryouts.exe, shortcuts | whole job | done | odd folder names, started twice, shortcuts from before 1.0.3 | a real double-click |
+| Accessibility rules a machine can check | promise | done | `npm run check:a11y`, 25 pages, light and dark | none |
+| Privacy during a round: Claude's choice, a key taken out | promise | done | round.test.ts, "asks Claude nothing more" | with the real Claude |
+| A round with the real Ollama | whole job | done | December 31, 2026: private, 139 requests, none failed | none |
+| The phone page | whole job | done | through a pretend Tailscale link in a phone-sized Edge: pairing, notes, answers, silent computer, lost answer | a real phone |
+| Which AI "keeps failing" | figures | done | nine histories by script | none |
+| A Mac, a real phone, the real Claude, Gemini, Groq, OpenRouter, NVIDIA | outside services | not started | the Mac's code was read, its parts are tested on Windows | needs the real things |
+
+Seen and put down to the test set-up: a hidden Edge crashed three times while several ran at once. Not again in later runs, not with the page of 1.0.2 either, never in Firefox, and Windows logged no crash.

@@ -342,7 +342,7 @@ function measure(el: Element): (text: string) => number {
 }
 
 /** The first of the wordings that fits; where none does, the last one, to its last whole word that fits. */
-function fitting(wordings: readonly string[], room: number, wide: (text: string) => number): string {
+export function fitting(wordings: readonly string[], room: number, wide: (text: string) => number): string {
   const whole = wordings.find((t) => wide(t) <= room);
   if (whole !== undefined) return whole;
   const words = (wordings.at(-1) ?? "").split(" ");
@@ -351,7 +351,11 @@ function fitting(wordings: readonly string[], room: number, wide: (text: string)
     words.pop();
     cut = `${words.join(" ").replace(/[,;:.]$/, "")}…`;
   } while (words.length > 1 && wide(cut) > room);
-  return cut;
+  if (words.length > 0 && wide(cut) <= room) return cut;
+  // One word alone is too long for the line: as much of it as there is room for. It was three dots by themselves.
+  const letters = [...((wordings.at(-1) ?? "").split(" ")[0] ?? "")];
+  while (letters.length > 1 && wide(`${letters.join("")}…`) > room) letters.pop();
+  return `${letters.join("")}…`;
 }
 
 /**

@@ -249,16 +249,20 @@ function KeyLine({ provider, claude }: { provider: ConfigView["cloud"][number]; 
         </Sub>
       </form>
     );
-  const ends = provider.keyEnds ? S.body.keyEnds(provider.keyEnds) : S.body.keyThere;
+  // Taken out, the row said that there was one.
+  const none = !provider.configured;
+  const ends = none ? S.body.whyNoKey : provider.keyEnds ? S.body.keyEnds(provider.keyEnds) : S.body.keyThere;
   return (
     <Sub
       name={S.labels.key}
-      mark={said && !said.bad ? `${said.words}. ${ends}` : ends}
+      mark={said && !said.bad && !none ? `${said.words}. ${ends}` : ends}
       bad={said?.bad ? said.words : null}
     >
-      <button type="button" className="btn bare" disabled={busy} onClick={() => void remove()}>
-        {S.buttons.removeIt}
-      </button>
+      {none ? null : (
+        <button type="button" className="btn bare" disabled={busy} onClick={() => void remove()}>
+          {S.buttons.removeIt}
+        </button>
+      )}
       <button
         type="button"
         className="btn"
@@ -267,7 +271,7 @@ function KeyLine({ provider, claude }: { provider: ConfigView["cloud"][number]; 
           setEditing(true);
         }}
       >
-        {S.buttons.replaceIt}
+        {none ? S.buttons.addIt : S.buttons.replaceIt}
       </button>
     </Sub>
   );
@@ -325,6 +329,9 @@ function ConnectedAi({
   useEffect(() => {
     if (named) setOpen(true);
   }, [named]);
+  // Once opened it is only put out of sight: closing it threw away a key that was half typed.
+  const [opened, setOpened] = useState(open);
+  if (open && !opened) setOpened(true);
   const view = config.towers.find((v) => v.id === tower.id);
   const cloud = config.cloud.find((c) => c.id === tower.providerId) ?? null;
   const name = shortTower(tower.name);
@@ -356,8 +363,8 @@ function ConnectedAi({
         </>
       }
       below={
-        open && view ? (
-          <div className="mid2" id={`models-${tower.id}`}>
+        opened && view ? (
+          <div className="mid2" id={`models-${tower.id}`} hidden={!open}>
             <div className="in-soft subs">
               <ModelLine view={view} name={name} />
               {claude ? <ClaudePays state={state} config={config} tower={tower} /> : null}

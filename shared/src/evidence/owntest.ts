@@ -11,7 +11,7 @@ export const OWN_TEST = "OWN";
 
 export const OWN_TEST_DEFINITION: TestDefinition = {
   id: OWN_TEST,
-  name: "The idea's own test",
+  name: "The idea’s own test",
   signal: "conversation",
   measures: "What the idea's writer said to try first.",
   costAndTime: "",

@@ -259,7 +259,8 @@ async function main(): Promise<void> {
       const result = watchStep(watch, {
         now: Date.now(),
         windows: presence.windows(),
-        busy: presence.busy(),
+        // An update as well: with its window closed it was cut off in the middle of the download, and nobody was told (649).
+        busy: presence.busy() || (updates?.view().doing ?? null) !== null,
         autoplay: autoplay.running,
         phone: presence.phone(),
       });

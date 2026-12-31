@@ -38,7 +38,10 @@ $pins = Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pi
 $links = @()
 foreach ($name in 'Idea Tryouts', 'Agent City') {
   $links += @(Get-ChildItem -LiteralPath $pins -Recurse -Filter "$name*.lnk" -ErrorAction SilentlyContinue | ForEach-Object FullName)
-  foreach ($dir in 'Programs', 'Desktop') { $links += Join-Path ([Environment]::GetFolderPath($dir)) "$name.lnk" }
+  # One made by hand has a name of its own ("Idea Tryouts.cmd - Shortcut"): left out, it led nowhere after the update to 1.0.3.
+  foreach ($dir in 'Programs', 'Desktop') {
+    $links += @(Get-ChildItem -LiteralPath ([Environment]::GetFolderPath($dir)) -Filter "$name*.lnk" -ErrorAction SilentlyContinue | ForEach-Object FullName)
+  }
 }
 $changed = $false
 foreach ($link in $links) {
