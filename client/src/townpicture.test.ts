@@ -2,8 +2,11 @@ import { type AppEvent, isSite, reduceEvents, type WorldState } from "@agent-cit
 import { describe, expect, it } from "vitest";
 import seasonOne from "../../fixtures/events/season-one.jsonl?raw";
 import server from "../../server/src/api/dashboard.ts?raw";
+import menu from "./components/menu.tsx?raw";
+import still from "./town3d/still.ts?raw";
 import { pictureKey, readyFor, townOnly } from "./townpicture";
-import { SHIPPED, SHIPPED_NEW } from "./townstill";
+import keeping from "./townpicture.ts?raw";
+import { CARD_SHOWN, CARD_WIDE, SHIPPED, SHIPPED_NEW } from "./townstill";
 import { SIZES } from "./townwords";
 
 const events = seasonOne
@@ -33,6 +36,15 @@ describe("the pictures that come with the app", () => {
 });
 
 describe("the town's own picture", () => {
+  it("has the menu's card in a size of its own, and ready before the card asks (660)", () => {
+    // Taken from the whole picture, 18 million dots, the card came 0.15 s after its page.
+    expect(CARD_WIDE).toBeGreaterThanOrEqual(CARD_SHOWN * 3);
+    expect(CARD_WIDE).toBeLessThan(SHIPPED.size[0] / 3);
+    expect(still).toMatch(/await forCard\(blob, CARD_WIDE \/ W\)/);
+    expect(menu).toMatch(/<City [^>]*at=\{CARD\} card \/>/);
+    expect(keeping).toMatch(/held: \[\.\.\.at\]/);
+  });
+
   it("is drawn again when a building comes, grows or gets a plot, and not for a round or an idea", () => {
     const state = town();
     // Every AI has answered at some time: one that never did is a building site, which is another picture.

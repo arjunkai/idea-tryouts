@@ -17,12 +17,15 @@ export interface TownPicture {
   shipped: boolean;
   /** Drawn at half its size, which is enough for every place but the prize-giving. */
   small?: boolean;
+  /** Each picture is there once more at the size of the menu's card: `card-city-night`. */
+  cards?: boolean;
 }
 
 /** What the picture is drawn from, as one string: a new building, a floor, a plot. Never a round or an idea's words. */
 export function pictureKey(state: WorldState, pending: readonly PendingTower[]): string {
   return JSON.stringify([
-    1,
+    // 2: with the small pictures for the menu's card.
+    2,
     state.world?.seed,
     state.town.blocks,
     state.town.level,
@@ -150,7 +153,14 @@ async function keep(seed: string, picture: KeptPicture): Promise<void> {
 
 // ── The one copy on show ──
 
-let shown: { seed: string; key: string; scale: number; picture: TownPicture } | null = null;
+let shown: {
+  seed: string;
+  key: string;
+  scale: number;
+  picture: TownPicture;
+  /** The card's pictures, held so that the browser has them read: asked for by the card itself, they came a moment after it. */
+  held: HTMLImageElement[];
+} | null = null;
 let looked: string | null = null;
 let failedKey: string | null = null;
 let worker: Worker | null = null;
@@ -173,7 +183,14 @@ function show(seed: string, made: KeptPicture): void {
       url: (name) => at.get(name) ?? "",
       shipped: false,
       small: made.scale < 1,
+      cards: at.has("card-city-day") && at.has("card-city-night"),
     },
+    held: [...at].flatMap(([name, url]) => {
+      if (!name.startsWith("card-")) return [];
+      const picture = new Image();
+      picture.src = url;
+      return [picture];
+    }),
   };
   for (const tell of listeners) tell();
   // The pictures on screen are let go once the new ones have had time to take their place.

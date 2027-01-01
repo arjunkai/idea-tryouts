@@ -44,6 +44,7 @@ import { arriveAt, leftAt, takeArrival, takeLanding } from "./scrollplace";
 import { useConnection, useTrouble, useWorld, world } from "./store";
 import { S } from "./strings";
 import { askForAi } from "./towerready";
+import { useTownAhead } from "./townahead";
 import { useFreshPicture } from "./townpicture";
 import { askToLeave, blockingRoute } from "./unsaved";
 import { useWarmAnswers } from "./warmanswers";
@@ -254,6 +255,7 @@ export function App() {
   const [configAsked, setConfigAsked] = useState(0);
   useEffect(() => onRefreshConfig(() => setConfigAsked((n) => n + 1)), []);
   useFreshPicture(state, config ? (config.sites ?? []) : null, route.view === "home");
+  useTownAhead(state, config, route.view !== "home");
   const [ceremony, setCeremony] = useState<number | null>(null);
   const pageRef = useRef(page);
   pageRef.current = page;

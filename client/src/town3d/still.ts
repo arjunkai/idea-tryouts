@@ -30,7 +30,7 @@ import {
   WebGLRenderTarget,
 } from "three";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
-import type { Box, TownPlaces } from "../townstill";
+import { type Box, CARD_WIDE, type TownPlaces } from "../townstill";
 import { DESK_LAMP, deskGeometry, SCREEN } from "./build-desk";
 import { castDepth } from "./kit";
 import { C } from "./look";
@@ -73,7 +73,7 @@ export interface StillWork {
 }
 export interface StillMade {
   places: TownPlaces;
-  /** `city-day`, `lit-groq-night` and so on. */
+  /** `city-day`, `lit-groq-night` and so on, and each once more for the menu's card: `card-city-day`. */
   pictures: Record<string, Blob>;
   ms: number;
 }
@@ -673,6 +673,24 @@ const toBlob = (
   return canvas.convertToBlob({ type: "image/webp", quality });
 };
 
+/**
+ * The same picture as small as the menu's card shows it (`CARD_WIDE`). The card took the whole one, 18 million dots, and
+ * unpacking it held every first look at a page for 0.13 s (decision 660).
+ */
+async function forCard(blob: Blob, share: number): Promise<Blob> {
+  const whole = await createImageBitmap(blob);
+  const [w, h] = [
+    Math.max(1, Math.round(whole.width * share)),
+    Math.max(1, Math.round(whole.height * share)),
+  ];
+  const small = await createImageBitmap(whole, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" });
+  whole.close();
+  const canvas = new OffscreenCanvas(w, h);
+  canvas.getContext("2d")?.drawImage(small, 0, 0);
+  small.close();
+  return canvas.convertToBlob({ type: "image/webp", quality: 0.92 });
+}
+
 /** The greatest of a dot and its neighbours, twice: a cut a hair outside the building's own edge. */
 function grown(f: Float32Array, w: number, h: number): Float32Array {
   let a = f;
@@ -875,6 +893,10 @@ export async function drawStill(work: StillWork): Promise<StillMade | null> {
     }
   } finally {
     studio.close();
+  }
+  for (const [name, blob] of Object.entries(pictures)) {
+    pictures[`card-${name}`] = await forCard(blob, CARD_WIDE / W);
+    await breathe();
   }
   return { places: { size: SIZE, towers }, pictures, ms: Math.round(performance.now() - began) };
 }

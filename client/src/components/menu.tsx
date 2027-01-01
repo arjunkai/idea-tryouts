@@ -18,6 +18,7 @@ import type { ConfigView } from "../api";
 import { useHeldLights } from "../lights";
 import { type PageId, settingsOpenedFrom } from "../routes";
 import { S } from "../strings";
+import { CARD_SHOWN } from "../townstill";
 import { type News, navNote } from "./activity";
 import { City } from "./aibuilding";
 import { Ic } from "./kit";
@@ -122,7 +123,7 @@ export function BackMenu({ state, children }: { state?: WorldState; children?: R
 }
 
 /** Where the town stands in its card: its middle, a little from above. */
-const CARD = { w: 262, x: -24, y: -150 };
+const CARD = { w: CARD_SHOWN, x: -24, y: -150 };
 
 /**
  * The menu, at the left of every page: the way to a new round, the five places, help and settings, and at its foot the
@@ -179,7 +180,7 @@ export function Menu({
         foot
       ) : page === "briefs" ? null : (
         <a className="town" href={townHref()} aria-label={S.buttons.openTown}>
-          <City state={state} lit={held ?? litAis(state, config)} at={CARD} />
+          <City state={state} lit={held ?? litAis(state, config)} at={CARD} card />
           <span className="name">
             {S.buttons.openTown}
             <Ic of={ArrowUpRight} />

@@ -53,6 +53,7 @@ export function City({
   at,
   aim,
   big = false,
+  card = false,
 }: {
   state: WorldState;
   lit: readonly string[] | null;
@@ -61,6 +62,8 @@ export function City({
   aim?: CityAt;
   /** The sharper of the two sizes that come with the app. */
   big?: boolean;
+  /** In the menu's card: the small pictures made for it, where this town has them. */
+  card?: boolean;
 }) {
   const own = useTownPicture(state);
   const sky = useTheme().theme === "light" ? "day" : "night";
@@ -76,13 +79,14 @@ export function City({
   // The practice AI's building stands for nobody's work: lit only where it is the only one, or the page is about it.
   const real = built.filter((id) => state.towers[id]?.policy !== "mock");
   const on = lit ?? (real.length > 0 ? real : built);
+  const src = (name: string): string => picture.url(card && picture.cards ? `card-${name}` : name);
   const stand = aim ? aimAt(picture.places, on, aim) : at;
   return (
     <div className="city" aria-hidden="true">
       <div className="ground" style={stand && { width: stand.w, left: stand.x, top: stand.y }}>
         <img
           className="base"
-          src={picture.url(`city-${sky}${picture.shipped && !big ? "-m" : ""}`)}
+          src={src(`city-${sky}${picture.shipped && !big ? "-m" : ""}`)}
           alt=""
           decoding="sync"
         />
@@ -93,7 +97,7 @@ export function City({
               key={id}
               className={on.includes(id) ? "lit" : "lit off"}
               style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
-              src={picture.url(`lit-${id}-${sky}`)}
+              src={src(`lit-${id}-${sky}`)}
               alt=""
               decoding="sync"
             />

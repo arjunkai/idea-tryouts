@@ -50,6 +50,11 @@ export function aimAt(
   };
 }
 
+/** How wide the whole town is in the menu's card, in window pixels. */
+export const CARD_SHOWN = 262;
+/** And in the picture made for it: sharp on a screen of three dots to the pixel. */
+export const CARD_WIDE = CARD_SHOWN * 3;
+
 /** Whether the picture at its full size is worth its weight: only a wide, dense window can show it. */
 export const wantsFullPicture = (width: number, density: number): boolean =>
   (width / (DOWNTOWN[2] - DOWNTOWN[0])) * density > 0.52;

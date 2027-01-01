@@ -41,10 +41,12 @@ interface Kept {
   parked: boolean;
   /** Its first frames have been drawn: it can be shown at once. */
   ready: boolean;
+  /** Being made before anybody asked for it, out of sight and as large as the window; parked once it stands. */
+  ahead: boolean;
   /** One number for each town made, so that one given up is never mistaken for the next. */
   making: number;
 }
-let kept: Kept = { wanted: null, parked: true, ready: false, making: 0 };
+let kept: Kept = { wanted: null, parked: true, ready: false, ahead: false, making: 0 };
 const listeners = new Set<() => void>();
 const change = (to: Partial<Kept>): void => {
   kept = { ...kept, ...to };
@@ -61,7 +63,34 @@ export const townIsKept = (): boolean => kept.wanted !== null && kept.ready;
 
 /** Gives the town up: its picture, its shapes and its hold on the graphics card. */
 export function giveUpTown(): void {
-  if (kept.wanted) change({ wanted: null, ready: false, parked: true });
+  if (kept.wanted) change({ wanted: null, ready: false, parked: true, ahead: false });
+}
+
+const nothing = (): void => undefined;
+/** Makes the town while a page is up, for whoever opens it next (`townahead.ts`). Opened meanwhile, the town page takes it as it is. */
+export function makeTownAhead(town: Pick<Wanted, "state" | "sites" | "still" | "menuWidth">): void {
+  if (kept.wanted) return;
+  change({
+    wanted: {
+      ...town,
+      selectedId: null,
+      onSelect: nothing,
+      onMiss: nothing,
+      sheetOpen: false,
+      watching: false,
+      holding: false,
+      // Nobody sees it: its camera goes nowhere by itself.
+      covered: true,
+      label: "",
+      onReady: nothing,
+      onLost: nothing,
+      onCrash: nothing,
+      onEnd: nothing,
+      controls: { current: null },
+    },
+    parked: false,
+    ahead: true,
+  });
 }
 
 /** The element the scene is drawn in, moved between the town page and its parking place. */
@@ -80,7 +109,7 @@ export function KeptTown(wanted: Wanted) {
   const made = useRef(false);
   useLayoutEffect(() => {
     // Every draw of the page: the scene is handed what the page was.
-    change(made.current ? { wanted } : { wanted, parked: false });
+    change(made.current ? { wanted } : { wanted, parked: false, ahead: false });
     made.current = true;
   });
   useLayoutEffect(() => {
@@ -114,9 +143,17 @@ class SceneBoundary extends Component<{ onCrash: () => void; children: ReactNode
 }
 
 /** Puts the scene's own drawing into the element that travels. */
-function Into({ host, children }: { host: RefObject<HTMLDivElement | null>; children: ReactNode }) {
+function Into({
+  host,
+  ahead = false,
+  children,
+}: {
+  host: RefObject<HTMLDivElement | null>;
+  ahead?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className="town-parking" ref={host} aria-hidden="true">
+    <div className={ahead ? "town-parking making" : "town-parking"} ref={host} aria-hidden="true">
       {children}
     </div>
   );
@@ -124,11 +161,11 @@ function Into({ host, children }: { host: RefObject<HTMLDivElement | null>; chil
 
 /** Draws the town for as long as one is kept. Stands once, beside the app. */
 export function TownKeeper({ portal }: { portal: (what: ReactNode, into: Element) => ReactNode }) {
-  const { wanted, parked, making } = useSyncExternalStore(subscribe, now);
+  const { wanted, parked, ahead, making } = useSyncExternalStore(subscribe, now);
   const parking = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
-    if (parked) parking.current?.appendChild(home());
-  }, [parked]);
+    if (parked || ahead) parking.current?.appendChild(home());
+  }, [parked, ahead]);
   const there = wanted !== null;
   useEffect(() => {
     if (!there || !parked) return;
@@ -143,12 +180,12 @@ export function TownKeeper({ portal }: { portal: (what: ReactNode, into: Element
   if (!wanted) return <Into host={parking}>{null}</Into>;
   const { onCrash, onReady, onLost, ...scene } = wanted;
   return (
-    <Into host={parking}>
+    <Into host={parking} ahead={ahead}>
       {portal(
         <SceneBoundary
           key={making}
           onCrash={() => {
-            change({ wanted: null, ready: false, parked: true, making: making + 1 });
+            change({ wanted: null, ready: false, parked: true, ahead: false, making: making + 1 });
             onCrash();
           }}
         >
@@ -157,12 +194,12 @@ export function TownKeeper({ portal }: { portal: (what: ReactNode, into: Element
               {...scene}
               parked={parked}
               onReady={() => {
-                change({ ready: true });
+                change(kept.ahead ? { ready: true, parked: true, ahead: false } : { ready: true });
                 kept.wanted?.onReady();
               }}
               onLost={() => {
                 // The graphics card took its context back: a parked town is only gone, one on show says so.
-                if (kept.parked) giveUpTown();
+                if (kept.parked || kept.ahead) giveUpTown();
                 else onLost();
               }}
             />

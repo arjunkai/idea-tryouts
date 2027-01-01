@@ -6,7 +6,8 @@ import { S } from "../strings";
  * The app opening (the owner, 2026-12-22 and 23; decisions 510, 514): the logo comes up, makes room for its
  * name, which comes a letter at a time, and its two windows, which look like eyes, blink twice. One movement of three seconds
  * with no wait in it, while the town is built behind; then it lifts off the finished town. Once for each
- * window opened, not on a reload or on coming back from the dashboard. Escape ends it; a stray press does not.
+ * window opened, not on a reload or on coming back from the dashboard, nor in a window that began on a page (660). Escape ends
+ * it; a stray press does not.
  *
  * What keeps it smooth: the rest of the page is not painted until the last blink (`onSettled`), since
  * painting it held the graphics card for 0.4 s; and only transform and opacity move, the two things that do
@@ -38,6 +39,15 @@ export function openingSeen(): boolean {
     return sessionStorage.getItem(SEEN) !== null;
   } catch {
     return true;
+  }
+}
+
+/** This window is past its opening: it was shown, or the person is on a page already (`townahead.ts`). */
+export function openingOver(): void {
+  try {
+    sessionStorage.setItem(SEEN, "1");
+  } catch {
+    // `openingSeen` says no opening then, so it can't come round again.
   }
 }
 
@@ -118,11 +128,7 @@ export function Opening({
   }, [phase]);
   useEffect(() => {
     if (phase === "gone") {
-      try {
-        sessionStorage.setItem(SEEN, "1");
-      } catch {
-        // `openingSeen` says no opening then, so it can't come round again.
-      }
+      openingOver();
       told.current.onStarted();
       told.current.onSettled();
       told.current.onDone();

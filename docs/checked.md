@@ -6,6 +6,8 @@ Last pass: December 31, 2026, on 1.0.4. Only what changed since 1.0.0, then ever
 
 1.0.6: "Check now" with nothing new, with a new version, and with the page left while it asks; the link to the download page with GitHub not answering, at three widths; 1.0.5 updating itself to it. Speed was measured on 1.0.5 with 120 made-up rounds: start 1.7 s, pages under 50 ms (0.2 s at a quarter of the speed), memory steady, the town at 75 frames a second or more on built-in graphics.
 
+After 1.0.6: going between the town and the pages, filmed frame by frame on a 4K screen size, old beside new: the menu's card 15 to 40 ms after the press (was 90 to 150), the town from a page at once (was 1.5 s, or 3.1 with the opening); pressed while it is made, back and forth fast, typing meanwhile, narrow, 2D map, built-in graphics (there the making holds the page for up to 0.8 s, once, after 2.5 s of quiet). Not on a Mac.
+
 | What | Kind | State | Rests on | Open |
 |---|---|---|---|---|
 | First opening, a practice round, rating | whole job | done | by hand in a hidden browser | none |

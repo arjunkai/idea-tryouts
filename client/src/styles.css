@@ -3930,6 +3930,15 @@ a.sign1:hover {
   overflow: hidden;
   visibility: hidden;
 }
+/* made before it is asked for: as large as the town will be, and still not to be seen or pressed */
+.town-parking.making {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+}
 .town3d {
   position: absolute;
   inset: 0;

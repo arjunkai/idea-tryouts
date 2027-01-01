@@ -2,6 +2,12 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
+## Unreleased
+
+- **"Open town" opens at once**, also when the app started on another page, as it does after an update. It built the town first, for a second and a half,
+  or played the whole opening with the logo.
+- The small town in the menu is there together with its page. It came up to 0.15 seconds later and held the page for as long.
+
 ## 1.0.6 (2026-12-31)
 
 - "Check now" opens the box about a new version when there is one. It only said so in small letters beside the button.
