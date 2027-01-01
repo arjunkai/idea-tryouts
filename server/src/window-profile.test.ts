@@ -119,6 +119,26 @@ process.stdout.write(dir);`;
   expect(readdirSync(base)).toEqual([path.basename(own)]);
 });
 
+it.runIf(process.platform === "win32")(
+  "waits for the sign of a cut-off start that can't be moved right now",
+  async () => {
+    used(own, 1);
+    const sign = `${plain}.moving`;
+    mkdirSync(sign);
+    // Another program stands in it for a moment: until then Windows neither moves nor removes it.
+    const held = spawn(process.execPath, ["-e", "console.log(1); setTimeout(() => {}, 500)"], { cwd: sign });
+    const ended = new Promise((resolve) => held.once("exit", resolve));
+    await new Promise((resolve) => held.stdout.once("data", resolve));
+    const long = new Date(Date.now() - 60_000);
+    utimesSync(sign, long, long);
+    expect(windowProfile("edge", plain, MARK)).toBe(own);
+    await ended;
+    await clearSignedIn(plain, own);
+    expect(kept(own)).toBe("theme: dark");
+    expect(readdirSync(base)).toEqual([path.basename(own)]);
+  },
+);
+
 it.runIf(process.platform === "win32")("waits while the window is still open", async () => {
   used(own, 1);
   // Another program that stands in the folder holds it, as an open Edge does.

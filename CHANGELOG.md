@@ -2,6 +2,10 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
+## Unreleased
+
+- **Opening the app several times at the same moment no longer makes one of the starts crash** on Windows. It could happen after a start that had been cut off.
+
 ## 1.0.8 (2027-01-01)
 
 - **The app's window no longer signs in with your Microsoft account.** On Windows, Edge did that by itself and began to sync your passwords,

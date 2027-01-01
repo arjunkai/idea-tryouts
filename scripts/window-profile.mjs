@@ -99,12 +99,38 @@ function alone(sign) {
       mkdirSync(sign);
       return true;
     } catch {
-      const since = statSync(sign, { throwIfNoEntry: false })?.mtimeMs;
-      if (since !== undefined && Date.now() - since > 10_000) rmSync(sign, { recursive: true, force: true });
-      else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+      if (!putAside(sign)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
     }
   }
   return false;
+}
+
+/**
+ * Moves the sign of a start that was cut off out of the way. Its new name is its own age, and that works once: a second start
+ * that saw the same one lying can't take away the new sign that stands there by then. What can't be moved right now is waited for, like one in use.
+ */
+function putAside(sign) {
+  try {
+    const since = statSync(sign).mtimeMs;
+    if (Date.now() - since <= 10_000) return false;
+    renameSync(sign, `${sign}.${since}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Takes this start's sign away, and after it the ones put aside. What can't go now goes at a later start. */
+function takeAway(sign) {
+  const old = `${path.basename(sign)}.`;
+  try {
+    rmSync(sign, { recursive: true, force: true, maxRetries: 3 });
+    for (const name of readdirSync(path.dirname(sign)))
+      if (name.startsWith(old))
+        rmSync(path.join(path.dirname(sign), name), { recursive: true, force: true, maxRetries: 3 });
+  } catch {
+    // The app opens all the same.
+  }
 }
 
 /**
@@ -119,7 +145,7 @@ export function windowProfile(browser, plain, mark) {
   try {
     return withoutAccount(browser, plain, mark);
   } finally {
-    rmSync(sign, { recursive: true, force: true });
+    takeAway(sign);
   }
 }
 
