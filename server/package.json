@@ -6,15 +6,15 @@
   "type": "module",
   "dependencies": {
     "@agent-city/shared": "*",
-    "@ai-sdk/google": "4.0.128",
-    "@ai-sdk/groq": "4.0.88",
-    "@ai-sdk/openai-compatible": "3.0.96",
-    "@fastify/websocket": "11.3.7",
+    "@ai-sdk/google": "4.0.149",
+    "@ai-sdk/groq": "4.0.102",
+    "@ai-sdk/openai-compatible": "3.0.112",
+    "@fastify/websocket": "11.3.8",
     "@openrouter/ai-sdk-provider": "3.1.0",
-    "ai": "7.0.183",
+    "ai": "7.1.22",
     "better-sqlite3": "13.2.0",
     "drizzle-orm": "0.45.4",
-    "fastify": "5.12.8",
+    "fastify": "5.12.10",
     "zod": "4.6.7"
   },
   "devDependencies": {
