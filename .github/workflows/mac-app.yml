@@ -34,12 +34,12 @@ jobs:
       - run: npm run release
       - run: npm run release -- 99.0.0 newer
       - run: node scripts/mac/try.mjs release/idea-tryouts-macos-arm64.zip newer/idea-tryouts-macos-arm64.zip pictures
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: idea-tryouts-macos-arm64
           path: release/idea-tryouts-macos-arm64.zip
           if-no-files-found: error
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pictures
