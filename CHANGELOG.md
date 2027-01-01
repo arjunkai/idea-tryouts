@@ -2,7 +2,7 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
-## Unreleased
+## 1.0.7 (2026-12-31)
 
 - **"Open town" opens at once**, also when the app started on another page, as it does after an update. It built the town first, for a second and a half,
   or played the whole opening with the logo.
