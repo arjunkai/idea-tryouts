@@ -2,6 +2,13 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
+## 1.0.8 (2027-01-01)
+
+- **The app's window no longer signs in with your Microsoft account.** On Windows, Edge did that by itself and began to sync your passwords,
+  favourites and history into the window's own folder. If yours is signed in, the next start signs it out and deletes that copy.
+  Your settings, unfinished texts and town stay, and so does everything in your own Edge. If you signed in to a website from a window the app opened, you sign in there again.
+- The page no longer writes an error about a blocked script into the browser's log at each start.
+
 ## 1.0.7 (2026-12-31)
 
 - **"Open town" opens at once**, also when the app started on another page, as it does after an update. It built the town first, for a second and a half,

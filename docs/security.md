@@ -41,6 +41,9 @@ With Ollama alone, nothing you write leaves the computer. There is no account, n
 - **The event log** has your questions, ideas and grades, and for every request which AI was asked, how long it took and what it cost. It has no keys.
   Beside it, the last 2,000 requests are kept word for word with their answers, so that you can read what was asked. Settings, Privacy forgets them.
 
+On Windows the app's window is drawn by Edge, or by Chrome where there is no Edge, with a folder of its own and no account in it: nothing of your own
+browsing is synced into it.
+
 On Windows the app starts small programs of the system: for a message when it can't start, for its window and its icon in the taskbar,
 for the Start menu when you press Add or Remove, to see which graphics card and power supply there is, to keep the computer awake during a
 round (you can switch that off), and to read from Windows' own log why it went to sleep. No text from an AI or a web page goes into them.

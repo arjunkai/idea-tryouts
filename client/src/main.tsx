@@ -1,3 +1,4 @@
+import "./nojit";
 // The old heading face, kept for one thing: the words painted on the 3D town's roofs and hill,
 // which are part of the model and do not change with the interface (decision 168). The browser
 // fetches the file only when the town asks for it.

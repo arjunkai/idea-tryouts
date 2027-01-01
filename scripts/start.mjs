@@ -13,8 +13,8 @@
 // instead of starting another server. Port: AGENT_CITY_PORT, set or in .env (default 8787).
 //
 // The window is Edge (or Chrome) in app mode: no tabs or address bar, its own profile under
-// %LOCALAPPDATA%\AgentCity, so it never mixes with the user's browsing. Without either, the
-// default browser opens the page. The window is allowed to slow down
+// %LOCALAPPDATA%\AgentCity, so it never mixes with the user's browsing, and with no account in it
+// (window-profile.mjs). Without either, the default browser opens the page. The window is allowed to slow down
 // when it is minimised or covered: a hidden town should leave the graphics card to the models.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -33,6 +33,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { clearSignedIn, QUIET, windowProfile } from "./window-profile.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
@@ -333,46 +334,31 @@ function findBrowser() {
   return null;
 }
 
-function profileDir(browser) {
+/** The window's folder, without the logo's mark it carries on Windows (window-profile.mjs). One for each browser: Edge and Chrome must never share one. */
+function profilePlace(browser) {
   const base =
     process.platform === "win32"
       ? path.join(process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData", "Local"), "AgentCity")
       : process.platform === "darwin"
         ? path.join(os.homedir(), "Library", "Application Support", "AgentCity")
         : path.join(process.env.XDG_DATA_HOME ?? path.join(os.homedir(), ".local", "share"), "agent-city");
-  // One profile per browser: Edge and Chrome must never share one.
-  const plain = path.join(base, browser === "edge" ? "window" : `window-${browser}`);
+  return path.join(base, browser === "edge" ? "window" : `window-${browser}`);
+}
+
+function profileDir(browser, plain) {
   if (process.platform !== "win32") return plain;
-  // Edge names a window's taskbar identity after this folder, and Windows keeps one picture for each identity
-  // and goes on showing it: under the plain name, that is the logo of early December. So the folder
-  // carries the logo's own mark, and moves to a new name with a new logo, with all it holds.
   const mark = createHash("sha256")
     .update(readFileSync(path.join(root, "client", "public", "agent-city.ico")))
     .digest("hex")
     .slice(0, 12);
-  const named = `${plain}-${mark}`;
-  if (existsSync(named) || !existsSync(base)) return named;
-  const start = `${path.basename(plain)}-`;
-  const older = readdirSync(base).filter(
-    (n) =>
-      n === path.basename(plain) || (n.startsWith(start) && /^[0-9a-f]{12}$/.test(n.slice(start.length))),
-  );
-  const last = older.sort(
-    (a, b) => statSync(path.join(base, b)).mtimeMs - statSync(path.join(base, a)).mtimeMs,
-  )[0];
-  if (!last) return named;
-  try {
-    renameSync(path.join(base, last), named);
-    return named;
-  } catch {
-    // Still open somewhere: it moves at the next start.
-    return path.join(base, last);
-  }
+  return windowProfile(browser, plain, mark);
 }
 
 function openWindow() {
   const browser = findBrowser();
   if (browser) {
+    const plain = profilePlace(browser.name);
+    const profile = profileDir(browser.name, plain);
     // Started from the home folder, so the window never holds the repository's folder open.
     spawn(
       browser.exe,
@@ -380,7 +366,8 @@ function openWindow() {
         `--app=${url}/`,
         // In front and filling the screen, as an app opens (the owner, 2026-12-23).
         "--start-maximized",
-        `--user-data-dir=${profileDir(browser.name)}`,
+        `--user-data-dir=${profile}`,
+        ...QUIET[browser.name],
         "--no-first-run",
         "--no-default-browser-check",
         // The app's own window, with a profile of its own: its opening may sound before the first press.
@@ -390,6 +377,7 @@ function openWindow() {
     )
       .on("error", openByHand)
       .unref();
+    void clearSignedIn(plain, profile);
     return;
   }
   const [cmd, cmdArgs] =

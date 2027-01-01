@@ -655,3 +655,4 @@ reasons, as far as they are needed, stand in the comments beside the code.
 658. Where updating fails, the download page is one press away: an app that can't update can't get its own repair.
 659. "Check now" opens the box when there is a new version: whoever pressed asked for it.
 660. A window that starts on a page makes its town while nobody is at it, and is past the opening; and the menu's card has pictures of its own size.
+661. Edge is told not to sign the app's window in by itself, and a window's folder that is signed in is made anew once: nothing outside Edge can sign it out, and what the page keeps is 2 MB of it. An older version, after "Go back", can sign it in again, and then it stays so: nobody can tell that from a person's own sign-in.
