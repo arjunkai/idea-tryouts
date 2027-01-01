@@ -37,12 +37,7 @@ export type NotebookOp =
   | { op: "remove"; lessonId: string };
 
 export type DropReason =
-  | "about_graders"
-  | "about_pleasing_graders"
-  | "empty"
-  | "duplicate"
-  | "no_such_lesson"
-  | "too_many";
+  "about_graders" | "about_pleasing_graders" | "empty" | "duplicate" | "no_such_lesson" | "too_many";
 
 export type RemoveReason = "curator" | "harmful" | "full";
 

@@ -137,8 +137,7 @@ function alone(name: string, sound: () => void, taken: () => void): void {
 
 /** What became of the opening's notes, for the page's own log: set so many ms ahead, or why not. */
 export type Rung =
-  | { ahead: number }
-  | { silent: "no sound card" | "held back" | "too late" | "another window" };
+  { ahead: number } | { silent: "no sound card" | "held back" | "too late" | "another window" };
 
 /**
  * Sets the opening's two notes to be heard with its two blinks, the first at `due` on the page's clock, and says when that is

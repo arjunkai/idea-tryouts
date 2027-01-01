@@ -90,8 +90,7 @@ export function levelOf(line: Dimension, letter: Letter): Level {
  * 98): "split" when they stood on both sides of it, "moved" when the evening-out carried it past them.
  */
 export type LevelCount =
-  | { kind: "gave"; count: number; of: number }
-  | { kind: "split" | "moved"; of: number };
+  { kind: "gave"; count: number; of: number } | { kind: "split" | "moved"; of: number };
 
 export function gradersAtLevel(
   grades: readonly Pick<IdeaGrade, "grades">[],

@@ -25,8 +25,7 @@ export const PAGE_IDS = [
 export type PageId = (typeof PAGE_IDS)[number];
 
 export type Route =
-  | { view: "home"; select: string | null }
-  | { view: "page"; page: PageId; param: string | null };
+  { view: "home"; select: string | null } | { view: "page"; page: PageId; param: string | null };
 
 /** The window the town is home in: wide enough for a 360 px sheet beside the scene, and a mouse. */
 export const TOWN_HOME_QUERY = "(min-width: 900px) and (pointer: fine)";

@@ -45,8 +45,7 @@ export interface WatchInput {
 }
 
 export type WatchResult =
-  | { close: false; slept: boolean; stopAutoplay: boolean }
-  | { close: true; reason: string };
+  { close: false; slept: boolean; stopAutoplay: boolean } | { close: true; reason: string };
 
 export function watchStart(now: number): WatchState {
   return { lastSeen: now, lastTick: now };

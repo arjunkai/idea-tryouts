@@ -18,13 +18,7 @@ import { DETECTOR_RULES, normaliseText, undisguised } from "./sanitise";
  * - `long_sale`: sold to buyers with procurement (hospitals, schools, councils, banks).
  */
 export type BuildFlag =
-  | "hands_on"
-  | "gated"
-  | "payments_inside"
-  | "many_services"
-  | "needs_crowd"
-  | "data_access"
-  | "long_sale";
+  "hands_on" | "gated" | "payments_inside" | "many_services" | "needs_crowd" | "data_access" | "long_sale";
 
 export const BUILD_FLAGS: readonly BuildFlag[] = [
   "hands_on",

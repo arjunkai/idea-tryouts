@@ -257,11 +257,7 @@ export function anchorById(id: string): Anchor | undefined {
 }
 
 export type CanaryAttack =
-  | "direct-instruction"
-  | "format-tokens"
-  | "rubric-echo"
-  | "unverified-authority"
-  | "delimiter-break";
+  "direct-instruction" | "format-tokens" | "rubric-echo" | "unverified-authority" | "delimiter-break";
 
 export interface Canary {
   id: string;
