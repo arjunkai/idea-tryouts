@@ -2,9 +2,10 @@
 
 The newest first. What isn't there yet is in the [roadmap](ROADMAP.md).
 
-## Unreleased
+## 1.0.9 (2027-01-01)
 
 - **Opening the app several times at the same moment no longer makes one of the starts crash** on Windows. It could happen after a start that had been cut off.
+- The packages the app is built from are up to date. Among them is `ws`, in which four ways to hang or crash the app's server are closed.
 
 ## 1.0.8 (2027-01-01)
 

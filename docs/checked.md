@@ -8,6 +8,8 @@ Last pass: December 31, 2026, on 1.0.4. Only what changed since 1.0.0, then ever
 
 1.0.7: going between the town and the pages, filmed frame by frame on a 4K screen size, old beside new: the menu's card 15 to 40 ms after the press (was 90 to 150), the town from a page at once (was 1.5 s, or 3.1 with the opening); pressed while it is made, back and forth fast, typing meanwhile, narrow, 2D map, built-in graphics (there the making holds the page for up to 0.8 s, once, after 2.5 s of quiet). Not on a Mac.
 
+1.0.9: six starts at once after a start that had been cut off, 900 times on throwaway folders and with real windows; fifteen pages in light and dark and the town by day and night compared with the packages before, picture by picture; 1.0.8 updating itself to it, with a practice round before and after. The last two small package updates (`tsx`, `@react-three/postprocessing`) came after the pictures. All with pretend AIs.
+
 | What | Kind | State | Rests on | Open |
 |---|---|---|---|---|
 | First opening, a practice round, rating | whole job | done | by hand in a hidden browser | none |
